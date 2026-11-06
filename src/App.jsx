@@ -26,6 +26,15 @@ function App() {
   const defaultBit = bits.find(
     (bit) => bit.name === selectedBeyblade?.defaultBitName,
   )
+  const showBitSelector = Boolean(
+    selectedBeyblade &&
+      (!selectedBeyblade.defaultRatchet || selectedRatchet),
+  )
+  const buildComplete = Boolean(
+    selectedBeyblade &&
+      selectedBit &&
+      (!selectedBeyblade.defaultRatchet || selectedRatchet),
+  )
   const chosenParts = selectedBeyblade
     ? [
         {
@@ -96,7 +105,11 @@ function App() {
           <select
             id="beyblade-select"
             value={selectedBeybladeId}
-            onChange={(event) => setSelectedBeybladeId(event.target.value)}
+            onChange={(event) => {
+              setSelectedBeybladeId(event.target.value)
+              setSelectedRatchetId('')
+              setSelectedBitId('')
+            }}
           >
             <option value="">Choose a Beyblade...</option>
             {beyblades.map((beyblade) => (
@@ -287,10 +300,11 @@ function App() {
         </section>
       )}
 
-      <section
-        className="beyblade-picker bit-picker"
-        aria-labelledby="bit-picker-title"
-      >
+      {showBitSelector && (
+        <section
+          className="beyblade-picker bit-picker"
+          aria-labelledby="bit-picker-title"
+        >
         <p className="eyebrow">BEYBLADE X PARTS</p>
         <h2 id="bit-picker-title">Bit selector.</h2>
         <p className="intro">
@@ -366,9 +380,10 @@ function App() {
             Select a Bit to view its image and source.
           </p>
         )}
-      </section>
+        </section>
+      )}
 
-      {chosenParts.length > 0 && (
+      {buildComplete && chosenParts.length > 0 && (
         <section
           className="build-summary"
           aria-labelledby="build-summary-title"
