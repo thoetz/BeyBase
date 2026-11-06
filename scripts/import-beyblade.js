@@ -43,7 +43,7 @@ async function fetchApi(params) {
 const requestedTitle = getOption('title')
 if (!requestedTitle) {
   throw new Error(
-    'Usage: npm run import:beyblade -- --title "GloryValkyrie LF" [--id glory-valkyrie] [--image "File:..."] [--default-bit LF] [--series "Beyblade X"]',
+    'Usage: npm run import:beyblade -- --title "GloryValkyrie LF" [--id glory-valkyrie] [--image "File:..."] [--default-ratchet 1-60] [--default-bit LF] [--default-bit-name "Low Flat"] [--series "Beyblade X"]',
   )
 }
 
@@ -119,8 +119,12 @@ const entry = {
 }
 
 const defaultBit = getOption('default-bit')
+const defaultBitName = getOption('default-bit-name')
+const defaultRatchet = getOption('default-ratchet')
 const series = getOption('series')
 if (defaultBit) entry.defaultBit = defaultBit
+if (defaultBitName) entry.defaultBitName = defaultBitName
+if (defaultRatchet) entry.defaultRatchet = defaultRatchet
 if (series) entry.series = series
 
 let existingEntries = []

@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import './App.css'
 import beyblades from './data/beyblades.json'
+import bits from './data/bits.json'
 import ratchets from './data/ratchets.json'
 
 function App() {
   const [selectedBeybladeId, setSelectedBeybladeId] = useState('')
   const [selectedRatchetId, setSelectedRatchetId] = useState('')
+  const [selectedBitId, setSelectedBitId] = useState('')
   const [naming, setNaming] = useState('takaraTomy')
   const alternateNaming = naming === 'takaraTomy' ? 'hasbro' : 'takaraTomy'
   const getName = (beyblade, company = naming) =>
@@ -17,6 +19,43 @@ function App() {
   const selectedRatchet = ratchets.find(
     (ratchet) => ratchet.id === selectedRatchetId,
   )
+  const selectedBit = bits.find((bit) => bit.id === selectedBitId)
+  const defaultRatchet = ratchets.find(
+    (ratchet) => ratchet.id === selectedBeyblade?.defaultRatchet,
+  )
+  const defaultBit = bits.find(
+    (bit) => bit.name === selectedBeyblade?.defaultBitName,
+  )
+  const chosenParts = selectedBeyblade
+    ? [
+        {
+          type: 'Blade',
+          name: getName(selectedBeyblade),
+          imageUrl: selectedBeyblade.imageUrl,
+        },
+        ...(selectedBeyblade.defaultRatchet
+          ? [
+              {
+                type: 'Ratchet',
+                name: selectedRatchet?.name || defaultRatchet?.name || selectedBeyblade.defaultRatchet,
+                imageUrl: selectedRatchet?.imageUrl || defaultRatchet?.imageUrl,
+              },
+            ]
+          : []),
+        ...(selectedBeyblade.defaultBit
+          ? [
+              {
+                type: 'Bit',
+                name:
+                  selectedBit?.name ||
+                  selectedBeyblade.defaultBitName ||
+                  selectedBeyblade.defaultBit,
+                imageUrl: selectedBit?.imageUrl || defaultBit?.imageUrl,
+              },
+            ]
+          : []),
+      ]
+    : []
 
   return (
     <main className="app-shell">
@@ -86,6 +125,12 @@ function App() {
                     <span className="series-tag">{selectedBeyblade.series}</span>
                   </p>
                 )}
+                {selectedBeyblade.type && (
+                  <p className="series-line">
+                    <span>Type:</span>
+                    <span className="series-tag">{selectedBeyblade.type}</span>
+                  </p>
+                )}
               </div>
               <div className="image-attribution">
                 <img
@@ -124,9 +169,19 @@ function App() {
               </div>
             </div>
             {selectedBeyblade.defaultBit && (
-              <div className="detail-row">
+              <div className="detail-row default-part-row">
                 <span>Default bit</span>
-                <strong>{selectedBeyblade.defaultBit}</strong>
+                <strong>
+                  {selectedBeyblade.defaultBit}
+                  {selectedBeyblade.defaultBitName &&
+                    ` - ${selectedBeyblade.defaultBitName}`}
+                </strong>
+              </div>
+            )}
+            {selectedBeyblade.defaultRatchet && (
+              <div className="detail-row default-part-row">
+                <span>Default ratchet</span>
+                <strong>{selectedBeyblade.defaultRatchet}</strong>
               </div>
             )}
             <a
@@ -145,78 +200,161 @@ function App() {
         )}
       </section>
 
+      {selectedBeyblade?.defaultRatchet && (
+        <section
+          className="beyblade-picker ratchet-picker"
+          aria-labelledby="ratchet-picker-title"
+        >
+          <p className="eyebrow">BEYBLADE X PARTS</p>
+          <h2 id="ratchet-picker-title">Ratchet selector.</h2>
+          <p className="intro">
+            Browse the Ratchets catalog and select one to see its image and source.
+          </p>
+
+          <div className="selector-field">
+            <label htmlFor="ratchet-select">Select a Ratchet</label>
+            <select
+              id="ratchet-select"
+              value={selectedRatchetId}
+              onChange={(event) => setSelectedRatchetId(event.target.value)}
+            >
+              <option value="">Choose a Ratchet...</option>
+              {ratchets.map((ratchet) => (
+                <option key={ratchet.id} value={ratchet.id}>
+                  {ratchet.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {selectedRatchet ? (
+            <article className="beyblade-details" aria-live="polite">
+              <div className="details-heading">
+                <div>
+                  <p className="eyebrow">SELECTED RATCHET</p>
+                  <h2>{selectedRatchet.name}</h2>
+                </div>
+                <div className="image-attribution">
+                  <img
+                    className="details-image"
+                    src={selectedRatchet.imageUrl}
+                    alt={`${selectedRatchet.name} ratchet`}
+                  />
+                  {selectedRatchet.imagePageUrl && (
+                    <a
+                      className="image-license"
+                      href={selectedRatchet.imagePageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Image source
+                    </a>
+                  )}
+                  {selectedRatchet.imageLicenseUrl ||
+                  selectedRatchet.imagePageUrl ? (
+                    <a
+                      className="image-license"
+                      href={
+                        selectedRatchet.imageLicenseUrl ||
+                        selectedRatchet.imagePageUrl
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      License: {selectedRatchet.imageLicense || 'Unverified'}
+                    </a>
+                  ) : (
+                    <span className="image-license">
+                      License: {selectedRatchet.imageLicense || 'Unverified'}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <a
+                className="source-link"
+                href={selectedRatchet.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Source: Beyblade Wiki
+              </a>
+            </article>
+          ) : (
+            <p className="empty-state">
+              Select a Ratchet to view its image and source.
+            </p>
+          )}
+        </section>
+      )}
+
       <section
-        className="beyblade-picker ratchet-picker"
-        aria-labelledby="ratchet-picker-title"
+        className="beyblade-picker bit-picker"
+        aria-labelledby="bit-picker-title"
       >
         <p className="eyebrow">BEYBLADE X PARTS</p>
-        <h2 id="ratchet-picker-title">Ratchet selector.</h2>
+        <h2 id="bit-picker-title">Bit selector.</h2>
         <p className="intro">
-          Browse the Ratchets catalog and select one to see its image and source.
+          Browse the Bit catalog and select one to see its image and source.
         </p>
 
         <div className="selector-field">
-          <label htmlFor="ratchet-select">Select a Ratchet</label>
+          <label htmlFor="bit-select">Select a Bit</label>
           <select
-            id="ratchet-select"
-            value={selectedRatchetId}
-            onChange={(event) => setSelectedRatchetId(event.target.value)}
+            id="bit-select"
+            value={selectedBitId}
+            onChange={(event) => setSelectedBitId(event.target.value)}
           >
-            <option value="">Choose a Ratchet...</option>
-            {ratchets.map((ratchet) => (
-              <option key={ratchet.id} value={ratchet.id}>
-                {ratchet.name}
+            <option value="">Choose a Bit...</option>
+            {bits.map((bit) => (
+              <option key={bit.id} value={bit.id}>
+                {bit.name}
               </option>
             ))}
           </select>
         </div>
 
-        {selectedRatchet ? (
+        {selectedBit ? (
           <article className="beyblade-details" aria-live="polite">
             <div className="details-heading">
               <div>
-                <p className="eyebrow">SELECTED RATCHET</p>
-                <h2>{selectedRatchet.name}</h2>
+                <p className="eyebrow">SELECTED BIT</p>
+                <h2>{selectedBit.name}</h2>
               </div>
               <div className="image-attribution">
                 <img
                   className="details-image"
-                  src={selectedRatchet.imageUrl}
-                  alt={`${selectedRatchet.name} ratchet`}
+                  src={selectedBit.imageUrl}
+                  alt={`${selectedBit.name} bit`}
                 />
-                {selectedRatchet.imagePageUrl && (
+                {selectedBit.imagePageUrl && (
                   <a
                     className="image-license"
-                    href={selectedRatchet.imagePageUrl}
+                    href={selectedBit.imagePageUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
                     Image source
                   </a>
                 )}
-                {selectedRatchet.imageLicenseUrl ||
-                selectedRatchet.imagePageUrl ? (
+                {selectedBit.imageLicenseUrl || selectedBit.imagePageUrl ? (
                   <a
                     className="image-license"
-                    href={
-                      selectedRatchet.imageLicenseUrl ||
-                      selectedRatchet.imagePageUrl
-                    }
+                    href={selectedBit.imageLicenseUrl || selectedBit.imagePageUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    License: {selectedRatchet.imageLicense || 'Unverified'}
+                    License: {selectedBit.imageLicense || 'Unverified'}
                   </a>
                 ) : (
                   <span className="image-license">
-                    License: {selectedRatchet.imageLicense || 'Unverified'}
+                    License: {selectedBit.imageLicense || 'Unverified'}
                   </span>
                 )}
               </div>
             </div>
             <a
               className="source-link"
-              href={selectedRatchet.sourceUrl}
+              href={selectedBit.sourceUrl}
               target="_blank"
               rel="noreferrer"
             >
@@ -225,10 +363,32 @@ function App() {
           </article>
         ) : (
           <p className="empty-state">
-            Select a Ratchet to view its image and source.
+            Select a Bit to view its image and source.
           </p>
         )}
       </section>
+
+      {chosenParts.length > 0 && (
+        <section
+          className="build-summary"
+          aria-labelledby="build-summary-title"
+          aria-live="polite"
+        >
+          <p className="eyebrow">CURRENT BUILD</p>
+          <h2 id="build-summary-title">Chosen parts</h2>
+          <div className={`parts-grid parts-grid-${chosenParts.length}`}>
+            {chosenParts.map((part) => (
+              <article className="part-card" key={part.type}>
+                <p className="part-type">{part.type}</p>
+                {part.imageUrl && (
+                  <img className="part-image" src={part.imageUrl} alt="" />
+                )}
+                <h3>{part.name}</h3>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   )
 }

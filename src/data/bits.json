@@ -1,0 +1,146 @@
+[
+  {
+    "id": "bound-spike",
+    "name": "Bound Spike",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Bound_Spike",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/88/BitBoundSpike.png/revision/latest?cb=20260926040323",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitBoundSpike.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "elevate",
+    "name": "Elevate",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Elevate",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/6/68/Elevate_%28BX-00%29.png/revision/latest?cb=20260411072232",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Elevate_(BX-00).png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "flat",
+    "name": "Flat",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Flat",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/b0/BitFlat.png/revision/latest?cb=20240913063436",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitFlat.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "free-ball",
+    "name": "Free Ball",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Free_Ball",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/7/78/BitFreeBall.png/revision/latest?cb=20260926040041",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitFreeBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "gear-ball",
+    "name": "Gear Ball",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Ball",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/97/BitGearBall.png/revision/latest?cb=20260809063653",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "gear-needle",
+    "name": "Gear Needle",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Needle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/9d/BitGearNeedle.png/revision/latest?cb=20260813014758",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearNeedle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "gear-point",
+    "name": "Gear Point",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Point",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/36/BitGearPoint.png/revision/latest?cb=20261019212223",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearPoint.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "gear-rush",
+    "name": "Gear Rush",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Rush",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/58/BitGearRush.png/revision/latest?cb=20250415032926",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearRush.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "high-needle",
+    "name": "High Needle",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_High_Needle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/2f/BitHighNeedle.png/revision/latest?cb=20260802062012",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitHighNeedle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "high-taper",
+    "name": "High Taper",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_High_Taper",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/b5/BitHighTaper.png/revision/latest?cb=20260808045810",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitHighTaper.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "level",
+    "name": "Level",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Level",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/56/BitLevel.png/revision/latest?cb=20260926040209",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLevel.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "low-flat",
+    "name": "Low Flat",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Flat",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/0e/BitLowFlat.png/revision/latest?cb=20260802062128",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowFlat.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "low-rush",
+    "name": "Low Rush",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Rush",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/36/BitLowRush.png/revision/latest?cb=20261019211633",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowRush.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "point",
+    "name": "Point",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Point",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/bf/BitPoint.png/revision/latest?cb=20260803013833",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitPoint.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "trans-kick",
+    "name": "Trans Kick",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Trans_Kick",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/5d/BitTransKick.png/revision/latest?cb=20250812023538",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitTransKick.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "trans-point",
+    "name": "Trans Point",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Trans_Point",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d0/BitTransPoint.png/revision/latest?cb=20261019211524",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitTransPoint.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  }
+]

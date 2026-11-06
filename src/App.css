@@ -78,7 +78,8 @@
   box-shadow: 0 2px 6px rgb(9 27 58 / 8%);
 }
 
-.ratchet-picker {
+.ratchet-picker,
+.bit-picker {
   margin-top: 32px;
 }
 
@@ -185,8 +186,8 @@ h1 {
 
 .details-image {
   flex: 0 0 auto;
-  width: 120px;
-  height: 120px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
   object-position: top right;
 }
@@ -210,10 +211,14 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 0;
+  margin-bottom: 10px;
   color: var(--color-muted-text);
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.series-line:last-child {
+  margin-bottom: 0;
 }
 
 .series-tag {
@@ -237,6 +242,10 @@ h1 {
   font-size: 0.9rem;
 }
 
+.default-part-row {
+  padding-top: 8px;
+}
+
 .detail-row strong {
   color: var(--color-primary);
   font-size: 1rem;
@@ -256,6 +265,68 @@ h1 {
 
 .source-link:hover {
   text-decoration: underline;
+}
+
+.build-summary {
+  width: min(100%, 960px);
+  margin: 48px auto 0;
+}
+
+.build-summary h2 {
+  margin-bottom: 18px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+}
+
+.parts-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.parts-grid-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.parts-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.parts-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.part-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--color-primary);
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(9 27 58 / 8%);
+}
+
+.part-type {
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.part-image {
+  display: block;
+  width: 100%;
+  height: 128px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+.part-card h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 600px) {
@@ -283,7 +354,23 @@ h1 {
   }
 
   .details-image {
-    width: 88px;
-    height: 88px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .parts-grid {
+    gap: 10px;
+  }
+
+  .parts-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .part-card {
+    padding: 14px;
+  }
+
+  .part-image {
+    height: 96px;
   }
 }
