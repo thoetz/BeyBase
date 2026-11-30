@@ -65,6 +65,7 @@
   {
     "id": "gear-rush",
     "name": "Gear Rush",
+    "type": "Attack",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Rush",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/58/BitGearRush.png/revision/latest?cb=20250415032926",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearRush.png",
@@ -110,6 +111,7 @@
   {
     "id": "low-rush",
     "name": "Low Rush",
+    "type": "Attack",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Rush",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/36/BitLowRush.png/revision/latest?cb=20261019211633",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowRush.png",

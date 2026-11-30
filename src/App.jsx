@@ -1,8 +1,176 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import beyblades from './data/beyblades.json'
 import bits from './data/bits.json'
 import ratchets from './data/ratchets.json'
+
+function TypeIcon({ type }) {
+  const icon = type?.toLowerCase()
+
+  if (icon === 'attack') {
+    return (
+      <svg className="type-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M11.5 1.5 4 11h5l-.5 7.5L16 8h-5l.5-6.5Z" fill="currentColor" />
+      </svg>
+    )
+  }
+
+  if (icon === 'defense') {
+    return (
+      <svg className="type-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 2 16 4v5c0 4-2.5 7-6 9-3.5-2-6-5-6-9V4l6-2Z" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    )
+  }
+
+  if (icon === 'stamina') {
+    return (
+      <svg className="type-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="10" cy="10" r="2" fill="currentColor" />
+      </svg>
+    )
+  }
+
+  if (icon === 'balance') {
+    return (
+      <svg className="type-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m10 2 8 8-8 8-8-8 8-8Z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 6v8M6 10h8" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    )
+  }
+
+  return null
+}
+
+function TypeTag({ type }) {
+  return (
+    <span className="series-tag type-tag">
+      {type}
+      <TypeIcon type={type} />
+    </span>
+  )
+}
+
+function SearchableSelect({ id, label, options, value, onChange, placeholder }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [activeIndex, setActiveIndex] = useState(-1)
+  const controlRef = useRef(null)
+  const activeOptionRef = useRef(null)
+  const selectedOption = options.find((option) => option.value === value)
+  const filteredOptions = options.filter((option) =>
+    option.searchText.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+  )
+
+  useEffect(() => {
+    const dismissIfOutside = (event) => {
+      if (!controlRef.current?.contains(event.target)) {
+        setIsOpen(false)
+        setQuery('')
+      }
+    }
+
+    document.addEventListener('pointerdown', dismissIfOutside)
+    document.addEventListener('focusin', dismissIfOutside)
+    return () => {
+      document.removeEventListener('pointerdown', dismissIfOutside)
+      document.removeEventListener('focusin', dismissIfOutside)
+    }
+  }, [])
+
+  useEffect(() => {
+    activeOptionRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex])
+
+  const chooseOption = (option) => {
+    onChange(option.value)
+    setQuery('')
+    setIsOpen(false)
+    setActiveIndex(-1)
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setIsOpen(true)
+      setActiveIndex((index) =>
+        filteredOptions.length ? (index + 1) % filteredOptions.length : -1,
+      )
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      setIsOpen(true)
+      setActiveIndex((index) =>
+        filteredOptions.length
+          ? (index <= 0 ? filteredOptions.length : index) - 1
+          : -1,
+      )
+    } else if (event.key === 'Enter' && isOpen && activeIndex >= 0) {
+      event.preventDefault()
+      chooseOption(filteredOptions[activeIndex])
+    } else if (event.key === 'Escape' && isOpen) {
+      event.preventDefault()
+      setIsOpen(false)
+      setQuery('')
+      setActiveIndex(-1)
+    }
+  }
+
+  return (
+    <div className="selector-control" ref={controlRef}>
+      <input
+        id={id}
+        type="text"
+        role="combobox"
+        aria-label={label}
+        aria-autocomplete="list"
+        aria-expanded={isOpen}
+        aria-controls={`${id}-options`}
+        aria-activedescendant={
+          isOpen && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined
+        }
+        autoComplete="off"
+        placeholder={placeholder}
+        value={isOpen ? query : selectedOption?.label || ''}
+        onFocus={() => {
+          setQuery('')
+          setIsOpen(true)
+          setActiveIndex(options.findIndex((option) => option.value === value))
+        }}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          setActiveIndex(0)
+          setIsOpen(true)
+        }}
+        onKeyDown={handleKeyDown}
+      />
+      <span className="selector-arrow" aria-hidden="true" />
+      {isOpen && (
+        <div className="selector-options" id={`${id}-options`} role="listbox">
+          {filteredOptions.length ? (
+            filteredOptions.map((option, index) => (
+              <div
+                id={`${id}-option-${index}`}
+                key={option.value}
+                ref={index === activeIndex ? activeOptionRef : null}
+                className={`selector-option${index === activeIndex ? ' is-active' : ''}${option.value === value ? ' is-selected' : ''}`}
+                role="option"
+                aria-selected={option.value === value}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => chooseOption(option)}
+              >
+                {option.label}
+              </div>
+            ))
+          ) : (
+            <p className="selector-no-results">No matching options</p>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function App() {
   const [selectedBeybladeId, setSelectedBeybladeId] = useState('')
@@ -13,6 +181,26 @@ function App() {
   const getName = (beyblade, company = naming) =>
     beyblade[company === 'takaraTomy' ? 'takaraTomyName' : 'hasbroName'] ||
     beyblade.name
+  const beybladeOptions = beyblades.map((beyblade) => ({
+    value: beyblade.id,
+    label: getName(beyblade),
+    searchText: [
+      getName(beyblade),
+      getName(beyblade, 'takaraTomy'),
+      getName(beyblade, 'hasbro'),
+      beyblade.name,
+    ].join(' '),
+  }))
+  const ratchetOptions = ratchets.map((ratchet) => ({
+    value: ratchet.id,
+    label: ratchet.name,
+    searchText: ratchet.name,
+  }))
+  const bitOptions = bits.map((bit) => ({
+    value: bit.id,
+    label: bit.name,
+    searchText: bit.name,
+  }))
   const selectedBeyblade = beyblades.find(
     (beyblade) => beyblade.id === selectedBeybladeId,
   )
@@ -27,13 +215,12 @@ function App() {
     (bit) => bit.name === selectedBeyblade?.defaultBitName,
   )
   const showBitSelector = Boolean(
-    selectedBeyblade &&
-      (!selectedBeyblade.defaultRatchet || selectedRatchet),
+    selectedBeyblade && selectedRatchet,
   )
   const buildComplete = Boolean(
     selectedBeyblade &&
-      selectedBit &&
-      (!selectedBeyblade.defaultRatchet || selectedRatchet),
+      selectedRatchet &&
+      selectedBit,
   )
   const chosenParts = selectedBeyblade
     ? [
@@ -42,7 +229,7 @@ function App() {
           name: getName(selectedBeyblade),
           imageUrl: selectedBeyblade.imageUrl,
         },
-        ...(selectedBeyblade.defaultRatchet
+        ...(selectedBeyblade.defaultRatchet || selectedRatchet
           ? [
               {
                 type: 'Ratchet',
@@ -51,7 +238,7 @@ function App() {
               },
             ]
           : []),
-        ...(selectedBeyblade.defaultBit
+        ...(selectedBeyblade.defaultBit || selectedBit
           ? [
               {
                 type: 'Bit',
@@ -102,22 +289,18 @@ function App() {
 
         <div className="selector-field">
           <label htmlFor="beyblade-select">Select a Beyblade</label>
-          <select
+          <SearchableSelect
             id="beyblade-select"
+            label="Select a Beyblade"
+            options={beybladeOptions}
             value={selectedBeybladeId}
-            onChange={(event) => {
-              setSelectedBeybladeId(event.target.value)
+            placeholder="Search or choose a Beyblade..."
+            onChange={(value) => {
+              setSelectedBeybladeId(value)
               setSelectedRatchetId('')
               setSelectedBitId('')
             }}
-          >
-            <option value="">Choose a Beyblade...</option>
-            {beyblades.map((beyblade) => (
-              <option key={beyblade.id} value={beyblade.id}>
-                {getName(beyblade)}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         {selectedBeyblade ? (
@@ -141,7 +324,7 @@ function App() {
                 {selectedBeyblade.type && (
                   <p className="series-line">
                     <span>Type:</span>
-                    <span className="series-tag">{selectedBeyblade.type}</span>
+                    <TypeTag type={selectedBeyblade.type} />
                   </p>
                 )}
               </div>
@@ -213,7 +396,7 @@ function App() {
         )}
       </section>
 
-      {selectedBeyblade?.defaultRatchet && (
+      {selectedBeyblade && (
         <section
           className="beyblade-picker ratchet-picker"
           aria-labelledby="ratchet-picker-title"
@@ -226,18 +409,14 @@ function App() {
 
           <div className="selector-field">
             <label htmlFor="ratchet-select">Select a Ratchet</label>
-            <select
+            <SearchableSelect
               id="ratchet-select"
+              label="Select a Ratchet"
+              options={ratchetOptions}
               value={selectedRatchetId}
-              onChange={(event) => setSelectedRatchetId(event.target.value)}
-            >
-              <option value="">Choose a Ratchet...</option>
-              {ratchets.map((ratchet) => (
-                <option key={ratchet.id} value={ratchet.id}>
-                  {ratchet.name}
-                </option>
-              ))}
-            </select>
+              placeholder="Search or choose a Ratchet..."
+              onChange={setSelectedRatchetId}
+            />
           </div>
 
           {selectedRatchet ? (
@@ -313,18 +492,14 @@ function App() {
 
         <div className="selector-field">
           <label htmlFor="bit-select">Select a Bit</label>
-          <select
+          <SearchableSelect
             id="bit-select"
+            label="Select a Bit"
+            options={bitOptions}
             value={selectedBitId}
-            onChange={(event) => setSelectedBitId(event.target.value)}
-          >
-            <option value="">Choose a Bit...</option>
-            {bits.map((bit) => (
-              <option key={bit.id} value={bit.id}>
-                {bit.name}
-              </option>
-            ))}
-          </select>
+            placeholder="Search or choose a Bit..."
+            onChange={setSelectedBitId}
+          />
         </div>
 
         {selectedBit ? (
@@ -333,6 +508,12 @@ function App() {
               <div>
                 <p className="eyebrow">SELECTED BIT</p>
                 <h2>{selectedBit.name}</h2>
+                  {selectedBit.type && (
+                    <p className="series-line">
+                      <span>Type:</span>
+                      <TypeTag type={selectedBit.type} />
+                    </p>
+                  )}
               </div>
               <div className="image-attribution">
                 <img
@@ -393,7 +574,7 @@ function App() {
           <h2 id="build-summary-title">Chosen parts</h2>
           <div className={`parts-grid parts-grid-${chosenParts.length}`}>
             {chosenParts.map((part) => (
-              <article className="part-card" key={part.type}>
+              <article className={`part-card part-card-${part.type.toLowerCase()}`} key={part.type}>
                 <p className="part-type">{part.type}</p>
                 {part.imageUrl && (
                   <img className="part-image" src={part.imageUrl} alt="" />
