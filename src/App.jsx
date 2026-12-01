@@ -53,13 +53,16 @@ function TypeTag({ type }) {
   )
 }
 
-function formatBitName(name) {
-  const acronym = name
+function getBitAcronym(name) {
+  return name
     .split(/\s+/)
     .map((word) => word[0])
     .join('')
     .toUpperCase()
-  return `${name} (${acronym})`
+}
+
+function formatBitName(name) {
+  return `${name} (${getBitAcronym(name)})`
 }
 
 function SearchableSelect({ id, label, options, value, onChange, placeholder }) {
@@ -808,8 +811,7 @@ function App() {
                       alt=""
                       referrerPolicy="no-referrer"
                     />
-                    <span>{formatBitName(selectedBit.name)}</span>
-                    {selectedBit.type && <TypeTag type={selectedBit.type} />}
+                    <span>{getBitAcronym(selectedBit.name)}</span>
                   </div>
                 )}
               </div>

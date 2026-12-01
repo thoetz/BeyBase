@@ -6,8 +6,8 @@
   --color-type-defense: var(--color-accent);
   --color-type-stamina: #c66a12;
   --color-type-balance: #c43d45;
-  --color-system-bx: var(--color-type-stamina);
-  --color-system-ux: var(--color-primary);
+  --color-system-bx: var(--color-primary);
+  --color-system-ux: var(--color-type-balance);
   --color-system-cx: var(--color-pink-accent);
   --color-purple-accent: #7548b7;
   --color-pink-accent: #ec4c80;
