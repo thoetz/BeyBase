@@ -23,6 +23,37 @@ function readSavedBuilds() {
   return parsedBuilds
 }
 
+function isSameBuild(first, second) {
+  const firstIsIntegrated = Boolean(first.ratchet?.integrated)
+  const secondIsIntegrated = Boolean(second.ratchet?.integrated)
+
+  return (
+    first.blade?.id === second.blade?.id &&
+    first.bit?.id === second.bit?.id &&
+    firstIsIntegrated === secondIsIntegrated &&
+    (firstIsIntegrated || first.ratchet?.id === second.ratchet?.id)
+  )
+}
+
+function countParts(parts) {
+  const counts = new Map()
+
+  parts.forEach(({ id, imageUrl, name }) => {
+    const key = id ? `id:${id}` : `name:${name.toLocaleLowerCase()}`
+    const current = counts.get(key)
+    counts.set(key, {
+      key,
+      imageUrl: current?.imageUrl || imageUrl,
+      name: current?.name || name,
+      count: (current?.count || 0) + 1,
+    })
+  })
+
+  return Array.from(counts.values()).sort((first, second) =>
+    first.name.localeCompare(second.name),
+  )
+}
+
 const typeIcons = {
   attack: attackTypeIcon,
   defense: defenseTypeIcon,
@@ -194,6 +225,13 @@ function App() {
   const [selectedDefaultSetupId, setSelectedDefaultSetupId] = useState('')
   const [naming, setNaming] = useState('takaraTomy')
   const [activeView, setActiveView] = useState('build')
+  const [isEditingCollection, setIsEditingCollection] = useState(false)
+  const [selectedCollectionBuildIds, setSelectedCollectionBuildIds] = useState(
+    [],
+  )
+  const [pendingDeleteBuildIds, setPendingDeleteBuildIds] = useState([])
+  const [pendingDuplicateBuild, setPendingDuplicateBuild] = useState(null)
+  const [collectionActionFeedback, setCollectionActionFeedback] = useState(null)
   const [collectionState, setCollectionState] = useState(() => {
     try {
       return { builds: readSavedBuilds(), error: '' }
@@ -297,10 +335,11 @@ function App() {
   )
   const placeholderBit = bits.find((bit) => bit.id === 'bound-spike')
   const collectionRows = collectionState.builds
+    .map((build, storageIndex) => ({ build, storageIndex }))
     .slice()
     .reverse()
-    .filter((build) => build?.userId === COLLECTION_USER_ID)
-    .map((build, index) => {
+    .filter(({ build }) => build?.userId === COLLECTION_USER_ID)
+    .map(({ build, storageIndex }) => {
       const blade = beyblades.find((item) => item.id === build.blade?.id)
       const isIntegratedRatchet = Boolean(build.ratchet?.integrated)
       const ratchet = isIntegratedRatchet
@@ -309,7 +348,8 @@ function App() {
       const bit = bits.find((item) => item.id === build.bit?.id)
 
       return {
-        id: build.id || `${build.createdAt || 'saved-build'}-${index}`,
+        id: build.id || `${build.createdAt || 'saved-build'}-${storageIndex}`,
+        storageIndex,
         blade,
         ratchet,
         bit,
@@ -323,6 +363,36 @@ function App() {
         isIntegratedRatchet,
       }
     })
+  const collectionInventory = {
+    blades: countParts(
+      collectionRows.map((row) => ({
+        id: row.blade?.id,
+        imageUrl: row.blade?.imageUrl,
+        name: row.bladeName,
+      })),
+    ),
+    ratchets: countParts(
+      collectionRows
+        .filter((row) => !row.isIntegratedRatchet)
+        .map((row) => ({
+          id: row.ratchet?.id,
+          imageUrl: row.ratchet?.imageUrl,
+          name: row.ratchetName,
+        })),
+    ),
+    bits: countParts(
+      collectionRows.map((row) => ({
+        id: row.bit?.id,
+        imageUrl: row.bit?.imageUrl,
+        name: row.bitName,
+      })),
+    ),
+  }
+  const allCollectionBuildsSelected =
+    collectionRows.length > 0 &&
+    collectionRows.every((row) =>
+      selectedCollectionBuildIds.includes(row.id),
+    )
   const buildSlots = [
     {
       type: 'Blade',
@@ -454,11 +524,13 @@ function App() {
     setSelectedRatchetId('')
     setSelectedBitId('')
     setSelectedDefaultSetupId('')
+    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
   const clearPartSelections = () => {
     setSelectedRatchetId('')
     setSelectedBitId('')
+    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
   const addDefaultSetup = (setup) => {
@@ -466,9 +538,20 @@ function App() {
 
     setSelectedRatchetId(setup.ratchet?.id || '')
     setSelectedBitId(setup.bit.id)
+    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
   const canSaveBuild = Boolean(selectedBeyblade && isPartsComplete)
+  const saveBuildToCollection = (savedBuild, existingBuilds) => {
+    const builds = [...existingBuilds, savedBuild]
+    window.localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify(builds))
+    setCollectionState({ builds, error: '' })
+    setPendingDuplicateBuild(null)
+    setCollectionFeedback({
+      message: `Saved to ${COLLECTION_USER_ID}’s collection on this device.`,
+      isError: false,
+    })
+  }
   const saveBuild = () => {
     if (
       !canSaveBuild ||
@@ -504,20 +587,112 @@ function App() {
     }
 
     try {
-      const builds = [...readSavedBuilds(), savedBuild]
+      const builds = readSavedBuilds()
+      setCollectionState({ builds, error: '' })
+      if (
+        builds.some(
+          (build) =>
+            build?.userId === COLLECTION_USER_ID &&
+            isSameBuild(build, savedBuild),
+        )
+      ) {
+        setPendingDuplicateBuild(savedBuild)
+        setCollectionFeedback(null)
+        return
+      }
+
+      saveBuildToCollection(savedBuild, builds)
+    } catch {
+      setCollectionFeedback({
+        message:
+          'Could not save this build. Browser storage may be unavailable or full.',
+        isError: true,
+      })
+    }
+  }
+  const addDuplicateBuild = () => {
+    if (!pendingDuplicateBuild) return
+
+    try {
+      saveBuildToCollection(pendingDuplicateBuild, readSavedBuilds())
+    } catch {
+      setCollectionFeedback({
+        message:
+          'Could not save this build. Browser storage may be unavailable or full.',
+        isError: true,
+      })
+    }
+  }
+  const leaveCollectionEditMode = () => {
+    setIsEditingCollection(false)
+    setSelectedCollectionBuildIds([])
+    setPendingDeleteBuildIds([])
+  }
+  const toggleCollectionEditMode = () => {
+    if (isEditingCollection) {
+      leaveCollectionEditMode()
+      return
+    }
+
+    setIsEditingCollection(true)
+    setSelectedCollectionBuildIds([])
+    setPendingDeleteBuildIds([])
+    setCollectionActionFeedback(null)
+  }
+  const toggleCollectionBuildSelection = (buildId) => {
+    setSelectedCollectionBuildIds((selectedIds) =>
+      selectedIds.includes(buildId)
+        ? selectedIds.filter((selectedId) => selectedId !== buildId)
+        : [...selectedIds, buildId],
+    )
+    setCollectionActionFeedback(null)
+  }
+  const toggleAllCollectionBuilds = () => {
+    const allSelected = collectionRows.every((row) =>
+      selectedCollectionBuildIds.includes(row.id),
+    )
+    setSelectedCollectionBuildIds(
+      allSelected ? [] : collectionRows.map((row) => row.id),
+    )
+    setCollectionActionFeedback(null)
+  }
+  const deleteSelectedCollectionBuilds = () => {
+    const selectedRows = collectionRows.filter((row) =>
+      pendingDeleteBuildIds.includes(row.id),
+    )
+    if (selectedRows.length === 0) {
+      setCollectionActionFeedback({
+        message: 'The selected builds could not be found in this collection.',
+        isError: true,
+      })
+      setPendingDeleteBuildIds([])
+      return
+    }
+
+    const selectedIndexes = new Set(
+      selectedRows.map((row) => row.storageIndex),
+    )
+    const builds = collectionState.builds.filter(
+      (_, index) => !selectedIndexes.has(index),
+    )
+
+    try {
       window.localStorage.setItem(
         COLLECTION_STORAGE_KEY,
         JSON.stringify(builds),
       )
       setCollectionState({ builds, error: '' })
-      setCollectionFeedback({
-        message: `Saved to ${COLLECTION_USER_ID}’s collection on this device.`,
+      setCollectionActionFeedback({
+        message: `Deleted ${selectedRows.length} ${
+          selectedRows.length === 1 ? 'build' : 'builds'
+        } from your collection.`,
         isError: false,
       })
+      leaveCollectionEditMode()
     } catch {
-      setCollectionFeedback({
+      setCollectionActionFeedback({
         message:
-          'Could not save this build. Browser storage may be unavailable or full.',
+          'Could not delete these builds. Browser storage may be unavailable.',
         isError: true,
       })
     }
@@ -541,7 +716,11 @@ function App() {
           <button
             type="button"
             aria-current={activeView === 'build' ? 'page' : undefined}
-            onClick={() => setActiveView('build')}
+            onClick={() => {
+              leaveCollectionEditMode()
+              setCollectionActionFeedback(null)
+              setActiveView('build')
+            }}
           >
             Build
           </button>
@@ -590,7 +769,7 @@ function App() {
         aria-labelledby="picker-title"
       >
         <div className="picker-heading">
-          <h1 id="picker-title">Build your lineup.</h1>
+          <h1 id="picker-title">Build your Bey.</h1>
           {selectedBeyblade && (
             <button
               className="clear-selections-button"
@@ -616,6 +795,7 @@ function App() {
               setSelectedRatchetId('')
               setSelectedBitId('')
               setSelectedDefaultSetupId('')
+              setPendingDuplicateBuild(null)
               setCollectionFeedback(null)
             }}
           />
@@ -772,6 +952,7 @@ function App() {
                     placeholder="Search Ratchets..."
                     onChange={(value) => {
                       setSelectedRatchetId(value)
+                      setPendingDuplicateBuild(null)
                       setCollectionFeedback(null)
                     }}
                   />
@@ -800,6 +981,7 @@ function App() {
                     placeholder="Search Bits..."
                     onChange={(value) => {
                       setSelectedBitId(value)
+                      setPendingDuplicateBuild(null)
                       setCollectionFeedback(null)
                     }}
                   />
@@ -829,23 +1011,8 @@ function App() {
           <h2 id="build-summary-title" className="eyebrow">
             Current build
           </h2>
-          <div className="build-summary-actions">
-            <button
-              className="save-build-button"
-              type="button"
-              disabled={!canSaveBuild || Boolean(collectionState.error)}
-              title={
-                collectionState.error
-                  ? 'Collection storage is unavailable.'
-                  : canSaveBuild
-                    ? `Save this build to ${COLLECTION_USER_ID}’s collection on this device.`
-                    : 'Select a Beyblade and all required parts to save this build.'
-              }
-              onClick={saveBuild}
-            >
-              Save to collection
-            </button>
-            {hasSelections && (
+          {hasSelections && (
+            <div className="build-summary-actions">
               <button
                 className="clear-selections-button"
                 type="button"
@@ -854,21 +1021,9 @@ function App() {
               >
                 Clear
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
-        {(collectionState.error || collectionFeedback) && (
-          <p
-            className={`collection-feedback${
-              collectionState.error || collectionFeedback?.isError
-                ? ' is-error'
-                : ''
-            }`}
-            role="status"
-          >
-            {collectionState.error || collectionFeedback?.message}
-          </p>
-        )}
         <div className={`parts-grid parts-grid-${buildSlots.length}`}>
           {buildSlots.map((part) => (
             <article
@@ -902,6 +1057,61 @@ function App() {
             </article>
           ))}
         </div>
+        <button
+          className="save-build-button"
+          type="button"
+          disabled={!canSaveBuild || Boolean(collectionState.error)}
+          title={
+            collectionState.error
+              ? 'Collection storage is unavailable.'
+              : canSaveBuild
+                ? `Save this build to ${COLLECTION_USER_ID}’s collection on this device.`
+                : 'Select a Beyblade and all required parts to save this build.'
+          }
+          onClick={saveBuild}
+        >
+          <span>Save to collection</span>
+          <span className="save-build-arrow" aria-hidden="true">
+            →
+          </span>
+        </button>
+        {pendingDuplicateBuild && (
+          <div
+            className="duplicate-build-confirmation"
+            role="alert"
+            aria-live="assertive"
+          >
+            <p>You already have this build in your collection.</p>
+            <div className="duplicate-build-actions">
+              <button
+                className="duplicate-build-add"
+                type="button"
+                onClick={addDuplicateBuild}
+              >
+                Add duplicate
+              </button>
+              <button
+                className="duplicate-build-cancel"
+                type="button"
+                onClick={() => setPendingDuplicateBuild(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+        {(collectionState.error || collectionFeedback) && (
+          <p
+            className={`collection-feedback${
+              collectionState.error || collectionFeedback?.isError
+                ? ' is-error'
+                : ''
+            }`}
+            role="status"
+          >
+            {collectionState.error || collectionFeedback?.message}
+          </p>
+        )}
       </section>
         </>
       ) : (
@@ -916,11 +1126,23 @@ function App() {
                 {collectionRows.length}{' '}
                 {collectionRows.length === 1 ? 'build' : 'builds'}
               </span>
+              {collectionRows.length > 0 && (
+                <button
+                  className="collection-edit-toggle"
+                  type="button"
+                  aria-pressed={isEditingCollection}
+                  onClick={toggleCollectionEditMode}
+                >
+                  {isEditingCollection ? 'Done' : 'Edit'}
+                </button>
+              )}
               <button
                 className="collection-new-build-button"
                 type="button"
                 onClick={() => {
                   clearSelections()
+                  leaveCollectionEditMode()
+                  setCollectionActionFeedback(null)
                   setActiveView('build')
                 }}
               >
@@ -928,6 +1150,21 @@ function App() {
               </button>
             </div>
           </div>
+          {collectionActionFeedback && (
+            <p
+              className={`collection-action-feedback${
+                collectionActionFeedback.isError ? ' is-error' : ''
+              }`}
+              role="status"
+            >
+              {collectionActionFeedback.message}
+            </p>
+          )}
+          {!collectionState.error && (
+            <h2 className="collection-section-title" id="collection-builds-title">
+              Builds
+            </h2>
+          )}
           {collectionState.error ? (
             <p className="collection-empty is-error">{collectionState.error}</p>
           ) : collectionRows.length === 0 ? (
@@ -936,61 +1173,246 @@ function App() {
               collection” to add one.
             </p>
           ) : (
-            <div className="collection-table-scroll">
-              <table className="collection-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Build</th>
-                    <th scope="col">Parts</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {collectionRows.map((row) => (
-                    <tr key={row.id}>
-                      <td className="collection-build-name">
-                        {[row.bladeName, row.ratchetName, row.bitName]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </td>
-                      <td>
-                        <div className="collection-parts">
-                          {row.blade?.imageUrl && (
-                            <img
-                              className="collection-part-image"
-                              src={row.blade.imageUrl}
-                              alt={`${row.bladeName} blade`}
-                              title={`Blade: ${row.bladeName}`}
-                              referrerPolicy="no-referrer"
-                              loading="lazy"
-                            />
-                          )}
-                          {row.ratchet?.imageUrl && (
-                            <img
-                              className="collection-part-image"
-                              src={row.ratchet.imageUrl}
-                              alt={`${row.ratchetName} Ratchet`}
-                              title={`Ratchet: ${row.ratchetName}`}
-                              referrerPolicy="no-referrer"
-                              loading="lazy"
-                            />
-                          )}
-                          {row.bit?.imageUrl && (
-                            <img
-                              className="collection-part-image"
-                              src={row.bit.imageUrl}
-                              alt={`${row.bitName} Bit`}
-                              title={`Bit: ${row.bitName}`}
-                              referrerPolicy="no-referrer"
-                              loading="lazy"
-                            />
-                          )}
-                        </div>
-                      </td>
+            <>
+              {isEditingCollection && (
+                <>
+                  {pendingDeleteBuildIds.length > 0 ? (
+                    <div
+                      className="collection-delete-confirmation"
+                      role="group"
+                      aria-labelledby="collection-delete-title"
+                      aria-describedby="collection-delete-description"
+                    >
+                      <div>
+                        <h2 id="collection-delete-title">
+                          Delete {pendingDeleteBuildIds.length} selected{' '}
+                          {pendingDeleteBuildIds.length === 1
+                            ? 'build'
+                            : 'builds'}
+                          ?
+                        </h2>
+                        <p id="collection-delete-description">
+                          This can’t be undone.
+                        </p>
+                      </div>
+                      <div className="collection-delete-actions">
+                        <button
+                          className="collection-cancel-delete"
+                          type="button"
+                          onClick={() => setPendingDeleteBuildIds([])}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          className="collection-confirm-delete"
+                          type="button"
+                          onClick={deleteSelectedCollectionBuilds}
+                        >
+                          Delete builds
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="collection-edit-toolbar">
+                      <span>
+                        {selectedCollectionBuildIds.length} selected
+                      </span>
+                      <div className="collection-edit-actions">
+                        <button
+                          className="collection-select-all"
+                          type="button"
+                          onClick={toggleAllCollectionBuilds}
+                        >
+                          {allCollectionBuildsSelected
+                            ? 'Deselect all'
+                            : 'Select all'}
+                        </button>
+                        <button
+                          className="collection-delete-selected"
+                          type="button"
+                          disabled={selectedCollectionBuildIds.length === 0}
+                          onClick={() => {
+                            setPendingDeleteBuildIds(
+                              selectedCollectionBuildIds,
+                            )
+                            setCollectionActionFeedback(null)
+                          }}
+                        >
+                          Delete selected
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+              <div className="collection-table-scroll">
+                <table className="collection-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Build</th>
+                      <th scope="col">Parts</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {collectionRows.map((row) => {
+                      const isSelected = selectedCollectionBuildIds.includes(
+                        row.id,
+                      )
+
+                      return (
+                        <tr
+                          key={row.id}
+                          className={[
+                            isSelected && 'collection-row-selected',
+                            isEditingCollection &&
+                              pendingDeleteBuildIds.length === 0 &&
+                              'collection-row-editable',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                          aria-selected={
+                            isEditingCollection ? isSelected : undefined
+                          }
+                          onClick={
+                            isEditingCollection &&
+                            pendingDeleteBuildIds.length === 0
+                              ? () => toggleCollectionBuildSelection(row.id)
+                              : undefined
+                          }
+                        >
+                          <td className="collection-build-name">
+                            {isEditingCollection && (
+                              <label
+                                className="collection-build-select"
+                                onClick={(event) => event.stopPropagation()}
+                              >
+                                <input
+                                  className="collection-row-checkbox"
+                                  type="checkbox"
+                                  checked={isSelected}
+                                  disabled={pendingDeleteBuildIds.length > 0}
+                                  aria-label={`Select ${row.bladeName} build`}
+                                  onChange={() =>
+                                    toggleCollectionBuildSelection(row.id)
+                                  }
+                                />
+                                <span>
+                                  {[row.bladeName, row.ratchetName, row.bitName]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                </span>
+                              </label>
+                            )}
+                            {!isEditingCollection && (
+                              <span>
+                                {[row.bladeName, row.ratchetName, row.bitName]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            <div className="collection-parts">
+                              {row.blade?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.blade.imageUrl}
+                                  alt={`${row.bladeName} blade`}
+                                  title={`Blade: ${row.bladeName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                              {row.ratchet?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.ratchet.imageUrl}
+                                  alt={`${row.ratchetName} Ratchet`}
+                                  title={`Ratchet: ${row.ratchetName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                              {row.bit?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.bit.imageUrl}
+                                  alt={`${row.bitName} Bit`}
+                                  title={`Bit: ${row.bitName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+          {!collectionState.error && (
+            <section
+              className="collection-parts-section"
+              aria-labelledby="collection-parts-title"
+            >
+              <h2 id="collection-parts-title">Parts</h2>
+              <div className="collection-inventory-grid">
+                {[
+                  ['Blades', collectionInventory.blades],
+                  ['Ratchets', collectionInventory.ratchets],
+                  ['Bits', collectionInventory.bits],
+                ].map(([title, parts]) => {
+                  const sectionId = `collection-${title.toLowerCase()}-title`
+
+                  return (
+                    <section
+                      className="collection-inventory-group"
+                      key={title}
+                      aria-labelledby={sectionId}
+                    >
+                      <h3 id={sectionId}>{title}</h3>
+                      <table className="collection-inventory-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Image</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Qty</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {parts.length > 0 ? (
+                            parts.map((part) => (
+                              <tr key={part.key}>
+                                <td>
+                                  {part.imageUrl && (
+                                    <img
+                                      className="collection-inventory-image"
+                                      src={part.imageUrl}
+                                      alt=""
+                                      loading="lazy"
+                                      referrerPolicy="no-referrer"
+                                    />
+                                  )}
+                                </td>
+                                <td>{part.name}</td>
+                                <td>{part.count}</td>
+                              </tr>
+                            ))
+                          ) : (
+                            <tr>
+                              <td colSpan="3">No parts saved yet</td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </section>
+                  )
+                })}
+              </div>
+            </section>
           )}
         </section>
       )}
