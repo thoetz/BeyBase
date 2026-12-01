@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { extractHasbroAlias } from './hasbro-alias.js'
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url))
 const dataPath = path.join(projectRoot, 'src/data/beyblades.json')
@@ -68,9 +69,10 @@ async function importBlade(pageTitle) {
     action: 'query',
     format: 'json',
     formatversion: '2',
-    prop: 'pageimages',
+    prop: 'pageimages|categories',
     piprop: 'thumbnail|name',
     pithumbsize: '600',
+    cllimit: 'max',
     titles: pageTitle,
   })
   const page = pageResult.query?.pages?.[0]
@@ -84,12 +86,15 @@ async function importBlade(pageTitle) {
   })
   const wikitext = parsedPage.parse?.wikitext?.['*'] || ''
   const type = normalizeType(wikitext.match(/\|Type\s*=\s*([^\n|]+)/i)?.[1])
+  const system = [
+    ['Category:Custom Line', 'CX'],
+    ['Category:Unique Line', 'UX'],
+    ['Category:Basic Line', 'BX'],
+  ].find(([category]) =>
+    page.categories?.some((item) => item.title === category),
+  )?.[1]
 
-  const aliases = wikitext.match(/\|AKA\s*=\s*([\s\S]*?)(?=\n\|[^=]+\s*=|\n}})/i)?.[1]
-  const hasbroAlias = aliases
-    ?.split(/<br\s*\/?>(?:\s*<br\s*\/?>)?/i)
-    .map((alias) => alias.match(/^\s*(.*?)\s*(?:\(\[\[Hasbro(?:\|[^\]]+)?\]\]\)|$)/i)?.[1])
-    .find((alias) => alias && alias !== name)
+  const hasbroAlias = extractHasbroAlias(wikitext)
 
   let imageUrl = ''
   let imagePageUrl = ''
@@ -126,6 +131,7 @@ async function importBlade(pageTitle) {
     hasbroName: hasbroAlias || name,
     ...(type ? { type } : {}),
     series: 'Beyblade X',
+    ...(system ? { system } : {}),
     sourceName: 'Beyblade Wiki',
     sourceUrl: `https://beyblade.fandom.com/wiki/${encodeURIComponent(pageTitle.replaceAll(' ', '_'))}`,
     ...(imageUrl ? { imageUrl } : {}),

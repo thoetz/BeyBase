@@ -1,10 +1,64 @@
 [
   {
+    "id": "accel",
+    "name": "Accel",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Accel",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/8e/BitAccel.png/revision/latest?cb=20260815023830",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitAccel.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "ball",
+    "name": "Ball",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Ball",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/8c/BitBall.png/revision/latest?cb=20250608045235",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "bound-spike",
     "name": "Bound Spike",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Bound_Spike",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/88/BitBoundSpike.png/revision/latest?cb=20260926040323",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitBoundSpike.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "cyclone",
+    "name": "Cyclone",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Cyclone",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/fb/BitCyclone.png/revision/latest?cb=20260822063610",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitCyclone.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "disk-ball",
+    "name": "Disk Ball",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Disk_Ball",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/10/BitDiskBall.png/revision/latest?cb=20260815024201",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitDiskBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "disk-spike",
+    "name": "Disk Spike",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Disk_Spike",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/4/47/BitDiskSpike.png/revision/latest?cb=20260616044954",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitDiskSpike.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "dot",
+    "name": "Dot",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Dot",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/b2/BitDot.png/revision/latest?cb=20260826060342",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitDot.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": ""
   },
@@ -36,11 +90,29 @@
     "imageLicenseUrl": ""
   },
   {
+    "id": "free-flat",
+    "name": "Free Flat",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Free_Flat",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/b4/BitFreeFlat.png/revision/latest?cb=20260903173129",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitFreeFlat.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "gear-ball",
     "name": "Gear Ball",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Ball",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/97/BitGearBall.png/revision/latest?cb=20260809063653",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "gear-flat",
+    "name": "Gear Flat",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Flat",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/bd/BitGearFlat.png/revision/latest?cb=20260809063549",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearFlat.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": ""
   },
@@ -73,6 +145,33 @@
     "imageLicenseUrl": ""
   },
   {
+    "id": "gear-unite",
+    "name": "Gear Unite",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Gear_Unite",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/33/BitGearUnite.png/revision/latest?cb=20260415025452",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGearUnite.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "glide",
+    "name": "Glide",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Glide",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d5/BitGlide.png/revision/latest?cb=20260828064525",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitGlide.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "hexa",
+    "name": "Hexa",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Hexa",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/8c/BitHexa.png/revision/latest?cb=20260822062551",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitHexa.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "high-needle",
     "name": "High Needle",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_High_Needle",
@@ -91,6 +190,33 @@
     "imageLicenseUrl": ""
   },
   {
+    "id": "ignition",
+    "name": "Ignition",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Ignition",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/37/BitIgnition.png/revision/latest?cb=20260214040456",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitIgnition.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "jolt",
+    "name": "Jolt",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Jolt",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/10/BitJolt.png/revision/latest?cb=20260810211427",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitJolt.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "kick",
+    "name": "Kick",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Kick",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/4/47/BitKick.png/revision/latest?cb=20261028044102",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitKick.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "level",
     "name": "Level",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Level",
@@ -100,11 +226,38 @@
     "imageLicenseUrl": ""
   },
   {
+    "id": "low-cyclone",
+    "name": "Low Cyclone",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Cyclone",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/26/BitLowCyclone.png/revision/latest?cb=20260915034913",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowCyclone.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "low-flat",
     "name": "Low Flat",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Flat",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/0e/BitLowFlat.png/revision/latest?cb=20260802062128",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowFlat.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "low-orb",
+    "name": "Low Orb",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Orb",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/f4/BitLowOrb.png/revision/latest?cb=20261028043557",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowOrb.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "low-point",
+    "name": "Low Point",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Low_Point",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/27/BitLowPoint.png/revision/latest?cb=20261015031647",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitLowPoint.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": ""
   },
@@ -119,11 +272,119 @@
     "imageLicenseUrl": ""
   },
   {
+    "id": "merge",
+    "name": "Merge",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Merge",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/53/Merge_%28BX-00%29.png/revision/latest?cb=20260405071256",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Merge_(BX-00).png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "metal-needle",
+    "name": "Metal Needle",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Metal_Needle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/4/47/BitMetalNeedle.png/revision/latest?cb=20260822063244",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitMetalNeedle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "metal-orb",
+    "name": "Metal Orb",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Metal_Orb",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/a1/BitMetalOrb.png/revision/latest?cb=20261113034951",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitMetalOrb.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "metal-taper",
+    "name": "Metal Taper",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Metal_Taper",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/3b/BitMetalTaper.png/revision/latest?cb=20261015032927",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitMetalTaper.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "narrow",
+    "name": "Narrow",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Narrow",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d6/BitNarrow.png/revision/latest?cb=20260517043012",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitNarrow.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "needle",
+    "name": "Needle",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Needle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/26/BitNeedle.png/revision/latest?cb=20250609060238",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitNeedle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "orb",
+    "name": "Orb",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Orb",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/17/BitOrb.png/revision/latest?cb=20260803014115",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitOrb.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
     "id": "point",
     "name": "Point",
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Point",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/bf/BitPoint.png/revision/latest?cb=20260803013833",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitPoint.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "quake",
+    "name": "Quake",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Quake",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/e/ed/BitQuake.png/revision/latest?cb=20260819065239",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitQuake.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "rubber-accel",
+    "name": "Rubber Accel",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Rubber_Accel",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/5a/BitRubberAccel.png/revision/latest?cb=20260926040640",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitRubberAccel.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "rush",
+    "name": "Rush",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Rush",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/e/e1/BitRush.png/revision/latest?cb=20260808045328",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitRush.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "spike",
+    "name": "Spike",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Spike",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/7/7d/BitSpike.png/revision/latest?cb=20260808045148",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitSpike.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "taper",
+    "name": "Taper",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Taper",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/ad/BitTaper.png/revision/latest?cb=20250317055452",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitTaper.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": ""
   },
@@ -142,6 +403,87 @@
     "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Trans_Point",
     "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d0/BitTransPoint.png/revision/latest?cb=20261019211524",
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitTransPoint.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "under-flat",
+    "name": "Under Flat",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Under_Flat",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/55/BitUnderFlat.png/revision/latest?cb=20261111034421",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitUnderFlat.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "under-needle",
+    "name": "Under Needle",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Under_Needle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/16/BitUnderNeedle.png/revision/latest?cb=20261019212037",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitUnderNeedle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "unite",
+    "name": "Unite",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Unite",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/a0/BitUnite.png/revision/latest?cb=20260822063426",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitUnite.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "vortex",
+    "name": "Vortex",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Vortex",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/f9/BitVortex.png/revision/latest?cb=20261028043323",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitVortex.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "wall-ball",
+    "name": "Wall Ball",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Wall_Ball",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/38/BitWallBall.png/revision/latest?cb=20261111034036",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitWallBall.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "wall-wedge",
+    "name": "Wall Wedge",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Wall_Wedge",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/9a/BitWallWedge.png/revision/latest?cb=20260115043200",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitWallWedge.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "wedge",
+    "name": "Wedge",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Wedge",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/29/BitWedge.png/revision/latest?cb=20261028043835",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitWedge.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "yielding",
+    "name": "Yielding",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Yielding",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/f1/BitYielding.png/revision/latest?cb=20260214043217",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitYielding.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": ""
+  },
+  {
+    "id": "zap",
+    "name": "Zap",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Bit_-_Zap",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/6/61/BitZap.png/revision/latest?cb=20261028044614",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BitZap.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": ""
   }

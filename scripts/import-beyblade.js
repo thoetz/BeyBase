@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { extractHasbroAlias } from './hasbro-alias.js'
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url))
 const dataPath = path.join(projectRoot, 'src/data/beyblades.json')
@@ -43,7 +44,7 @@ async function fetchApi(params) {
 const requestedTitle = getOption('title')
 if (!requestedTitle) {
   throw new Error(
-    'Usage: npm run import:beyblade -- --title "GloryValkyrie LF" [--id glory-valkyrie] [--image "File:..."] [--default-ratchet 1-60] [--default-bit LF] [--default-bit-name "Low Flat"] [--series "Beyblade X"]',
+    'Usage: npm run import:beyblade -- --title "GloryValkyrie LF" [--id glory-valkyrie] [--image "File:..."] [--default-ratchet 1-60] [--default-bit LF] [--default-bit-name "Low Flat"] [--integrated-ratchet] [--series "Beyblade X"]',
   )
 }
 
@@ -51,9 +52,10 @@ const pageResult = await fetchApi({
   action: 'query',
   format: 'json',
   formatversion: '2',
-  prop: 'pageimages',
+  prop: 'pageimages|categories',
   piprop: 'thumbnail|name',
   pithumbsize: '600',
+  cllimit: 'max',
   titles: requestedTitle,
 })
 
@@ -69,13 +71,7 @@ const parsedPage = await fetchApi({
   prop: 'wikitext',
 })
 const wikitext = parsedPage.parse?.wikitext?.['*'] || ''
-const aliases = wikitext.match(/\|AKA\s*=\s*([\s\S]*?)(?=\n\|[^=]+\s*=|\n}})/i)?.[1]
-const hasbroAlias = aliases
-  ?.split(/<br\s*\/?>/i)
-  .map((alias) =>
-    alias.match(/^\s*(.*?)\s*\(\[\[Hasbro(?:\|[^\]]+)?\]\]\)\s*$/i)?.[1],
-  )
-  .find(Boolean)
+const hasbroAlias = extractHasbroAlias(wikitext)
 
 const selectedImage = getOption('image') || page.pageimage
 if (!selectedImage) {
@@ -83,6 +79,13 @@ if (!selectedImage) {
     `No page image found for "${page.title}". Choose one with --image "File:..."`,
   )
 }
+const system = [
+  ['Category:Custom Line', 'CX'],
+  ['Category:Unique Line', 'UX'],
+  ['Category:Basic Line', 'BX'],
+].find(([category]) =>
+  page.categories?.some((item) => item.title === category),
+)?.[1]
 
 const imageTitle = selectedImage.startsWith('File:')
   ? selectedImage
@@ -112,6 +115,7 @@ const entry = {
   hasbroName: getOption('hasbro-name') || hasbroAlias || page.title,
   sourceName: 'Beyblade Wiki',
   sourceUrl: `https://beyblade.fandom.com/wiki/${encodeURIComponent(page.title.replaceAll(' ', '_'))}`,
+  ...(system ? { system } : {}),
   imageUrl: imageInfo.thumburl || imageInfo.url,
   imagePageUrl: imageInfo.descriptionurl,
   imageLicense: metadata.LicenseShortName?.value?.trim() || 'Unverified',
@@ -125,6 +129,7 @@ const series = getOption('series')
 if (defaultBit) entry.defaultBit = defaultBit
 if (defaultBitName) entry.defaultBitName = defaultBitName
 if (defaultRatchet) entry.defaultRatchet = defaultRatchet
+if (args.includes('--integrated-ratchet')) entry.hasIntegratedRatchet = true
 if (series) entry.series = series
 
 let existingEntries = []
