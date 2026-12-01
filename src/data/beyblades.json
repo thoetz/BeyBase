@@ -15,7 +15,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeAeroPegasus.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "3-70-accel",
+        "ratchet": "3-70",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "All In One Set",
+            "productCode": "BX-53",
+            "type": "All-in-One Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/All_In_One_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/AeroPegasus_3-70A"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "AeroPegasus 3-70A",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/AeroPegasus_3-70A",
+            "comboUrl": "https://beyblade.fandom.com/wiki/AeroPegasus_3-70A"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "blackshell",
@@ -30,7 +58,86 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeBlackShell.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-85-spike",
+        "ratchet": "3-85",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Calibur Samurai and Obsidian Shell Dual Pack",
+            "productCode": "G2754",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Calibur_Samurai_and_Obsidian_Shell_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Obsidian_Shell_3-85S"
+          }
+        ]
+      },
+      {
+        "id": "4-60-dot",
+        "ratchet": "4-60",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/BlackShell_4-60D"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Obsidian Shell 4-60D",
+            "productCode": "G1533",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Obsidian_Shell_4-60D",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Obsidian_Shell_4-60D"
+          }
+        ]
+      },
+      {
+        "id": "9-80-ball",
+        "ratchet": "9-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/BlackShell_9-80B"
+          }
+        ]
+      },
+      {
+        "id": "7-70-wall-ball",
+        "ratchet": "7-70",
+        "bitName": "Wall Ball",
+        "bit": "WB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 7",
+            "productCode": "CX-08",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._7_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/BlackShell_7-70WB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bumblebee",
@@ -45,7 +152,43 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Bumblebee_3-60GP.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-gear-point",
+        "ratchet": "3-60",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Bumblebee and Shockwave Multipack Set",
+            "productCode": "G1692",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bumblebee_and_Shockwave_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Bumblebee_3-60GP"
+          }
+        ]
+      },
+      {
+        "id": "1-60-wedge",
+        "ratchet": "1-60",
+        "bitName": "Wedge",
+        "bit": "W",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Optimus Prime and Bumblebee Multipack Set",
+            "productCode": "G3797",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Bumblebee_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Bumblebee_1-60W"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "captain-america",
@@ -60,7 +203,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Captain_America_4-70GB.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-70-gear-ball",
+        "ratchet": "4-70",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Captain America and Red Hulk Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Captain_America_and_Red_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Captain_America_4-70GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Captain America and Red Hulk Multipack Set",
+            "productCode": "G1690",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Captain_America_and_Red_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Captain_America_4-70GB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "chewbacca",
@@ -75,13 +246,44 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Chewbacca_4-80LF.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-low-flat",
+        "ratchet": "4-80",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Chewbacca and Stormtrooper Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chewbacca_and_Stormtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Chewbacca_4-80LF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Chewbacca and Stormtrooper Multipack Set",
+            "productCode": "G1695",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chewbacca_and_Stormtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Chewbacca_4-80LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "clamp-crab",
     "name": "Clamp Crab",
     "takaraTomyName": "Clamp Crab",
     "hasbroName": "Clamp Crab",
+    "defaultBit": "S",
+    "defaultBitName": "Spike",
+    "defaultRatchet": "9-65",
     "type": "Stamina",
     "series": "Beyblade X",
     "sourceName": "Beyblade Wiki",
@@ -90,7 +292,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeClampCrab.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-65-spike",
+        "ratchet": "9-65",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Clamp Crab and Crest Leon Dual Pack",
+            "productCode": "G2759",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Clamp_Crab_and_Crest_Leon_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Clamp_Crab_9-65S"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "clockmirage",
@@ -105,7 +326,70 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeClockMirage.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "9-65-ball",
+        "ratchet": "9-65",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ClockMirage Select",
+            "productCode": "UX-16",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ClockMirage_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ClockMirage_9-65B"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ClockMirage Select",
+            "productCode": "UX-16",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ClockMirage_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ClockMirage_9-65B"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ClockMirage Select",
+            "productCode": "UX-16",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ClockMirage_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ClockMirage_9-65B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Mirage Clock 9-65B",
+            "productCode": "G2737",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Mirage_Clock_9-65B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mirage_Clock_9-65B"
+          }
+        ]
+      },
+      {
+        "id": "4-55-metal-orb",
+        "ratchet": "4-55",
+        "bitName": "Metal Orb",
+        "bit": "MO",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 12",
+            "productCode": "BX-55",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._12_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ClockMirage_4-55MO"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "cobaltdragoon",
@@ -120,7 +404,96 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeCobaltDragoon.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-80-flat",
+        "ratchet": "9-80",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 9",
+            "productCode": "BX-48",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._9_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDragoon_9-80F"
+          }
+        ]
+      },
+      {
+        "id": "4-55-wall-ball",
+        "ratchet": "4-55",
+        "bitName": "Wall Ball",
+        "bit": "WB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 7",
+            "productCode": "CX-08",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._7_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDragoon_4-55WB"
+          }
+        ]
+      },
+      {
+        "id": "2-60-cyclone",
+        "ratchet": "2-60",
+        "bitName": "Cyclone",
+        "bit": "C",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "CobaltDragoon 2-60C",
+            "productCode": "BX-34",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/CobaltDragoon_2-60C",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDragoon_2-60C"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "CobaltDragoon 2-60C",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/CobaltDragoon_2-60C",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDragoon_2-60C"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cobalt Dragoon Deluxe Left-Spin String Launcher Set",
+            "productCode": "G1491",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cobalt_Dragoon_Deluxe_Left-Spin_String_Launcher_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cobalt_Dragoon_2-60C"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Deluxe String Launcher 2-Pack",
+            "productCode": "G2951",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Deluxe_String_Launcher_2-Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cobalt_Dragoon_2-60C"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cobalt Dragoon 2-60C",
+            "productCode": "G5289",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cobalt_Dragoon_2-60C",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cobalt_Dragoon_2-60C"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "cobaltdrake",
@@ -135,7 +508,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeCobaltDrake.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-flat",
+        "ratchet": "4-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "CobaltDrake 4-60F",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/CobaltDrake_4-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDrake_4-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cobalt Drake 4-60F",
+            "productCode": "G2736",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cobalt_Drake_4-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cobalt_Drake_4-60F"
+          }
+        ]
+      },
+      {
+        "id": "9-60-rush",
+        "ratchet": "9-60",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set Infinity",
+            "productCode": "BX-46",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set_Infinity",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CobaltDrake_9-60R"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "crimsongaruda",
@@ -150,7 +568,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeCrimsonGaruda.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "7-80-gear-unite",
+        "ratchet": "7-80",
+        "bitName": "Gear Unite",
+        "bit": "GU",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 10",
+            "productCode": "CX-17",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._10_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CrimsonGaruda_7-80GU"
+          }
+        ]
+      },
+      {
+        "id": "4-70-trans-point",
+        "ratchet": "4-70",
+        "bitName": "Trans Point",
+        "bit": "TP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "CrimsonGaruda 4-70TP",
+            "productCode": "BX-38",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/CrimsonGaruda_4-70TP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CrimsonGaruda_4-70TP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Scarlet Garuda 4-70TP",
+            "productCode": "G1673",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Scarlet_Garuda_4-70TP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Scarlet_Garuda_4-70TP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bite-croc",
@@ -168,7 +631,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Bite_Croc_3-60LF.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-60-quake",
+        "ratchet": "2-60",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "CrocoCrunch 2-60Q",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/CrocoCrunch_2-60Q",
+            "comboUrl": "https://beyblade.fandom.com/wiki/CrocoCrunch_2-60Q"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Bite Croc Deluxe String Launcher & Custom Grip Set",
+            "productCode": "G3083",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bite_Croc_Deluxe_String_Launcher_%26_Custom_Grip_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Bite_Croc_2-60Q"
+          }
+        ]
+      },
+      {
+        "id": "3-60-low-flat",
+        "ratchet": "3-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Bite Croc and Sting Unicorn Dual Pack",
+            "productCode": "G0199",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bite_Croc_and_Sting_Unicorn_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Bite_Croc_3-60LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "darth-vader",
@@ -183,7 +691,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Darth_Vader_4-60P.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-point",
+        "ratchet": "4-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Luke Skywalker and Darth Vader Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Luke_Skywalker_and_Darth_Vader_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Darth_Vader_4-60P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Luke Skywalker and Darth Vader Multipack Set",
+            "productCode": "G0290",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Luke_Skywalker_and_Darth_Vader_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Darth_Vader_4-60P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "doctor-doom",
@@ -198,7 +734,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Doctor_Doom_0-80LO.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "0-80-low-orb",
+        "ratchet": "0-80",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Mister Fantastic and Doctor Doom Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Mister_Fantastic_and_Doctor_Doom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Doctor_Doom_0-80LO"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Mister Fantastic and Doctor Doom Multipack Set",
+            "productCode": "G3063",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Mister_Fantastic_and_Doctor_Doom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Doctor_Doom_0-80LO"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dracielshield",
@@ -213,7 +777,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDracielShield.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "7-60-dot",
+        "ratchet": "7-60",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DracielShield 7-60D",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DracielShield_7-60D",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DracielShield_7-60D"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Draciel Shield 7-60D",
+            "productCode": "G2218",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Draciel_Shield_7-60D",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Draciel_Shield_7-60D"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dragoonstorm",
@@ -228,7 +820,44 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDragoonStorm.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-rubber-accel",
+        "ratchet": "4-60",
+        "bitName": "Rubber Accel",
+        "bit": "RA",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "BX-00",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DragoonStorm_4-60RA"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "DragoonStorm 4-60RA",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DragoonStorm_4-60RA",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DragoonStorm_4-60RA"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "G1844",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DragoonStorm_4-60RA"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dranbuster",
@@ -246,7 +875,130 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDranBuster.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "5-70-disk-ball",
+        "ratchet": "5-70",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Buster Dran 5-70DB",
+            "productCode": "G1751",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Buster_Dran_5-70DB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Buster_Dran_5-70DB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Buster Dran 5-70DB",
+            "productCode": "G3611",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Buster_Dran_5-70DB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Buster_Dran_5-70DB"
+          }
+        ]
+      },
+      {
+        "id": "1-60-accel",
+        "ratchet": "1-60",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranBuster 1-60A",
+            "productCode": "UX-01",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranBuster_1-60A",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_1-60A"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set U",
+            "productCode": "UX-04",
+            "type": "Battle Entry Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set_U",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_1-60A"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "DranBuster 1-60A",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranBuster_1-60A",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_1-60A"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Buster Dran 1-60A",
+            "productCode": "G1536",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Buster_Dran_1-60A",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Buster_Dran_1-60A"
+          }
+        ]
+      },
+      {
+        "id": "3-70-needle",
+        "ratchet": "3-70",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Dran Deck Starter",
+            "productCode": "UX-00",
+            "type": "Starter Pack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dran_Deck_Starter",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_3-70N"
+          }
+        ]
+      },
+      {
+        "id": "5-80-metal-needle",
+        "ratchet": "5-80",
+        "bitName": "Metal Needle",
+        "bit": "MN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 7",
+            "productCode": "CX-08",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._7_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_5-80MN"
+          }
+        ]
+      },
+      {
+        "id": "2-80-quake",
+        "ratchet": "2-80",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 9",
+            "productCode": "BX-48",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._9_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranBuster_2-80Q"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "drandagger",
@@ -261,7 +1013,155 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDranDagger.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-70-quake",
+        "ratchet": "4-70",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Dagger Dran 4-70Q",
+            "productCode": "G1670",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dagger_Dran_4-70Q",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dagger_Dran_4-70Q"
+          }
+        ]
+      },
+      {
+        "id": "2-80-gear-point",
+        "ratchet": "2-80",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranDagger 2-80GP",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranDagger_2-80GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_2-80GP"
+          }
+        ]
+      },
+      {
+        "id": "4-60-rush",
+        "ratchet": "4-60",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranDagger Deck Set",
+            "productCode": "BX-20",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranDagger_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_4-60R"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "BBLD Booster",
+            "productCode": "BX-00",
+            "type": "Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/BBLD_Booster",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_4-60R"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "BBLD Booster",
+            "productCode": "BX-00",
+            "type": "Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/BBLD_Booster",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_4-60R"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Xtreme Battle Set",
+            "productCode": "F9588",
+            "type": "Battle Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Xtreme_Battle_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dagger_Dran_4-60R"
+          }
+        ]
+      },
+      {
+        "id": "7-55-glide",
+        "ratchet": "7-55",
+        "bitName": "Glide",
+        "bit": "G",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 8",
+            "productCode": "UX-18",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._8_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_7-55G"
+          }
+        ]
+      },
+      {
+        "id": "9-60-low-flat",
+        "ratchet": "9-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Dran Deck Starter",
+            "productCode": "UX-00",
+            "type": "Starter Pack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dran_Deck_Starter",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_9-60LF"
+          }
+        ]
+      },
+      {
+        "id": "7-55-kick",
+        "ratchet": "7-55",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Brace Triceratops and Dagger Dran Dual Pack",
+            "productCode": "G2763",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Brace_Triceratops_and_Dagger_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dagger_Dran_7-55K"
+          }
+        ]
+      },
+      {
+        "id": "4-70-point",
+        "ratchet": "4-70",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranDagger_4-70P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dranstrike",
@@ -276,7 +1176,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDranStrike.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-50-free-flat",
+        "ratchet": "4-50",
+        "bitName": "Free Flat",
+        "bit": "FF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranStrike 4-50FF",
+            "productCode": "BX-49",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranStrike_4-50FF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranStrike_4-50FF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Strike Dran 4-50FF",
+            "productCode": "G2742",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Strike_Dran_4-50FF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Strike_Dran_4-50FF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dransword",
@@ -291,7 +1219,150 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDranSword.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-ball",
+        "ratchet": "3-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Gale Wyvern and Sword Dran Dual Pack",
+            "productCode": "G1543",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Gale_Wyvern_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sword_Dran_3-80B"
+          }
+        ]
+      },
+      {
+        "id": "4-80-disk-ball",
+        "ratchet": "4-80",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Dran Deck Starter",
+            "productCode": "UX-00",
+            "type": "Starter Pack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dran_Deck_Starter",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_4-80DB"
+          }
+        ]
+      },
+      {
+        "id": "3-60-flat",
+        "ratchet": "3-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranSword 3-60F",
+            "productCode": "BX-01",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranSword_3-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Start Dash Set",
+            "productCode": "BX-07",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Start_Dash_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set",
+            "productCode": "BX-17",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "DranSword 3-60F Entry Package",
+            "productCode": "BX-22",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranSword_3-60F_Entry_Package",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "BX-00",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "DranSword 3-60F",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranSword_3-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Sword Dran 3-60F",
+            "productCode": "F9580",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Sword_Dran_3-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sword_Dran_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Tail Viper and Sword Dran Dual Pack",
+            "productCode": "G0197",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Tail_Viper_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sword_Dran_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Tackle Goat and Sword Dran Dual Pack",
+            "productCode": "G1688",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Tackle_Goat_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sword_Dran_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "G1844",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranSword_3-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dranzerspiral",
@@ -306,7 +1377,53 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDranzerSpiral.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-taper",
+        "ratchet": "3-80",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranzerSpiral 3-80T",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranzerSpiral_3-80T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DranzerSpiral_3-80T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Dranzer Spiral 3-80T",
+            "productCode": "F9584",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Dranzer Spiral 3-80T",
+            "productCode": "F9585",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Dranzer Spiral 3-80T",
+            "productCode": "G1842",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Dranzer_Spiral_3-80T"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "drigerslash",
@@ -321,7 +1438,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeDrigerSlash.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-point",
+        "ratchet": "4-80",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DrigerSlash 4-80P",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DrigerSlash_4-80P",
+            "comboUrl": "https://beyblade.fandom.com/wiki/DrigerSlash_4-80P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Driger Slash 4-80P",
+            "productCode": "G1843",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Driger_Slash_4-80P",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Driger_Slash_4-80P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "general-grievous",
@@ -336,7 +1481,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:General_Grievous_3-80HN.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-high-needle",
+        "ratchet": "3-80",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Obi-Wan Kenobi and General Grievous Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_and_General_Grievous_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/General_Grievous_3-80HN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Obi-Wan Kenobi and General Grievous Multipack Set",
+            "productCode": "G1694",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_and_General_Grievous_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/General_Grievous_3-80HN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ghostcircle",
@@ -351,7 +1524,86 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeGhostCircle.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "4-60-low-rush",
+        "ratchet": "4-60",
+        "bitName": "Low Rush",
+        "bit": "LR",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Circle Ghost and Hack Viking Dual Pack",
+            "productCode": "G2755",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Circle_Ghost_and_Hack_Viking_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Circle_Ghost_4-60LR"
+          }
+        ]
+      },
+      {
+        "id": "m-85-disk-spike",
+        "ratchet": "M-85",
+        "bitName": "Disk Spike",
+        "bit": "DS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 11",
+            "productCode": "BX-50",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._11_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GhostCircle_M-85DS"
+          }
+        ]
+      },
+      {
+        "id": "0-80-gear-ball",
+        "ratchet": "0-80",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GhostCircle_0-80GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Circle Ghost and Chain Incendio Dual Pack",
+            "productCode": "G1687",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Circle_Ghost_and_Chain_Incendio_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Circle_Ghost_0-80GB"
+          }
+        ]
+      },
+      {
+        "id": "4-60-hexa",
+        "ratchet": "4-60",
+        "bitName": "Hexa",
+        "bit": "H",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GhostCircle_4-60H"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "gill-shark",
@@ -366,7 +1618,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Gill_Shark_4-70O.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-60-free-ball",
+        "ratchet": "5-60",
+        "bitName": "Free Ball",
+        "bit": "FB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "EmperorMight Deck Set",
+            "productCode": "CX-11",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/EmperorMight_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkGill_5-60FB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "X-treme Battlers Pack",
+            "productCode": "G3028",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/X-treme_Battlers_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gill_Shark_5-60FB"
+          }
+        ]
+      },
+      {
+        "id": "4-70-orb",
+        "ratchet": "4-70",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Pearl Tiger and Gill Shark Dual Pack",
+            "productCode": "G1686",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Pearl_Tiger_and_Gill_Shark_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gill_Shark_4-70O"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rival Rumble Pack",
+            "productCode": "G3084",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rival_Rumble_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gill_Shark_4-70O"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "glare-cyclops",
@@ -381,7 +1687,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeCyclopsEye.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "7-55-free-ball",
+        "ratchet": "7-55",
+        "bitName": "Free Ball",
+        "bit": "FB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Glare Cyclops 7-55FB",
+            "productCode": "G4569",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Glare_Cyclops_7-55FB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Glare_Cyclops_7-55FB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "glory-valkyrie",
@@ -414,7 +1739,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeGolemRock.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "1-60-under-needle",
+        "ratchet": "1-60",
+        "bitName": "Under Needle",
+        "bit": "UN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "GolemRock 1-60UN",
+            "productCode": "UX-13",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/GolemRock_1-60UN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GolemRock_1-60UN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rock Golem 1-60UN",
+            "productCode": "G1646",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rock_Golem_1-60UN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rock_Golem_1-60UN"
+          }
+        ]
+      },
+      {
+        "id": "m-85-high-needle",
+        "ratchet": "M-85",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "EmperorMight Deck Set",
+            "productCode": "CX-11",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/EmperorMight_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GolemRock_M-85HN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "X-treme Battlers Pack",
+            "productCode": "G3028",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/X-treme_Battlers_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rock_Golem_M-85HN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "green-goblin",
@@ -429,7 +1808,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Green_Goblin_9-80HT.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-80-high-taper",
+        "ratchet": "9-80",
+        "bitName": "High Taper",
+        "bit": "HT",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Miles Morales and Green Goblin Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Miles_Morales_and_Green_Goblin_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Green_Goblin_9-80HT"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Miles Morales and Green Goblin Multipack Set",
+            "productCode": "G1691",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Miles_Morales_and_Green_Goblin_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Green_Goblin_9-80HT"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "grogu",
@@ -444,7 +1851,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeGrogu.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-85-elevate",
+        "ratchet": "3-85",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Grogu and Snowtrooper Multipack Set",
+            "productCode": "G3061",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Grogu_and_Snowtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Grogu_3-85E"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "gust-bat",
@@ -459,7 +1885,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeBatGust.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-85-gear-point",
+        "ratchet": "3-85",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Gust Bat 3-85GP",
+            "productCode": "G2733",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Gust_Bat_3-85GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gust_Bat_3-85GP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hack-viking",
@@ -474,7 +1919,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeHackViking.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "4-55-orb",
+        "ratchet": "4-55",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Circle Ghost and Hack Viking Dual Pack",
+            "productCode": "G2755",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Circle_Ghost_and_Hack_Viking_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Hack_Viking_4-55O"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "heavensring",
@@ -489,7 +1953,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeRingAether.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "6-60-trans-point",
+        "ratchet": "6-60",
+        "bitName": "Trans Point",
+        "bit": "TP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 11",
+            "productCode": "BX-50",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._11_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HeavensRing_6-60TP"
+          }
+        ]
+      },
+      {
+        "id": "0-80-disk-spike",
+        "ratchet": "0-80",
+        "bitName": "Disk Spike",
+        "bit": "DS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 11",
+            "productCode": "BX-50",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._11_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HeavensRing_0-80DS"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Ring Aether 0-80DS",
+            "productCode": "G4571",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Ring_Aether_0-80DS",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Ring_Aether_0-80DS"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hellschain",
@@ -504,7 +2013,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeHellsChain.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-80-orb",
+        "ratchet": "9-80",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsChain_9-80O"
+          }
+        ]
+      },
+      {
+        "id": "5-60-high-taper",
+        "ratchet": "5-60",
+        "bitName": "High Taper",
+        "bit": "HT",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsChain Deck Set",
+            "productCode": "BX-21",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsChain_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsChain_5-60HT"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Chain Incendio and Arrow Wizard Dual Pack",
+            "productCode": "G0196",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chain_Incendio_and_Arrow_Wizard_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Chain_Incendio_5-60HT"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Circle Ghost and Chain Incendio Dual Pack",
+            "productCode": "G1687",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Circle_Ghost_and_Chain_Incendio_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Chain_Incendio_5-60HT"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hellshammer",
@@ -519,7 +2082,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeHellsHammer.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "3-85-gear-unite",
+        "ratchet": "3-85",
+        "bitName": "Gear Unite",
+        "bit": "GU",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 10",
+            "productCode": "CX-17",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._10_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsHammer_3-85GU"
+          }
+        ]
+      },
+      {
+        "id": "3-70-hexa",
+        "ratchet": "3-70",
+        "bitName": "Hexa",
+        "bit": "H",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsHammer 3-70H",
+            "productCode": "UX-02",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsHammer_3-70H",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsHammer_3-70H"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Bey Kick Off Set",
+            "productCode": "UX-00",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bey_Kick_Off_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsHammer_3-70H"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Hammer Incendio 3-70H",
+            "productCode": "G1752",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Hammer_Incendio_3-70H",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Hammer_Incendio_3-70H"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hellsscythe",
@@ -534,7 +2151,121 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeHellsScythe.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-flat",
+        "ratchet": "3-80",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsScythe 3-80F",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsScythe_3-80F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_3-80F"
+          }
+        ]
+      },
+      {
+        "id": "4-60-taper",
+        "ratchet": "4-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsScythe 4-60T",
+            "productCode": "BX-02",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsScythe_4-60T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_4-60T"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "HellsScythe 4-60T",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsScythe_4-60T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_4-60T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Scythe Incendio 4-60T",
+            "productCode": "F9583",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Scythe_Incendio_4-60T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Scythe_Incendio_4-60T"
+          }
+        ]
+      },
+      {
+        "id": "3-80-ball",
+        "ratchet": "3-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "3on3 Deck Set",
+            "productCode": "BX-08",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/3on3_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_3-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Scythe Incendio 3-80B",
+            "productCode": "G0285",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Scythe_Incendio_3-80B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Scythe_Incendio_3-80B"
+          }
+        ]
+      },
+      {
+        "id": "3-85-gear-ball",
+        "ratchet": "3-85",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 9",
+            "productCode": "BX-48",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._9_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_3-85GB"
+          }
+        ]
+      },
+      {
+        "id": "4-80-low-flat",
+        "ratchet": "4-80",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HellsScythe_4-80LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hover-wyvern",
@@ -549,7 +2280,60 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWyvernHover.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "8-80-ball",
+        "ratchet": "8-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsNether Deck Set",
+            "productCode": "UX-21",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsNether_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernHover_8-80B"
+          }
+        ]
+      },
+      {
+        "id": "2-80-gear-needle",
+        "ratchet": "2-80",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "WyvernHover 2-80GN",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WyvernHover_2-80GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernHover_2-80GN"
+          }
+        ]
+      },
+      {
+        "id": "3-85-needle",
+        "ratchet": "3-85",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Drop Attack Battle Set",
+            "productCode": "G0842",
+            "type": "Battle Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Drop_Attack_Battle_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Hover_Wyvern_3-85N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hulk",
@@ -564,7 +2348,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeHulk.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-85-needle",
+        "ratchet": "3-85",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Spider-Man and Hulk Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Hulk_3-85N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spider-Man and Hulk Multipack Set",
+            "productCode": "G3064",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Hulk_3-85N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "impactdrake",
@@ -582,7 +2394,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeImpactDrake.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "7-55-free-ball",
+        "ratchet": "7-55",
+        "bitName": "Free Ball",
+        "bit": "FB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 11",
+            "productCode": "BX-50",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._11_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ImpactDrake_7-55FB"
+          }
+        ]
+      },
+      {
+        "id": "9-60-low-rush",
+        "ratchet": "9-60",
+        "bitName": "Low Rush",
+        "bit": "LR",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "ImpactDrake 9-60LR",
+            "productCode": "UX-11",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/ImpactDrake_9-60LR",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ImpactDrake_9-60LR"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Drop Attack Battle Set",
+            "productCode": "G0842",
+            "type": "Battle Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Drop_Attack_Battle_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Impact_Drake_9-60LR"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "iron-man",
@@ -597,7 +2454,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Iron_Man_4-80B.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-ball",
+        "ratchet": "4-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Iron Man and Thanos Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Iron_Man_and_Thanos_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Iron_Man_4-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Iron Man and Thanos Multipack Set",
+            "productCode": "G0287",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Iron_Man_and_Thanos_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Iron_Man_4-80B"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "knife-shinobi",
@@ -612,7 +2497,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeKnifeShinobi.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-high-needle",
+        "ratchet": "4-80",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Knife Shinobi and Keel Shark Dual Pack",
+            "productCode": "G0190",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Knife_Shinobi_and_Keel_Shark_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Knife_Shinobi_4-80HN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beat Tyranno and Knife Shinobi Dual Pack",
+            "productCode": "G1542",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beat_Tyranno_and_Knife_Shinobi_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Knife_Shinobi_4-80HN"
+          }
+        ]
+      },
+      {
+        "id": "4-60-low-flat",
+        "ratchet": "4-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Beyblade X: Xone",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_X%3A_Xone",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShinobiKnife_4-60LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "knightlance",
@@ -627,7 +2557,87 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeKnightLance.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-high-needle",
+        "ratchet": "4-80",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "KnightLance 4-80HN",
+            "productCode": "BX-13",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/KnightLance_4-80HN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightLance_4-80HN"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "BBLD Booster",
+            "productCode": "BX-00",
+            "type": "Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/BBLD_Booster",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightLance_4-80HN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Lance Knight 4-80HN",
+            "productCode": "G0184",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Lance_Knight_4-80HN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Lance_Knight_4-80HN"
+          }
+        ]
+      },
+      {
+        "id": "4-60-gear-ball",
+        "ratchet": "4-60",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightLance_4-60GB"
+          }
+        ]
+      },
+      {
+        "id": "3-60-low-flat",
+        "ratchet": "3-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsChain Deck Set",
+            "productCode": "BX-21",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsChain_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightLance_3-60LF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Lance Knight 3-60LF",
+            "productCode": "G1671",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Lance_Knight_3-60LF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Lance_Knight_3-60LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "knightmail",
@@ -642,7 +2652,44 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeKnightMail.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "3-85-bound-spike",
+        "ratchet": "3-85",
+        "bitName": "Bound Spike",
+        "bit": "BS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Customize Set U",
+            "productCode": "UX-10",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Customize_Set_U",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightMail_3-85BS"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "KnightMail 3-85BS",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/KnightMail_3-85BS",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightMail_3-85BS"
+          },
+          {
+            "market": "Hasbro",
+            "name": "X-treme Expansion Pack",
+            "productCode": "G3195",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/X-treme_Expansion_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mail_Knight_3-85BS"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "knightshield",
@@ -657,7 +2704,113 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeKnightShield.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-taper",
+        "ratchet": "4-80",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "3on3 Deck Set",
+            "productCode": "BX-08",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/3on3_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_4-80T"
+          }
+        ]
+      },
+      {
+        "id": "5-80-taper",
+        "ratchet": "5-80",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranDagger Deck Set",
+            "productCode": "BX-20",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranDagger_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_5-80T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Yell Kong and Helm Knight Dual Pack",
+            "productCode": "G0198",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yell_Kong_and_Helm_Knight_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Helm_Knight_5-80T"
+          }
+        ]
+      },
+      {
+        "id": "4-60-low-flat",
+        "ratchet": "4-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_4-60LF"
+          }
+        ]
+      },
+      {
+        "id": "3-80-needle",
+        "ratchet": "3-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "KnightShield 3-80N",
+            "productCode": "BX-04",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/KnightShield_3-80N",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_3-80N"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "KnightShield 3-80N",
+            "productCode": "BX-06",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/KnightShield_3-80N",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_3-80N"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "All In One Set",
+            "productCode": "BX-53",
+            "type": "All-in-One Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/All_In_One_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/KnightShield_3-80N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Helm Knight 3-80N",
+            "productCode": "F9581",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Helm_Knight_3-80N",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Helm_Knight_3-80N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "leonclaw",
@@ -672,7 +2825,78 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeLeonClaw.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-60-point",
+        "ratchet": "5-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "LeonClaw 5-60P",
+            "productCode": "BX-15",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/LeonClaw_5-60P",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonClaw_5-60P"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "LeonClaw 5-60P",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/LeonClaw_5-60P",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonClaw_5-60P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Claw Leon 5-60P",
+            "productCode": "G0193",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Claw_Leon_5-60P",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Claw_Leon_5-60P"
+          }
+        ]
+      },
+      {
+        "id": "0-80-elevate",
+        "ratchet": "0-80",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonClaw_0-80E"
+          }
+        ]
+      },
+      {
+        "id": "3-80-high-needle",
+        "ratchet": "3-80",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonClaw_3-80HN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "leoncrest",
@@ -687,7 +2911,78 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeLeonCrest.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "7-60-gear-needle",
+        "ratchet": "7-60",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "LeonCrest 7-60GN",
+            "productCode": "UX-06",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/LeonCrest_7-60GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonCrest_7-60GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cowl Sphinx and Crest Leon Dual Pack",
+            "productCode": "G1685",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_and_Crest_Leon_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Crest_Leon_7-60GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rival Rumble Pack",
+            "productCode": "G3084",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rival_Rumble_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Crest_Leon_7-60GN"
+          }
+        ]
+      },
+      {
+        "id": "4-55-accel",
+        "ratchet": "4-55",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Clamp Crab and Crest Leon Dual Pack",
+            "productCode": "G2759",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Clamp_Crab_and_Crest_Leon_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Crest_Leon_4-55A"
+          }
+        ]
+      },
+      {
+        "id": "9-80-kick",
+        "ratchet": "9-80",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 6",
+            "productCode": "CX-05",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._6_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LeonCrest_9-80K"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lightning-l-drago-rapid-hit-type",
@@ -705,7 +3000,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeLightningL-Drago(Rapid-HitType).png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-60-flat",
+        "ratchet": "1-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Lightning L-Drago 1-60F",
+            "productCode": "BX-00",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Lightning_L-Drago_1-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Random_Booster_Lightning_L-Drago_1-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lightning-l-drago-upper-type",
@@ -723,7 +3037,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeLightningL-Drago(UpperType).png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-60-flat",
+        "ratchet": "1-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Lightning L-Drago 1-60F",
+            "productCode": "BX-00",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Lightning_L-Drago_1-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Random_Booster_Lightning_L-Drago_1-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "luke-skywalker",
@@ -738,7 +3071,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Luke_Skywalker_4-80B.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-ball",
+        "ratchet": "4-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Luke Skywalker and Darth Vader Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Luke_Skywalker_and_Darth_Vader_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Luke_Skywalker_4-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Luke Skywalker and Darth Vader Multipack Set",
+            "productCode": "G0290",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Luke_Skywalker_and_Darth_Vader_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Luke_Skywalker_4-80B"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lusterdragoon",
@@ -753,7 +3114,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeLusterDragoon.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "6-60-low-cyclone",
+        "ratchet": "6-60",
+        "bitName": "Low Cyclone",
+        "bit": "LC",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "LusterDragoon 6-60LC",
+            "productCode": "BX-52",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/LusterDragoon_6-60LC",
+            "comboUrl": "https://beyblade.fandom.com/wiki/LusterDragoon_6-60LC"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "megatron",
@@ -768,7 +3148,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Megatron_4-80B.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-ball",
+        "ratchet": "4-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Optimus Prime and Megatron Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Megatron_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Megatron_4-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Optimus Prime and Megatron Multipack Set",
+            "productCode": "G0353",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Megatron_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Megatron_4-80B"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "meteordragoon",
@@ -783,7 +3191,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeMeteorDragoon.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "3-70-jolt",
+        "ratchet": "3-70",
+        "bitName": "Jolt",
+        "bit": "J",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "MeteorDragoon 3-70J",
+            "productCode": "UX-17",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/MeteorDragoon_3-70J",
+            "comboUrl": "https://beyblade.fandom.com/wiki/MeteorDragoon_3-70J"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Meteoroid Dragoon Deluxe Left-Spin String Launcher Set",
+            "productCode": "G3491",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Meteoroid_Dragoon_Deluxe_Left-Spin_String_Launcher_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Meteoroid_Dragoon_3-70J"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "miles-morales",
@@ -798,7 +3234,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Miles_Morales_1-60GN.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-60-gear-needle",
+        "ratchet": "1-60",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Miles Morales and Green Goblin Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Miles_Morales_and_Green_Goblin_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Miles_Morales_1-60GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Miles Morales and Green Goblin Multipack Set",
+            "productCode": "G1691",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Miles_Morales_and_Green_Goblin_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Miles_Morales_1-60GN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mister-fantastic",
@@ -811,7 +3275,35 @@
     "sourceUrl": "https://beyblade.fandom.com/wiki/Blade_-_Mister_Fantastic",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-65-accel",
+        "ratchet": "9-65",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Mister Fantastic and Doctor Doom Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Mister_Fantastic_and_Doctor_Doom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mister_Fantastic_9-65A"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Mister Fantastic and Doctor Doom Multipack Set",
+            "productCode": "G3063",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Mister_Fantastic_and_Doctor_Doom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mister_Fantastic_9-65A"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "moff-gideon",
@@ -826,7 +3318,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Moff_Gideon_3-80N.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-needle",
+        "ratchet": "3-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "The Mandalorian and Moff Gideon Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/The_Mandalorian_and_Moff_Gideon_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Moff_Gideon_3-80N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "The Mandalorian and Moff Gideon Multipack Set",
+            "productCode": "F9589",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/The_Mandalorian_and_Moff_Gideon_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Moff_Gideon_3-80N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mummycurse",
@@ -841,7 +3361,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeMummyCurse.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "4-60-cyclone",
+        "ratchet": "4-60",
+        "bitName": "Cyclone",
+        "bit": "C",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 8",
+            "productCode": "UX-18",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._8_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/MummyCurse_4-60C"
+          }
+        ]
+      },
+      {
+        "id": "7-55-wedge",
+        "ratchet": "7-55",
+        "bitName": "Wedge",
+        "bit": "W",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 8",
+            "productCode": "UX-18",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._8_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/MummyCurse_7-55W"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Curse Mummy 7-55W",
+            "productCode": "G2734",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Curse_Mummy_7-55W",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Curse_Mummy_7-55W"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "obi-wan-kenobi",
@@ -856,7 +3421,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Obi-Wan_Kenobi_4-60P.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-point",
+        "ratchet": "4-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Obi-Wan Kenobi and General Grievous Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_and_General_Grievous_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_4-60P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Obi-Wan Kenobi and General Grievous Multipack Set",
+            "productCode": "G1694",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_and_General_Grievous_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Obi-Wan_Kenobi_4-60P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "optimus-primal",
@@ -874,7 +3467,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Optimus_Primal_3-60F.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-flat",
+        "ratchet": "3-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Optimus Primal and Starscream Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Primal_and_Starscream_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Optimus_Primal_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Optimus Primal and Starscream Multipack Set",
+            "productCode": "G0352",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Primal_and_Starscream_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Optimus_Primal_3-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "optimus-prime",
@@ -889,7 +3510,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Optimus_Prime_4-60P.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "7-70-level",
+        "ratchet": "7-70",
+        "bitName": "Level",
+        "bit": "L",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Optimus Prime and Bumblebee Multipack Set",
+            "productCode": "G3797",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Bumblebee_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Optimus_Prime_7-70L"
+          }
+        ]
+      },
+      {
+        "id": "4-60-point",
+        "ratchet": "4-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Optimus Prime and Megatron Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Megatron_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Optimus_Prime_4-60P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Optimus Prime and Megatron Multipack Set",
+            "productCode": "G0353",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Prime_and_Megatron_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Optimus_Prime_4-60P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "orochicluster",
@@ -904,7 +3570,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeOrochiCluster.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "6-60-low-flat",
+        "ratchet": "6-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "OrochiCluster 6-60LF",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/OrochiCluster_6-60LF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/OrochiCluster_6-60LF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Coil Orochi and Pearl Tiger Dual Pack",
+            "productCode": "G2762",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Coil_Orochi_and_Pearl_Tiger_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Coil_Orochi_6-60LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "phoenixfeather",
@@ -919,7 +3613,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladePhoenixFeather.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-60-needle",
+        "ratchet": "2-60",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixFeather_2-60N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Feather Phoenix 2-60N",
+            "productCode": "G2740",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Feather_Phoenix_2-60N",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Feather_Phoenix_2-60N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "phoenixrudder",
@@ -934,7 +3656,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladePhoenixRudder.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "9-70-glide",
+        "ratchet": "9-70",
+        "bitName": "Glide",
+        "bit": "G",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixRudder Deck Set",
+            "productCode": "UX-07",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixRudder_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixRudder_9-70G"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Yggdrasil Team Pack",
+            "productCode": "G3393",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yggdrasil_Team_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rudder_Phoenix_9-70G"
+          }
+        ]
+      },
+      {
+        "id": "4-70-low-flat",
+        "ratchet": "4-70",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 6",
+            "productCode": "CX-05",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._6_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixRudder_4-70LF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rudder Phoenix 4-70LF",
+            "productCode": "G2739",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rudder_Phoenix_4-70LF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rudder_Phoenix_4-70LF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "phoenixwing",
@@ -949,7 +3725,96 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladePhoenixWing.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-80-hexa",
+        "ratchet": "5-80",
+        "bitName": "Hexa",
+        "bit": "H",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixWing_5-80H"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Soar Phoenix 5-80H",
+            "productCode": "G1756",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Soar_Phoenix_5-80H",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Soar_Phoenix_5-80H"
+          }
+        ]
+      },
+      {
+        "id": "9-60-gear-flat",
+        "ratchet": "9-60",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixWing 9-60GF",
+            "productCode": "BX-23",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixWing_9-60GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixWing_9-60GF"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixWing 9-60GF",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixWing_9-60GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixWing_9-60GF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Soar Phoenix Deluxe String Launcher Set",
+            "productCode": "F9324",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Soar_Phoenix_Deluxe_String_Launcher_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Soar_Phoenix_9-60GF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Deluxe String Launcher 2-Pack",
+            "productCode": "G2951",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Deluxe_String_Launcher_2-Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Soar_Phoenix_9-60GF"
+          }
+        ]
+      },
+      {
+        "id": "9-80-disk-ball",
+        "ratchet": "9-80",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixWing 9-80DB",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixWing_9-80DB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/PhoenixWing_9-80DB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "red-hulk",
@@ -964,7 +3829,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Red_Hulk_1-80R.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-80-rush",
+        "ratchet": "1-80",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Captain America and Red Hulk Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Captain_America_and_Red_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Red_Hulk_1-80R"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Captain America and Red Hulk Multipack Set",
+            "productCode": "G1690",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Captain_America_and_Red_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Red_Hulk_1-80R"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rhinohorn",
@@ -979,7 +3872,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeRhinoHorn.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-80-quake",
+        "ratchet": "5-80",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/RhinoHorn_5-80Q"
+          }
+        ]
+      },
+      {
+        "id": "3-80-spike",
+        "ratchet": "3-80",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "RhinoHorn 3-80S",
+            "productCode": "BX-19",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/RhinoHorn_3-80S",
+            "comboUrl": "https://beyblade.fandom.com/wiki/RhinoHorn_3-80S"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Horn Rhino 3-80S",
+            "productCode": "G0192",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Horn_Rhino_3-80S",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Horn_Rhino_3-80S"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rock-leone",
@@ -994,7 +3932,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeRockLeone.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "6-80-gear-needle",
+        "ratchet": "6-80",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Rock Leone 6-80GN",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rock_Leone_6-80GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rock_Leone_6-80GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rock Leone 6-80GN",
+            "productCode": "G4905",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rock_Leone_6-80GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Rock_Leone_6-80GN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "samuraicalibur",
@@ -1009,7 +3975,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSamuraiCalibur.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "6-70-merge",
+        "ratchet": "6-70",
+        "bitName": "Merge",
+        "bit": "M",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SamuraiCalibur 6-70M",
+            "productCode": "BX-45",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SamuraiCalibur_6-70M",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiCalibur_6-70M"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Calibur Samurai and Obsidian Shell Dual Pack",
+            "productCode": "G2754",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Calibur_Samurai_and_Obsidian_Shell_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Calibur_Samurai_6-70M"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "samuraisaber",
@@ -1027,7 +4021,78 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSamuraiSaber.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "2-70-level",
+        "ratchet": "2-70",
+        "bitName": "Level",
+        "bit": "L",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SamuraiSaber 2-70L",
+            "productCode": "UX-09",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SamuraiSaber_2-70L",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiSaber_2-70L"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "SamuraiSaber 2-70L",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SamuraiSaber_2-70L",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiSaber_2-70L"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Victory Grip Launcher Set",
+            "productCode": "G1862",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Victory_Grip_Launcher_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Saber_Samurai_2-70L"
+          }
+        ]
+      },
+      {
+        "id": "5-60-kick",
+        "ratchet": "5-60",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SamuraiSaber 5-60K",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SamuraiSaber_5-60K",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiSaber_5-60K"
+          }
+        ]
+      },
+      {
+        "id": "9-65-low-orb",
+        "ratchet": "9-65",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 10",
+            "productCode": "CX-17",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._10_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiSaber_9-65LO"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "savage-bear",
@@ -1042,7 +4107,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Savage_Bear_3-60S.jpg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-60-flat",
+        "ratchet": "5-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Double Xtreme Stadium Set",
+            "productCode": "BX-37",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Double_Xtreme_Stadium_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/BearScratch_5-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Savage Bear 5-60F",
+            "productCode": "G2735",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Savage_Bear_5-60F",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Savage_Bear_5-60F"
+          }
+        ]
+      },
+      {
+        "id": "3-60-spike",
+        "ratchet": "3-60",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Savage Bear 3-60S",
+            "productCode": "G0286",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Savage_Bear_3-60S",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Savage_Bear_3-60S"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "scorpiospear",
@@ -1057,7 +4167,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeScorpioSpear.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "0-70-zap",
+        "ratchet": "0-70",
+        "bitName": "Zap",
+        "bit": "Z",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "ScorpioSpear 0-70Z",
+            "productCode": "UX-14",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/ScorpioSpear_0-70Z",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ScorpioSpear_0-70Z"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spear Scorpio and Tail Viper Dual Pack",
+            "productCode": "G2758",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spear_Scorpio_and_Tail_Viper_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spear_Scorpio_0-70Z"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sharkedge",
@@ -1072,7 +4210,155 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSharkEdge.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-60-gear-point",
+        "ratchet": "2-60",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SharkEdge 2-60GP",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SharkEdge_2-60GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_2-60GP"
+          }
+        ]
+      },
+      {
+        "id": "3-60-low-flat",
+        "ratchet": "3-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_3-60LF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Keel Shark 3-60LF",
+            "productCode": "G0194",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Keel_Shark_3-60LF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Keel_Shark_3-60LF"
+          }
+        ]
+      },
+      {
+        "id": "4-80-needle",
+        "ratchet": "4-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_4-80N"
+          }
+        ]
+      },
+      {
+        "id": "4-70-elevate",
+        "ratchet": "4-70",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 9",
+            "productCode": "BX-48",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._9_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_4-70E"
+          }
+        ]
+      },
+      {
+        "id": "1-60-quake",
+        "ratchet": "1-60",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_1-60Q"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Keel Shark 1-60Q",
+            "productCode": "G1534",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Keel_Shark_1-60Q",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Keel_Shark_1-60Q"
+          }
+        ]
+      },
+      {
+        "id": "5-60-gear-flat",
+        "ratchet": "5-60",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SharkEdge 5-60GF",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SharkEdge_5-60GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_5-60GF"
+          }
+        ]
+      },
+      {
+        "id": "3-80-flat",
+        "ratchet": "3-80",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "DranDagger Deck Set",
+            "productCode": "BX-20",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/DranDagger_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkEdge_3-80F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Knife Shinobi and Keel Shark Dual Pack",
+            "productCode": "G0190",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Knife_Shinobi_and_Keel_Shark_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Keel_Shark_3-80F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sharkscale",
@@ -1087,7 +4373,44 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSharkScale.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "4-50-under-flat",
+        "ratchet": "4-50",
+        "bitName": "Under Flat",
+        "bit": "UF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SharkScale Deck Set",
+            "productCode": "UX-15",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SharkScale_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkScale_4-50UF"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "SharkScale 4-50UF",
+            "productCode": "UX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SharkScale_4-50UF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SharkScale_4-50UF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Scale Shark 4-50UF",
+            "productCode": "G2731",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Scale_Shark_4-50UF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Scale_Shark_4-50UF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "shatter-horus",
@@ -1102,7 +4425,60 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeShatterHorus.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-60-bound-spike",
+        "ratchet": "1-60",
+        "bitName": "Bound Spike",
+        "bit": "BS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 12",
+            "productCode": "BX-55",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._12_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HorusShatter_1-60BS"
+          }
+        ]
+      },
+      {
+        "id": "9-65-gear-ball",
+        "ratchet": "9-65",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Shatter Horus 9-65GB",
+            "productCode": "G4567",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Shatter_Horus_9-65GB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shatter_Horus_9-65GB"
+          }
+        ]
+      },
+      {
+        "id": "3-85-metal-orb",
+        "ratchet": "3-85",
+        "bitName": "Metal Orb",
+        "bit": "MO",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 12",
+            "productCode": "BX-55",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._12_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/HorusShatter_3-85MO"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "shelterdrake",
@@ -1117,7 +4493,87 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeShelterDrake.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-70-orb",
+        "ratchet": "5-70",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShelterDrake Select",
+            "productCode": "BX-39",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShelterDrake_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShelterDrake_5-70O"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Shelter Drake 5-70O",
+            "productCode": "G2732",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Shelter_Drake_5-70O",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shelter_Drake_5-70O"
+          }
+        ]
+      },
+      {
+        "id": "3-60-dot",
+        "ratchet": "3-60",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShelterDrake Select",
+            "productCode": "BX-39",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShelterDrake_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShelterDrake_3-60D"
+          }
+        ]
+      },
+      {
+        "id": "7-80-gear-point",
+        "ratchet": "7-80",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShelterDrake Select",
+            "productCode": "BX-39",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShelterDrake_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShelterDrake_7-80GP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Shelter Drake 7-80GP",
+            "productCode": "G1675",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Shelter_Drake_7-80GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shelter_Drake_7-80GP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Lightning Hunters Multipack",
+            "productCode": "G4706",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Lightning_Hunters_Multipack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shelter_Drake_7-80GP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "shinobishadow",
@@ -1132,7 +4588,86 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeShinobiShadow.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "9-60-low-flat",
+        "ratchet": "9-60",
+        "bitName": "Low Flat",
+        "bit": "LF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShinobiShadow Select",
+            "productCode": "UX-05",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShinobiShadow_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShinobiShadow_9-60LF"
+          }
+        ]
+      },
+      {
+        "id": "1-80-metal-needle",
+        "ratchet": "1-80",
+        "bitName": "Metal Needle",
+        "bit": "MN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShinobiShadow Select",
+            "productCode": "UX-05",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShinobiShadow_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShinobiShadow_1-80MN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Shadow Shinobi 1-80MN",
+            "productCode": "G1539",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Shadow_Shinobi_1-80MN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shadow_Shinobi_1-80MN"
+          }
+        ]
+      },
+      {
+        "id": "3-80-flat",
+        "ratchet": "3-80",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShinobiShadow_3-80F"
+          }
+        ]
+      },
+      {
+        "id": "3-70-gear-point",
+        "ratchet": "3-70",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ShinobiShadow Select",
+            "productCode": "UX-05",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ShinobiShadow_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ShinobiShadow_3-70GP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "shockwave",
@@ -1147,7 +4682,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Shockwave_5-80O.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-80-orb",
+        "ratchet": "5-80",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Bumblebee and Shockwave Multipack Set",
+            "productCode": "G1692",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bumblebee_and_Shockwave_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Shockwave_5-80O"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "siegsuperion",
@@ -1162,7 +4716,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSiegSuperion.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "0-70-low-point",
+        "ratchet": "0-70",
+        "bitName": "Low Point",
+        "bit": "LP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SiegSuperion 0-70LP",
+            "productCode": "BX-54",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SiegSuperion_0-70LP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SiegSuperion_0-70LP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Suppress Superion 0-70LP",
+            "productCode": "G2745",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Suppress_Superion_0-70LP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Suppress_Superion_0-70LP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "silverwolf",
@@ -1177,7 +4759,61 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSilverWolf.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "9-70-rush",
+        "ratchet": "9-70",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsNether Deck Set",
+            "productCode": "UX-21",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsNether_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SilverWolf_9-70R"
+          }
+        ]
+      },
+      {
+        "id": "3-80-free-ball",
+        "ratchet": "3-80",
+        "bitName": "Free Ball",
+        "bit": "FB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SilverWolf 3-80FB",
+            "productCode": "UX-08",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SilverWolf_3-80FB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SilverWolf_3-80FB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Sterling Wolf 3-80FB",
+            "productCode": "G1674",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Sterling_Wolf_3-80FB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sterling_Wolf_3-80FB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rival Rumble Pack",
+            "productCode": "G3084",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rival_Rumble_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sterling_Wolf_3-80FB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sphinxcowl",
@@ -1192,7 +4828,104 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSphinxCowl.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-80-gear-needle",
+        "ratchet": "9-80",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster SphinxCowl Select",
+            "productCode": "BX-27",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_SphinxCowl_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SphinxCowl_9-80GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cowl Sphinx 9-80GN",
+            "productCode": "G1530",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_9-80GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_9-80GN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Yggdrasil Team Pack",
+            "productCode": "G3393",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yggdrasil_Team_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_9-80GN"
+          }
+        ]
+      },
+      {
+        "id": "4-80-high-taper",
+        "ratchet": "4-80",
+        "bitName": "High Taper",
+        "bit": "HT",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster SphinxCowl Select",
+            "productCode": "BX-27",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_SphinxCowl_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SphinxCowl_4-80HT"
+          }
+        ]
+      },
+      {
+        "id": "5-60-orb",
+        "ratchet": "5-60",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster SphinxCowl Select",
+            "productCode": "BX-27",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_SphinxCowl_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SphinxCowl_5-60O"
+          }
+        ]
+      },
+      {
+        "id": "1-80-gear-flat",
+        "ratchet": "1-80",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixRudder Deck Set",
+            "productCode": "UX-07",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixRudder_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SphinxCowl_1-80GF"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Cowl Sphinx and Crest Leon Dual Pack",
+            "productCode": "G1685",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_and_Crest_Leon_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Cowl_Sphinx_1-80GF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "spider-man",
@@ -1207,7 +4940,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeSpiderMan.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "6-60-rush",
+        "ratchet": "6-60",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Spider-Man and Hulk Multipack Set",
+            "productCode": "G3064",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Hulk_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spider-Man_6-60R"
+          }
+        ]
+      },
+      {
+        "id": "3-60-flat",
+        "ratchet": "3-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Spider-Man and Venom Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Venom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spider-Man_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spider-Man and Venom Multipack Set",
+            "productCode": "G0288",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Venom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spider-Man_3-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "starscream",
@@ -1222,7 +5000,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Starscream_3-80N.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-needle",
+        "ratchet": "3-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Optimus Primal and Starscream Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Primal_and_Starscream_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Starscream_3-80N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Optimus Primal and Starscream Multipack Set",
+            "productCode": "G0352",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Optimus_Primal_and_Starscream_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Starscream_3-80N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "steel-samurai",
@@ -1237,7 +5043,43 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Steel_Samurai_4-80T.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-80-taper",
+        "ratchet": "4-80",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Steel Samurai 4-80T",
+            "productCode": "G0188",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Steel_Samurai_4-80T",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Steel_Samurai_4-80T"
+          }
+        ]
+      },
+      {
+        "id": "5-70-gear-flat",
+        "ratchet": "5-70",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SamuraiSteel 5-70GF",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SamuraiSteel_5-70GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/SamuraiSteel_5-70GF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stormpegasis",
@@ -1252,7 +5094,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:StormPegasis_3-70RA.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-70-rubber-accel",
+        "ratchet": "3-70",
+        "bitName": "Rubber Accel",
+        "bit": "RA",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "BX-00",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/StormPegasis_3-70RA"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "G1844",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/StormPegasis_3-70RA"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stormspriggan",
@@ -1267,7 +5137,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeStormSpriggan.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-70-merge",
+        "ratchet": "2-70",
+        "bitName": "Merge",
+        "bit": "M",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "StormSpriggan 2-70M",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/StormSpriggan_2-70M",
+            "comboUrl": "https://beyblade.fandom.com/wiki/StormSpriggan_2-70M"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stormtrooper",
@@ -1282,7 +5171,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Stormtrooper_5-70B.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "5-70-ball",
+        "ratchet": "5-70",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Chewbacca and Stormtrooper Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chewbacca_and_Stormtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Stormtrooper_5-70B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Chewbacca and Stormtrooper Multipack Set",
+            "productCode": "G1695",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chewbacca_and_Stormtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Stormtrooper_5-70B"
+          }
+        ]
+      },
+      {
+        "id": "7-60-orb",
+        "ratchet": "7-60",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Grogu and Snowtrooper Multipack Set",
+            "productCode": "G3061",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Grogu_and_Snowtrooper_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Snowtrooper_7-60O"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "stun-medusa",
@@ -1297,7 +5231,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Stun_Medusa_9-60GB.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "9-60-gear-ball",
+        "ratchet": "9-60",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Stun Medusa 9-60GB",
+            "productCode": "G2738",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Stun_Medusa_9-60GB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Stun_Medusa_9-60GB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tackle-goat",
@@ -1312,7 +5265,43 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Tackle_Goat_2-70N.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "7-70-taper",
+        "ratchet": "7-70",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set Infinity",
+            "productCode": "BX-46",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set_Infinity",
+            "comboUrl": "https://beyblade.fandom.com/wiki/GoatTackle_7-70T"
+          }
+        ]
+      },
+      {
+        "id": "2-70-needle",
+        "ratchet": "2-70",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Tackle Goat and Sword Dran Dual Pack",
+            "productCode": "G1688",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Tackle_Goat_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tackle_Goat_2-70N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "talon-ptera",
@@ -1327,7 +5316,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Talon_Ptera_3-80B.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-55-dot",
+        "ratchet": "4-55",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Spinosaurus and Quetzalcoatlus Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spinosaurus_and_Quetzalcoatlus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Quetzalcoatlus_4-55D"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spinosaurus and Quetzalcoatlus Multipack Set",
+            "productCode": "G1899",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spinosaurus_and_Quetzalcoatlus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Quetzalcoatlus_4-55D"
+          }
+        ]
+      },
+      {
+        "id": "3-80-ball",
+        "ratchet": "3-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Talon Ptera 3-80B",
+            "productCode": "G0195",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Talon_Ptera_3-80B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Talon_Ptera_3-80B"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "thanos",
@@ -1342,7 +5376,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Thanos_4-60P.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-point",
+        "ratchet": "4-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Iron Man and Thanos Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Iron_Man_and_Thanos_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Thanos_4-60P"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Iron Man and Thanos Multipack Set",
+            "productCode": "G0287",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Iron_Man_and_Thanos_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Thanos_4-60P"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "the-mandalorian",
@@ -1360,7 +5422,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:The_Mandalorian_3-60F.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-flat",
+        "ratchet": "3-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "The Mandalorian and Moff Gideon Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/The_Mandalorian_and_Moff_Gideon_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/The_Mandalorian_3-60F"
+          },
+          {
+            "market": "Hasbro",
+            "name": "The Mandalorian and Moff Gideon Multipack Set",
+            "productCode": "F9589",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/The_Mandalorian_and_Moff_Gideon_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/The_Mandalorian_3-60F"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tricerapress",
@@ -1375,7 +5465,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeTriceraPress.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "m-85-bound-spike",
+        "ratchet": "M-85",
+        "bitName": "Bound Spike",
+        "bit": "BS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "TriceraPress M-85BS",
+            "productCode": "BX-44",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/TriceraPress_M-85BS",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TriceraPress_M-85BS"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Brace Triceratops and Dagger Dran Dual Pack",
+            "productCode": "G2763",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Brace_Triceratops_and_Dagger_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Brace_Triceratops_M-85BS"
+          }
+        ]
+      },
+      {
+        "id": "4-60-disk-spike",
+        "ratchet": "4-60",
+        "bitName": "Disk Spike",
+        "bit": "DS",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 12",
+            "productCode": "BX-55",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._12_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TriceraPress_4-60DS"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "triceraspiky",
@@ -1390,7 +5525,52 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeTriceraSpiky.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "9-60-unite",
+        "ratchet": "9-60",
+        "bitName": "Unite",
+        "bit": "U",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "T. Rex and Mosasaurus Multipack Set",
+            "productCode": "G1898",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/T._Rex_and_Mosasaurus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mosasaurus_9-60U"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "T. Rex and Mosasaurus Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/T._Rex_and_Mosasaurus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Mosasaurus_9-60U"
+          }
+        ]
+      },
+      {
+        "id": "9-80-gear-needle",
+        "ratchet": "9-80",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Ridge Triceratops 9-80GN",
+            "productCode": "G3392",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Ridge_Triceratops_9-80GN",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Ridge_Triceratops_9-80GN"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "trypio",
@@ -1405,7 +5585,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Trypio_3-60N.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-needle",
+        "ratchet": "3-60",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Trypio 3-60N",
+            "productCode": "",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Trypio_3-60N",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Trypio_3-60N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tusk-mammoth",
@@ -1420,7 +5619,60 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Tusk_Mammoth_3-60T.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-80-elevate",
+        "ratchet": "2-80",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "MammothTusk 2-80E",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/MammothTusk_2-80E",
+            "comboUrl": "https://beyblade.fandom.com/wiki/MammothTusk_2-80E"
+          }
+        ]
+      },
+      {
+        "id": "3-60-taper",
+        "ratchet": "3-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Xtreme Battle Set",
+            "productCode": "F9588",
+            "type": "Battle Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Xtreme_Battle_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tusk_Mammoth_3-60T"
+          }
+        ]
+      },
+      {
+        "id": "7-60-spike",
+        "ratchet": "7-60",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 9",
+            "productCode": "BX-48",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._9_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/MammothTusk_7-60S"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tyrannobeat",
@@ -1435,7 +5687,95 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeTyrannoBeat.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-70-quake",
+        "ratchet": "4-70",
+        "bitName": "Quake",
+        "bit": "Q",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TyrannoBeat_4-70Q"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beat Tyranno and Knife Shinobi Dual Pack",
+            "productCode": "G1542",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beat_Tyranno_and_Knife_Shinobi_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Beat_Tyranno_4-70Q"
+          }
+        ]
+      },
+      {
+        "id": "3-60-needle",
+        "ratchet": "3-60",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 10",
+            "productCode": "CX-17",
+            "type": "Random Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._10_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TyrannoBeat_3-60N"
+          }
+        ]
+      },
+      {
+        "id": "3-60-spike",
+        "ratchet": "3-60",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 3",
+            "productCode": "BX-31",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._3_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TyrannoBeat_3-60S"
+          }
+        ]
+      },
+      {
+        "id": "1-80-gear-ball",
+        "ratchet": "1-80",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "T. Rex and Mosasaurus Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/T._Rex_and_Mosasaurus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/T._Rex_1-80GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "T. Rex and Mosasaurus Multipack Set",
+            "productCode": "G1898",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/T._Rex_and_Mosasaurus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/T._Rex_1-80GB"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "roar-tyranno",
@@ -1453,7 +5793,69 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Roar_Tyranno_9-60GF.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "1-70-level",
+        "ratchet": "1-70",
+        "bitName": "Level",
+        "bit": "L",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "SharkScale Deck Set",
+            "productCode": "UX-15",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/SharkScale_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/TyrannoRoar_1-70L"
+          }
+        ]
+      },
+      {
+        "id": "9-60-gear-flat",
+        "ratchet": "9-60",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Roar Tyranno 9-60GF",
+            "productCode": "G0284",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Roar_Tyranno_9-60GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Roar_Tyranno_9-60GF"
+          }
+        ]
+      },
+      {
+        "id": "3-85-accel",
+        "ratchet": "3-85",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Spinosaurus and Quetzalcoatlus Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spinosaurus_and_Quetzalcoatlus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spinosaurus_3-85A"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spinosaurus and Quetzalcoatlus Multipack Set",
+            "productCode": "G1899",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spinosaurus_and_Quetzalcoatlus_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Spinosaurus_3-85A"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "unicornsting",
@@ -1468,7 +5870,87 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeUnicornSting.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-70-dot",
+        "ratchet": "3-70",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/UnicornSting_3-70D"
+          }
+        ]
+      },
+      {
+        "id": "4-60-point",
+        "ratchet": "4-60",
+        "bitName": "Point",
+        "bit": "P",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Bite Croc and Sting Unicorn Dual Pack",
+            "productCode": "G0199",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Bite_Croc_and_Sting_Unicorn_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sting_Unicorn_4-60P"
+          }
+        ]
+      },
+      {
+        "id": "5-60-gear-point",
+        "ratchet": "5-60",
+        "bitName": "Gear Point",
+        "bit": "GP",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "UnicornSting 5-60GP",
+            "productCode": "BX-26",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/UnicornSting_5-60GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/UnicornSting_5-60GP"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "BBLD Booster",
+            "productCode": "BX-00",
+            "type": "Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/BBLD_Booster",
+            "comboUrl": "https://beyblade.fandom.com/wiki/UnicornSting_5-60GP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Sting Unicorn 5-60GP",
+            "productCode": "G0283",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Sting_Unicorn_5-60GP",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sting_Unicorn_5-60GP"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Yggdrasil Team Pack",
+            "productCode": "G3393",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yggdrasil_Team_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Sting_Unicorn_5-60GP"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "venom",
@@ -1486,7 +5968,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Venom_3-80N.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-needle",
+        "ratchet": "3-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Spider-Man and Venom Multipack Set",
+            "productCode": "BX-00",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Venom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Venom_3-80N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Spider-Man and Venom Multipack Set",
+            "productCode": "G0288",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spider-Man_and_Venom_Multipack_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Venom_3-80N"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "victoryvalkyrie",
@@ -1501,7 +6011,35 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:VictoryValkyrie_2-60RA.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "2-60-rubber-accel",
+        "ratchet": "2-60",
+        "bitName": "Rubber Accel",
+        "bit": "RA",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "BX-00",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/VictoryValkyrie_2-60RA"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Beyblade 25th Anniversary Set",
+            "productCode": "G1844",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Beyblade_25th_Anniversary_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/VictoryValkyrie_2-60RA"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "vipertail",
@@ -1516,7 +6054,129 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeViperTail.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-80-high-needle",
+        "ratchet": "3-80",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ViperTail Select",
+            "productCode": "BX-16",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ViperTail_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ViperTail_3-80HN"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Gale Wyvern and Tail Viper Dual Pack",
+            "productCode": "G0282",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Gale_Wyvern_and_Tail_Viper_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tail_Viper_3-80HN"
+          }
+        ]
+      },
+      {
+        "id": "5-60-flat",
+        "ratchet": "5-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ViperTail_5-60F"
+          }
+        ]
+      },
+      {
+        "id": "5-70-dot",
+        "ratchet": "5-70",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ViperTail_5-70D"
+          }
+        ]
+      },
+      {
+        "id": "4-60-flat",
+        "ratchet": "4-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ViperTail Select",
+            "productCode": "BX-16",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ViperTail_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ViperTail_4-60F"
+          }
+        ]
+      },
+      {
+        "id": "3-85-low-orb",
+        "ratchet": "3-85",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Spear Scorpio and Tail Viper Dual Pack",
+            "productCode": "G2758",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Spear_Scorpio_and_Tail_Viper_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tail_Viper_3-85LO"
+          }
+        ]
+      },
+      {
+        "id": "5-80-orb",
+        "ratchet": "5-80",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster ViperTail Select",
+            "productCode": "BX-16",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_ViperTail_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/ViperTail_5-80O"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Tail Viper and Sword Dran Dual Pack",
+            "productCode": "G0197",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Tail_Viper_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tail_Viper_5-80O"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "weisstiger",
@@ -1531,7 +6191,87 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWeissTiger.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-85-wall-ball",
+        "ratchet": "3-85",
+        "bitName": "Wall Ball",
+        "bit": "WB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Coil Orochi and Pearl Tiger Dual Pack",
+            "productCode": "G2762",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Coil_Orochi_and_Pearl_Tiger_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Pearl_Tiger_3-85WB"
+          }
+        ]
+      },
+      {
+        "id": "3-60-unite",
+        "ratchet": "3-60",
+        "bitName": "Unite",
+        "bit": "U",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "WeissTiger 3-60U",
+            "productCode": "BX-33",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WeissTiger_3-60U",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WeissTiger_3-60U"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Pearl Tiger and Gill Shark Dual Pack",
+            "productCode": "G1686",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Pearl_Tiger_and_Gill_Shark_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Pearl_Tiger_3-60U"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Rival Rumble Pack",
+            "productCode": "G3084",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Rival_Rumble_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Pearl_Tiger_3-60U"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Lightning Hunters Multipack",
+            "productCode": "G4706",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Lightning_Hunters_Multipack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Pearl_Tiger_3-60U"
+          }
+        ]
+      },
+      {
+        "id": "4-80-low-rush",
+        "ratchet": "4-80",
+        "bitName": "Low Rush",
+        "bit": "LR",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 8",
+            "productCode": "UX-18",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._8_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WeissTiger_4-80LR"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "whalewave",
@@ -1546,7 +6286,103 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWhaleWave.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-70-high-needle",
+        "ratchet": "4-70",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster WhaleWave Select",
+            "productCode": "BX-36",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_WhaleWave_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WhaleWave_4-70HN"
+          }
+        ]
+      },
+      {
+        "id": "3-80-gear-ball",
+        "ratchet": "3-80",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster WhaleWave Select",
+            "productCode": "BX-36",
+            "type": "Random Booster",
+            "slot": "03",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_WhaleWave_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WhaleWave_3-80GB"
+          }
+        ]
+      },
+      {
+        "id": "7-60-kick",
+        "ratchet": "7-60",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 6",
+            "productCode": "CX-05",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._6_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WhaleWave_7-60K"
+          }
+        ]
+      },
+      {
+        "id": "5-80-elevate",
+        "ratchet": "5-80",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster WhaleWave Select",
+            "productCode": "BX-36",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_WhaleWave_Select",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WhaleWave_5-80E"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Tide Whale 5-80E",
+            "productCode": "G1669",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Tide_Whale_5-80E",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Tide_Whale_5-80E"
+          }
+        ]
+      },
+      {
+        "id": "1-80-gear-flat",
+        "ratchet": "1-80",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "WhaleWave 1-80GF",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WhaleWave_1-80GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WhaleWave_1-80GF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "wizardarrow",
@@ -1561,7 +6397,165 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWizardArrow.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "4-60-needle",
+        "ratchet": "4-60",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "3on3 Deck Set",
+            "productCode": "BX-08",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/3on3_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-60N"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Chain Incendio and Arrow Wizard Dual Pack",
+            "productCode": "G0196",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Chain_Incendio_and_Arrow_Wizard_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-60N"
+          }
+        ]
+      },
+      {
+        "id": "4-80-orb",
+        "ratchet": "4-80",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Arrow Wizard 4-80O",
+            "productCode": "G1755",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80O",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80O"
+          }
+        ]
+      },
+      {
+        "id": "4-80-needle",
+        "ratchet": "4-80",
+        "bitName": "Needle",
+        "bit": "N",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "HellsChain Deck Set",
+            "productCode": "BX-21",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/HellsChain_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80N"
+          }
+        ]
+      },
+      {
+        "id": "4-80-gear-ball",
+        "ratchet": "4-80",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Arrow Wizard 4-80GB",
+            "productCode": "G1531",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80GB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80GB"
+          }
+        ]
+      },
+      {
+        "id": "3-60-taper",
+        "ratchet": "3-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 1",
+            "productCode": "BX-14",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._1_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_3-60T"
+          }
+        ]
+      },
+      {
+        "id": "4-80-ball",
+        "ratchet": "4-80",
+        "bitName": "Ball",
+        "bit": "B",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "WizardArrow 4-80B",
+            "productCode": "BX-03",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "WizardArrow 4-80B",
+            "productCode": "BX-05",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set",
+            "productCode": "BX-17",
+            "type": "Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "All In One Set",
+            "productCode": "BX-53",
+            "type": "All-in-One Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/All_In_One_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardArrow_4-80B"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Arrow Wizard 4-80B",
+            "productCode": "F9582",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80B",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Arrow_Wizard_4-80B"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "wizardrod",
@@ -1576,7 +6570,70 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWizardRod.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "UX"
+    "system": "UX",
+    "defaultSetups": [
+      {
+        "id": "5-70-disk-ball",
+        "ratchet": "5-70",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "WizardRod 5-70DB",
+            "productCode": "UX-03",
+            "type": "Booster",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/WizardRod_5-70DB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardRod_5-70DB"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "Battle Entry Set U",
+            "productCode": "UX-04",
+            "type": "Battle Entry Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Battle_Entry_Set_U",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardRod_5-70DB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Wand Wizard 5-70DB",
+            "productCode": "G1537",
+            "type": "Starter Pack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Wand_Wizard_5-70DB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Wand_Wizard_5-70DB"
+          }
+        ]
+      },
+      {
+        "id": "1-60-rush",
+        "ratchet": "1-60",
+        "bitName": "Rush",
+        "bit": "R",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 4",
+            "productCode": "BX-35",
+            "type": "Random Booster",
+            "slot": "04",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._4_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WizardRod_1-60R"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Wand Wizard 1-60R",
+            "productCode": "G1538",
+            "type": "Starter Pack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Wand_Wizard_1-60R",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Wand_Wizard_1-60R"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "wyverngale",
@@ -1591,7 +6648,104 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeWyvernGale.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "0-80-cyclone",
+        "ratchet": "0-80",
+        "bitName": "Cyclone",
+        "bit": "C",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 5",
+            "productCode": "UX-12",
+            "type": "Random Booster",
+            "slot": "06",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._5_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernGale_0-80C"
+          }
+        ]
+      },
+      {
+        "id": "5-80-gear-ball",
+        "ratchet": "5-80",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "01",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernGale_5-80GB"
+          },
+          {
+            "market": "Takara Tomy",
+            "name": "BBLD Booster",
+            "productCode": "BX-00",
+            "type": "Booster",
+            "slot": "05",
+            "url": "https://beyblade.fandom.com/wiki/BBLD_Booster",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernGale_5-80GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Gale Wyvern and Tail Viper Dual Pack",
+            "productCode": "G0282",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Gale_Wyvern_and_Tail_Viper_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gale_Wyvern_5-80GB"
+          }
+        ]
+      },
+      {
+        "id": "2-60-spike",
+        "ratchet": "2-60",
+        "bitName": "Spike",
+        "bit": "S",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "PhoenixRudder Deck Set",
+            "productCode": "UX-07",
+            "type": "Deck Set",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixRudder_Deck_Set",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernGale_2-60S"
+          }
+        ]
+      },
+      {
+        "id": "3-60-taper",
+        "ratchet": "3-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "Random Booster Vol. 2",
+            "productCode": "BX-24",
+            "type": "Random Booster",
+            "slot": "02",
+            "url": "https://beyblade.fandom.com/wiki/Random_Booster_Vol._2_(Beyblade_X)",
+            "comboUrl": "https://beyblade.fandom.com/wiki/WyvernGale_3-60T"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Gale Wyvern and Sword Dran Dual Pack",
+            "productCode": "G1543",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Gale_Wyvern_and_Sword_Dran_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Gale_Wyvern_3-60T"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "xenoxcalibur",
@@ -1606,7 +6760,26 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:BladeXenoXcalibur.png",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-gear-flat",
+        "ratchet": "3-60",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "market": "Takara Tomy",
+            "name": "XenoXcalibur 3-60GF",
+            "productCode": "BX-00",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/XenoXcalibur_3-60GF",
+            "comboUrl": "https://beyblade.fandom.com/wiki/XenoXcalibur_3-60GF"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "yell-kong",
@@ -1621,6 +6794,34 @@
     "imagePageUrl": "https://beyblade.fandom.com/wiki/File:Yell_Kong_3-60GB.jpeg",
     "imageLicense": "Unverified",
     "imageLicenseUrl": "",
-    "system": "BX"
+    "system": "BX",
+    "defaultSetups": [
+      {
+        "id": "3-60-gear-ball",
+        "ratchet": "3-60",
+        "bitName": "Gear Ball",
+        "bit": "GB",
+        "sources": [
+          {
+            "market": "Hasbro",
+            "name": "Yell Kong and Helm Knight Dual Pack",
+            "productCode": "G0198",
+            "type": "Multipack",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yell_Kong_and_Helm_Knight_Dual_Pack",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Yell_Kong_3-60GB"
+          },
+          {
+            "market": "Hasbro",
+            "name": "Yell Kong 3-60GB",
+            "productCode": "G1754",
+            "type": "",
+            "slot": "",
+            "url": "https://beyblade.fandom.com/wiki/Yell_Kong_3-60GB",
+            "comboUrl": "https://beyblade.fandom.com/wiki/Yell_Kong_3-60GB"
+          }
+        ]
+      }
+    ]
   }
 ]

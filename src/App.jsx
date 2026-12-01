@@ -100,6 +100,12 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
     setActiveIndex(-1)
   }
 
+  const openOptions = () => {
+    setQuery('')
+    setIsOpen(true)
+    setActiveIndex(options.findIndex((option) => option.value === value))
+  }
+
   const handleKeyDown = (event) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault()
@@ -142,11 +148,8 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
         autoComplete="off"
         placeholder={placeholder}
         value={isOpen ? query : selectedOption?.label || ''}
-        onFocus={() => {
-          setQuery('')
-          setIsOpen(true)
-          setActiveIndex(options.findIndex((option) => option.value === value))
-        }}
+        onFocus={openOptions}
+        onClick={openOptions}
         onChange={(event) => {
           setQuery(event.target.value)
           setActiveIndex(0)
@@ -185,6 +188,7 @@ function App() {
   const [selectedBeybladeId, setSelectedBeybladeId] = useState('')
   const [selectedRatchetId, setSelectedRatchetId] = useState('')
   const [selectedBitId, setSelectedBitId] = useState('')
+  const [selectedDefaultSetupId, setSelectedDefaultSetupId] = useState('')
   const [naming, setNaming] = useState('takaraTomy')
   const [activeView, setActiveView] = useState('build')
   const [collectionState, setCollectionState] = useState(() => {
@@ -235,22 +239,46 @@ function App() {
   )
   const selectedBit = bits.find((bit) => bit.id === selectedBitId)
   const hasIntegratedRatchet = Boolean(selectedBeyblade?.hasIntegratedRatchet)
-  const defaultRatchet = selectedBeyblade?.defaultRatchet
-    ? ratchets.find(
-        (ratchet) => ratchet.name === selectedBeyblade.defaultRatchet,
-      )
-    : undefined
-  const defaultBit = selectedBeyblade
-    ? bits.find((bit) => bit.name === selectedBeyblade.defaultBitName) ||
-      bits.find((bit) =>
-        formatBitName(bit.name).endsWith(`(${selectedBeyblade.defaultBit})`),
-      )
-    : undefined
-  const canAddDefaultSetup = Boolean(
-    selectedBeyblade &&
-      defaultBit &&
-      (hasIntegratedRatchet || defaultRatchet),
+  const defaultSetupDefinitions = selectedBeyblade?.defaultSetups?.length
+    ? selectedBeyblade.defaultSetups
+    : selectedBeyblade?.defaultBit
+      ? [
+          {
+            id: 'default',
+            ratchet: selectedBeyblade.defaultRatchet,
+            bitName: selectedBeyblade.defaultBitName,
+            bit: selectedBeyblade.defaultBit,
+            sources: [],
+          },
+        ]
+      : []
+  const defaultSetups = defaultSetupDefinitions
+    .map((setup, index) => {
+      const ratchet = setup.ratchet
+        ? ratchets.find((part) => part.name === setup.ratchet)
+        : undefined
+      const bit =
+        bits.find((part) => part.name === setup.bitName) ||
+        bits.find((part) =>
+          formatBitName(part.name).endsWith(`(${setup.bit})`),
+        )
+
+      return {
+        id: setup.id || `default-${index}`,
+        ratchet,
+        bit,
+        bitCode: setup.bit,
+      }
+    })
+    .filter((setup) => setup.bit && (hasIntegratedRatchet || setup.ratchet))
+  const selectedDefaultSetup = defaultSetups.find(
+    (setup) => setup.id === selectedDefaultSetupId,
   )
+  const canAddDefaultSetup = defaultSetups.length > 0
+  const getDefaultSetupPartsLabel = (setup) =>
+    `${setup.ratchet ? `${setup.ratchet.name} + ` : ''}${formatBitName(setup.bit.name)}`
+  const getDefaultSetupPillLabel = (setup) =>
+    `${setup.ratchet?.name || ''}${setup.bitCode || formatBitName(setup.bit.name)}`
   const showRatchetSelector = Boolean(selectedBeyblade && !hasIntegratedRatchet)
   const showBitSelector = Boolean(
     selectedBeyblade && (hasIntegratedRatchet || selectedRatchet),
@@ -422,6 +450,7 @@ function App() {
     setSelectedBeybladeId('')
     setSelectedRatchetId('')
     setSelectedBitId('')
+    setSelectedDefaultSetupId('')
     setCollectionFeedback(null)
   }
   const clearPartSelections = () => {
@@ -429,11 +458,11 @@ function App() {
     setSelectedBitId('')
     setCollectionFeedback(null)
   }
-  const addDefaultSetup = () => {
-    if (!canAddDefaultSetup || !defaultBit) return
+  const addDefaultSetup = (setup) => {
+    if (!setup) return
 
-    setSelectedRatchetId(defaultRatchet?.id || '')
-    setSelectedBitId(defaultBit.id)
+    setSelectedRatchetId(setup.ratchet?.id || '')
+    setSelectedBitId(setup.bit.id)
     setCollectionFeedback(null)
   }
   const canSaveBuild = Boolean(selectedBeyblade && isPartsComplete)
@@ -583,6 +612,7 @@ function App() {
               setSelectedBeybladeId(value)
               setSelectedRatchetId('')
               setSelectedBitId('')
+              setSelectedDefaultSetupId('')
               setCollectionFeedback(null)
             }}
           />
@@ -625,45 +655,74 @@ function App() {
                 />
               </div>
             </div>
-            {selectedBeyblade.defaultBit && (
+            {defaultSetups.length === 1 && (
               <div className="detail-row default-part-row">
-                <span>Default bit</span>
-                <strong>
-                  {selectedBeyblade.defaultBitName &&
-                  `${selectedBeyblade.defaultBitName} (${selectedBeyblade.defaultBit})`}
-                  {!selectedBeyblade.defaultBitName &&
-                    selectedBeyblade.defaultBit}
-                </strong>
-              </div>
-            )}
-            {selectedBeyblade.defaultRatchet && !hasIntegratedRatchet && (
-              <div className="detail-row default-part-row">
-                <span>Default ratchet</span>
-                <strong>{selectedBeyblade.defaultRatchet}</strong>
+                <span>Stock combo</span>
+                <strong>{getDefaultSetupPartsLabel(defaultSetups[0])}</strong>
               </div>
             )}
             <div className="default-setup-action">
               <div className="default-setup-copy">
-                <p className="eyebrow">Default setup</p>
+                <p className="eyebrow">Stock setup</p>
                 <p>
-                  {canAddDefaultSetup
-                    ? 'Quickly add the parts included with this Beyblade.'
+                  {defaultSetups.length > 1
+                    ? `Choose from ${defaultSetups.length} documented stock combos.`
+                    : canAddDefaultSetup
+                      ? 'Quickly add the documented stock combo.'
                     : 'Default parts are not available for this Beyblade yet.'}
                 </p>
               </div>
-              <button
-                className="default-setup-button"
-                type="button"
-                disabled={!canAddDefaultSetup}
-                onClick={addDefaultSetup}
-                title={
-                  canAddDefaultSetup
-                    ? 'Replace the selected Ratchet and Bit with this Beyblade’s default setup.'
-                    : 'Default Ratchet and Bit data is not available for this Beyblade.'
-                }
-              >
-                Add default
-              </button>
+              {defaultSetups.length === 1 && (
+                <button
+                  className="default-setup-button"
+                  type="button"
+                  onClick={() => addDefaultSetup(defaultSetups[0])}
+                  title="Replace the selected Ratchet and Bit with this stock combo."
+                >
+                  Add default
+                </button>
+              )}
+              {defaultSetups.length > 1 && (
+                <>
+                  <div
+                    className="default-setup-options"
+                    role="group"
+                    aria-label="Choose a stock combo"
+                  >
+                    {defaultSetups.map((setup) => (
+                      <button
+                        className="default-setup-option"
+                        type="button"
+                        key={setup.id}
+                        aria-pressed={selectedDefaultSetupId === setup.id}
+                        onClick={() => setSelectedDefaultSetupId(setup.id)}
+                        title={getDefaultSetupPartsLabel(setup)}
+                      >
+                        {getDefaultSetupPillLabel(setup)}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    className="default-setup-button default-setup-apply"
+                    type="button"
+                    disabled={!selectedDefaultSetup}
+                    onClick={() => addDefaultSetup(selectedDefaultSetup)}
+                    title="Replace the selected Ratchet and Bit with the chosen stock combo."
+                  >
+                    Add selected combo
+                  </button>
+                </>
+              )}
+              {!canAddDefaultSetup && (
+                <button
+                  className="default-setup-button"
+                  type="button"
+                  disabled
+                  title="Default Ratchet and Bit data is not available for this Beyblade."
+                >
+                  Add default
+                </button>
+              )}
             </div>
           </article>
         )}
