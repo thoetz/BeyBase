@@ -9,18 +9,72 @@ import staminaTypeIcon from './assets/type-stamina.png'
 import balanceTypeIcon from './assets/type-balance.png'
 
 const COLLECTION_USER_ID = 'tommy'
-const COLLECTION_STORAGE_KEY = `beybase:collection:${COLLECTION_USER_ID}`
+const LEGACY_COLLECTION_STORAGE_KEY = `beybase:collection:${COLLECTION_USER_ID}`
+const COLLECTION_DATA_STORAGE_KEY = `beybase:data:${COLLECTION_USER_ID}`
 
-function readSavedBuilds() {
-  const savedBuilds = window.localStorage.getItem(COLLECTION_STORAGE_KEY)
-  if (!savedBuilds) return []
+function inventoryFromBuilds(builds) {
+  const parts = new Map()
 
-  const parsedBuilds = JSON.parse(savedBuilds)
-  if (!Array.isArray(parsedBuilds)) {
+  const addPart = (type, part) => {
+    if (!part || part.integrated) return
+
+    const key = `${type}:${part.id || part.name?.toLocaleLowerCase()}`
+    const inventoryPart = parts.get(key)
+    if (inventoryPart) {
+      inventoryPart.quantity += 1
+      return
+    }
+
+    parts.set(key, {
+      id: part.id || null,
+      type,
+      name: part.name || `Unknown ${type}`,
+      quantity: 1,
+    })
+  }
+
+  builds.forEach((build) => {
+    if (build?.userId && build.userId !== COLLECTION_USER_ID) return
+    addPart('blade', build.blade)
+    addPart('ratchet', build.ratchet)
+    addPart('bit', build.bit)
+  })
+
+  return Array.from(parts.values())
+}
+
+function readCollectionData() {
+  const storedData = window.localStorage.getItem(COLLECTION_DATA_STORAGE_KEY)
+  if (storedData) {
+    const parsedData = JSON.parse(storedData)
+    if (
+      !parsedData ||
+      !Array.isArray(parsedData.parts) ||
+      !Array.isArray(parsedData.builds)
+    ) {
+      throw new Error('Saved collection data is invalid.')
+    }
+    return parsedData
+  }
+
+  const legacyCollection = window.localStorage.getItem(
+    LEGACY_COLLECTION_STORAGE_KEY,
+  )
+  if (!legacyCollection) return { parts: [], builds: [] }
+
+  const builds = JSON.parse(legacyCollection)
+  if (!Array.isArray(builds)) {
     throw new Error('Saved collection must be an array.')
   }
 
-  return parsedBuilds
+  return { parts: inventoryFromBuilds(builds), builds }
+}
+
+function writeCollectionData(data) {
+  window.localStorage.setItem(
+    COLLECTION_DATA_STORAGE_KEY,
+    JSON.stringify({ parts: data.parts, builds: data.builds }),
+  )
 }
 
 function isSameBuild(first, second) {
@@ -32,25 +86,6 @@ function isSameBuild(first, second) {
     first.bit?.id === second.bit?.id &&
     firstIsIntegrated === secondIsIntegrated &&
     (firstIsIntegrated || first.ratchet?.id === second.ratchet?.id)
-  )
-}
-
-function countParts(parts) {
-  const counts = new Map()
-
-  parts.forEach(({ id, imageUrl, name }) => {
-    const key = id ? `id:${id}` : `name:${name.toLocaleLowerCase()}`
-    const current = counts.get(key)
-    counts.set(key, {
-      key,
-      imageUrl: current?.imageUrl || imageUrl,
-      name: current?.name || name,
-      count: (current?.count || 0) + 1,
-    })
-  })
-
-  return Array.from(counts.values()).sort((first, second) =>
-    first.name.localeCompare(second.name),
   )
 }
 
@@ -222,27 +257,27 @@ function App() {
   const [selectedBeybladeId, setSelectedBeybladeId] = useState('')
   const [selectedRatchetId, setSelectedRatchetId] = useState('')
   const [selectedBitId, setSelectedBitId] = useState('')
-  const [selectedDefaultSetupId, setSelectedDefaultSetupId] = useState('')
   const [naming, setNaming] = useState('takaraTomy')
-  const [activeView, setActiveView] = useState('build')
+  const [activeView, setActiveView] = useState('builds')
   const [isEditingCollection, setIsEditingCollection] = useState(false)
   const [selectedCollectionBuildIds, setSelectedCollectionBuildIds] = useState(
     [],
   )
   const [pendingDeleteBuildIds, setPendingDeleteBuildIds] = useState([])
-  const [pendingDuplicateBuild, setPendingDuplicateBuild] = useState(null)
   const [collectionActionFeedback, setCollectionActionFeedback] = useState(null)
   const [collectionState, setCollectionState] = useState(() => {
     try {
-      return { builds: readSavedBuilds(), error: '' }
+      return { ...readCollectionData(), error: '' }
     } catch {
       return {
+        parts: [],
         builds: [],
         error: 'Tommy’s collection could not be loaded from this browser.',
       }
     }
   })
   const [collectionFeedback, setCollectionFeedback] = useState(null)
+  const isAddingToCollection = activeView === 'add-parts'
   const alternateNaming = naming === 'takaraTomy' ? 'hasbro' : 'takaraTomy'
   const getName = (beyblade, company = naming) =>
     company === 'takaraTomy'
@@ -312,17 +347,15 @@ function App() {
       }
     })
     .filter((setup) => setup.bit && (hasIntegratedRatchet || setup.ratchet))
-  const selectedDefaultSetup = defaultSetups.find(
-    (setup) => setup.id === selectedDefaultSetupId,
-  )
-  const canAddDefaultSetup = defaultSetups.length > 0
   const getDefaultSetupPartsLabel = (setup) =>
     `${setup.ratchet ? `${setup.ratchet.name} + ` : ''}${formatBitName(setup.bit.name)}`
-  const getDefaultSetupPillLabel = (setup) =>
-    `${setup.ratchet?.name || ''}${setup.bitCode || formatBitName(setup.bit.name)}`
-  const showRatchetSelector = Boolean(selectedBeyblade && !hasIntegratedRatchet)
+  const showRatchetSelector = Boolean(
+    (isAddingToCollection && ratchets.length > 0) ||
+      (selectedBeyblade && !hasIntegratedRatchet),
+  )
   const showBitSelector = Boolean(
-    selectedBeyblade && (hasIntegratedRatchet || selectedRatchet),
+    (isAddingToCollection && bits.length > 0) ||
+      (selectedBeyblade && (hasIntegratedRatchet || selectedRatchet)),
   )
   const isPartsComplete =
     (!showRatchetSelector || Boolean(selectedRatchet)) &&
@@ -364,30 +397,65 @@ function App() {
       }
     })
   const collectionInventory = {
-    blades: countParts(
-      collectionRows.map((row) => ({
-        id: row.blade?.id,
-        imageUrl: row.blade?.imageUrl,
-        name: row.bladeName,
-      })),
+    blades: ['blade', beyblades],
+    ratchets: ['ratchet', ratchets],
+    bits: ['bit', bits],
+  }
+  Object.entries(collectionInventory).forEach(([key, [type, catalog]]) => {
+    collectionInventory[key] = collectionState.parts
+      .filter((part) => part.type === type && part.quantity > 0)
+      .map((part) => {
+        const catalogPart = catalog.find((item) => item.id === part.id)
+        const name =
+          type === 'blade' && catalogPart
+            ? getName(catalogPart)
+            : type === 'bit' && catalogPart
+              ? formatBitName(catalogPart.name)
+              : catalogPart?.name || part.name
+
+        return {
+          key: `${type}:${part.id || name.toLocaleLowerCase()}`,
+          id: part.id,
+          name,
+          imageUrl: catalogPart?.imageUrl,
+          count: part.quantity,
+        }
+      })
+      .sort((first, second) => first.name.localeCompare(second.name))
+  })
+  const ownedPartIds = {
+    blade: new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'blade' && part.quantity > 0)
+        .map((part) => part.id),
     ),
-    ratchets: countParts(
-      collectionRows
-        .filter((row) => !row.isIntegratedRatchet)
-        .map((row) => ({
-          id: row.ratchet?.id,
-          imageUrl: row.ratchet?.imageUrl,
-          name: row.ratchetName,
-        })),
+    ratchet: new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'ratchet' && part.quantity > 0)
+        .map((part) => part.id),
     ),
-    bits: countParts(
-      collectionRows.map((row) => ({
-        id: row.bit?.id,
-        imageUrl: row.bit?.imageUrl,
-        name: row.bitName,
-      })),
+    bit: new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'bit' && part.quantity > 0)
+        .map((part) => part.id),
     ),
   }
+  const ownedBeybladeOptions = beybladeOptions.filter((option) =>
+    ownedPartIds.blade.has(option.value),
+  )
+  const ownedRatchetOptions = ratchetOptions.filter((option) =>
+    ownedPartIds.ratchet.has(option.value),
+  )
+  const ownedBitOptions = bitOptions.filter((option) =>
+    ownedPartIds.bit.has(option.value),
+  )
+  const selectableBeybladeOptions = isAddingToCollection
+    ? beybladeOptions
+    : ownedBeybladeOptions
+  const selectableRatchetOptions = isAddingToCollection
+    ? ratchetOptions
+    : ownedRatchetOptions
+  const selectableBitOptions = isAddingToCollection ? bitOptions : ownedBitOptions
   const allCollectionBuildsSelected =
     collectionRows.length > 0 &&
     collectionRows.every((row) =>
@@ -404,9 +472,15 @@ function App() {
     {
       type: 'Ratchet',
       placeholderImageUrl: placeholderRatchet.imageUrl,
-      name: hasIntegratedRatchet ? 'Integrated' : selectedRatchet?.name || '',
+      name: isAddingToCollection
+        ? selectedRatchet?.name || ''
+        : hasIntegratedRatchet
+          ? 'Integrated'
+          : selectedRatchet?.name || '',
       imageUrl: selectedRatchet?.imageUrl,
-      isSelected: Boolean(hasIntegratedRatchet || selectedRatchet),
+      isSelected: Boolean(
+        selectedRatchet || (!isAddingToCollection && hasIntegratedRatchet),
+      ),
     },
     {
       type: 'Bit',
@@ -415,7 +489,12 @@ function App() {
       imageUrl: selectedBit?.imageUrl,
       isSelected: Boolean(selectedBit),
     },
-  ].filter((part) => part.type !== 'Ratchet' || !hasIntegratedRatchet)
+  ].filter(
+    (part) =>
+      part.type !== 'Ratchet' ||
+      isAddingToCollection ||
+      !hasIntegratedRatchet,
+  )
   const sourceCredits = [
     selectedBeyblade && {
       part: 'Blade',
@@ -516,39 +595,98 @@ function App() {
         ]),
     ).values(),
   )
+  const inventorySourceCredits = collectionState.parts.flatMap((part) => {
+    const catalog =
+      part.type === 'blade'
+        ? beyblades
+        : part.type === 'ratchet'
+          ? ratchets
+          : bits
+    const catalogPart = catalog.find((item) => item.id === part.id)
+    if (!catalogPart) return []
+
+    return [
+      {
+        key: `${part.type}-${part.id}`,
+        part: part.type === 'blade' ? 'Blade' : part.type,
+        name:
+          part.type === 'blade'
+            ? getName(catalogPart)
+            : part.type === 'bit'
+              ? formatBitName(catalogPart.name)
+              : catalogPart.name,
+        sourceName:
+          part.type === 'blade'
+            ? catalogPart.sourceName || 'Source'
+            : 'Beyblade Wiki',
+        sourceUrl: catalogPart.sourceUrl,
+        imagePageUrl: catalogPart.imagePageUrl,
+        imageLicense: catalogPart.imageLicense || 'Unverified',
+        imageLicenseUrl: catalogPart.imageLicenseUrl,
+      },
+    ]
+  })
   const activeCredits =
-    activeView === 'build' ? sourceCredits : collectionSourceCredits
+    activeView === 'create-build'
+      ? sourceCredits
+      : Array.from(
+          new Map(
+            [...inventorySourceCredits, ...collectionSourceCredits].map(
+              (credit) => [
+                credit.imagePageUrl || credit.sourceUrl || credit.key,
+                credit,
+              ],
+            ),
+          ).values(),
+        )
   const hasSelections = Boolean(selectedBeyblade || selectedRatchet || selectedBit)
   const clearSelections = () => {
     setSelectedBeybladeId('')
     setSelectedRatchetId('')
     setSelectedBitId('')
-    setSelectedDefaultSetupId('')
-    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
   const clearPartSelections = () => {
     setSelectedRatchetId('')
     setSelectedBitId('')
-    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
   const addDefaultSetup = (setup) => {
     if (!setup) return
 
+    if (
+      !isAddingToCollection &&
+      (!ownedPartIds.bit.has(setup.bit.id) ||
+        (setup.ratchet && !ownedPartIds.ratchet.has(setup.ratchet.id)))
+    ) {
+      setCollectionFeedback({
+        message: 'Add the stock parts to your collection before using this setup.',
+        isError: true,
+      })
+      return
+    }
+
     setSelectedRatchetId(setup.ratchet?.id || '')
     setSelectedBitId(setup.bit.id)
-    setPendingDuplicateBuild(null)
     setCollectionFeedback(null)
   }
-  const canSaveBuild = Boolean(selectedBeyblade && isPartsComplete)
-  const saveBuildToCollection = (savedBuild, existingBuilds) => {
-    const builds = [...existingBuilds, savedBuild]
-    window.localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify(builds))
-    setCollectionState({ builds, error: '' })
-    setPendingDuplicateBuild(null)
+  const hasAllSelectedPartsInCollection = Boolean(
+    selectedBeyblade &&
+      ownedPartIds.blade.has(selectedBeyblade.id) &&
+      ownedPartIds.bit.has(selectedBit?.id) &&
+      (hasIntegratedRatchet || ownedPartIds.ratchet.has(selectedRatchet?.id)),
+  )
+  const canSaveBuild = Boolean(isPartsComplete && hasAllSelectedPartsInCollection)
+  const canSubmitSelection = isAddingToCollection
+    ? Boolean(selectedBeyblade || selectedRatchet || selectedBit)
+    : canSaveBuild
+  const saveBuildToCollection = (savedBuild) => {
+    const data = readCollectionData()
+    const builds = [...data.builds, savedBuild]
+    writeCollectionData({ ...data, builds })
+    setCollectionState({ ...data, builds, error: '' })
     setCollectionFeedback({
-      message: `Saved to ${COLLECTION_USER_ID}’s collection on this device.`,
+      message: `Saved to ${COLLECTION_USER_ID}’s builds on this device.`,
       isError: false,
     })
   }
@@ -587,8 +725,9 @@ function App() {
     }
 
     try {
-      const builds = readSavedBuilds()
-      setCollectionState({ builds, error: '' })
+      const data = readCollectionData()
+      const { builds } = data
+      setCollectionState({ ...data, error: '' })
       if (
         builds.some(
           (build) =>
@@ -596,25 +735,14 @@ function App() {
             isSameBuild(build, savedBuild),
         )
       ) {
-        setPendingDuplicateBuild(savedBuild)
-        setCollectionFeedback(null)
+        setCollectionFeedback({
+          message: 'You already have this build in your collection.',
+          isError: true,
+        })
         return
       }
 
-      saveBuildToCollection(savedBuild, builds)
-    } catch {
-      setCollectionFeedback({
-        message:
-          'Could not save this build. Browser storage may be unavailable or full.',
-        isError: true,
-      })
-    }
-  }
-  const addDuplicateBuild = () => {
-    if (!pendingDuplicateBuild) return
-
-    try {
-      saveBuildToCollection(pendingDuplicateBuild, readSavedBuilds())
+      saveBuildToCollection(savedBuild)
     } catch {
       setCollectionFeedback({
         message:
@@ -662,7 +790,7 @@ function App() {
     )
     if (selectedRows.length === 0) {
       setCollectionActionFeedback({
-        message: 'The selected builds could not be found in this collection.',
+        message: 'The selected builds could not be found in My builds.',
         isError: true,
       })
       setPendingDeleteBuildIds([])
@@ -677,15 +805,13 @@ function App() {
     )
 
     try {
-      window.localStorage.setItem(
-        COLLECTION_STORAGE_KEY,
-        JSON.stringify(builds),
-      )
-      setCollectionState({ builds, error: '' })
+      const data = { ...collectionState, builds }
+      writeCollectionData(data)
+      setCollectionState({ ...data, error: '' })
       setCollectionActionFeedback({
         message: `Deleted ${selectedRows.length} ${
           selectedRows.length === 1 ? 'build' : 'builds'
-        } from your collection.`,
+        } from My builds.`,
         isError: false,
       })
       leaveCollectionEditMode()
@@ -693,6 +819,63 @@ function App() {
       setCollectionActionFeedback({
         message:
           'Could not delete these builds. Browser storage may be unavailable.',
+        isError: true,
+      })
+    }
+  }
+  const addSelectedPartsToCollection = () => {
+    if (
+      collectionState.error ||
+      (!selectedBeyblade && !selectedRatchet && !selectedBit)
+    ) {
+      return
+    }
+
+    const selectedParts = [
+      selectedBeyblade && {
+        type: 'blade',
+        id: selectedBeyblade.id,
+        name: getName(selectedBeyblade),
+      },
+      selectedRatchet && {
+        type: 'ratchet',
+        id: selectedRatchet.id,
+        name: selectedRatchet.name,
+      },
+      selectedBit && {
+        type: 'bit',
+        id: selectedBit.id,
+        name: selectedBit.name,
+      },
+    ].filter(Boolean)
+
+    const parts = collectionState.parts.map((part) => ({ ...part }))
+    selectedParts.forEach((selectedPart) => {
+      const existingPart = parts.find(
+        (part) =>
+          part.type === selectedPart.type && part.id === selectedPart.id,
+      )
+      if (existingPart) {
+        existingPart.quantity += 1
+      } else {
+        parts.push({ ...selectedPart, quantity: 1 })
+      }
+    })
+
+    try {
+      const data = { ...collectionState, parts }
+      writeCollectionData(data)
+      setCollectionState({ ...data, error: '' })
+      setCollectionFeedback({
+        message: `Added ${selectedParts
+          .map((part) => part.name)
+          .join(' · ')} to your collection.`,
+        isError: false,
+      })
+    } catch {
+      setCollectionFeedback({
+        message:
+          'Could not add these parts. Browser storage may be unavailable or full.',
         isError: true,
       })
     }
@@ -707,29 +890,28 @@ function App() {
         <nav
           className="primary-navigation"
           aria-label="Main navigation"
-          data-selection={activeView}
         >
-          <span
-            className="segmented-control-indicator"
-            aria-hidden="true"
-          />
           <button
             type="button"
-            aria-current={activeView === 'build' ? 'page' : undefined}
+            aria-current={activeView === 'builds' ? 'page' : undefined}
             onClick={() => {
               leaveCollectionEditMode()
               setCollectionActionFeedback(null)
-              setActiveView('build')
+              setActiveView('builds')
             }}
           >
-            Build
+            My collection
           </button>
           <button
             type="button"
-            aria-current={activeView === 'collection' ? 'page' : undefined}
-            onClick={() => setActiveView('collection')}
+            aria-current={activeView === 'create-build' ? 'page' : undefined}
+            onClick={() => {
+              setActiveView('create-build')
+              setCollectionActionFeedback(null)
+              setCollectionFeedback(null)
+            }}
           >
-            My collection
+            Create build
           </button>
         </nav>
         <div className="header-controls">
@@ -760,7 +942,7 @@ function App() {
         </div>
       </header>
 
-      {activeView === 'build' ? (
+      {activeView === 'create-build' || activeView === 'add-parts' ? (
         <>
       <section
         className={`beyblade-picker ${
@@ -769,7 +951,9 @@ function App() {
         aria-labelledby="picker-title"
       >
         <div className="picker-heading">
-          <h1 id="picker-title">Build your Bey.</h1>
+          <h1 id="picker-title">
+            {isAddingToCollection ? 'Add to your collection.' : 'Create a build.'}
+          </h1>
           {selectedBeyblade && (
             <button
               className="clear-selections-button"
@@ -782,24 +966,52 @@ function App() {
           )}
         </div>
 
-        <div className="selector-field">
-          <label htmlFor="beyblade-select">Select a Beyblade</label>
-          <SearchableSelect
-            id="beyblade-select"
-            label="Select a Beyblade"
-            options={beybladeOptions}
-            value={selectedBeybladeId}
-            placeholder="Search by name..."
-            onChange={(value) => {
-              setSelectedBeybladeId(value)
-              setSelectedRatchetId('')
-              setSelectedBitId('')
-              setSelectedDefaultSetupId('')
-              setPendingDuplicateBuild(null)
-              setCollectionFeedback(null)
-            }}
-          />
-        </div>
+        {selectableBeybladeOptions.length > 0 ? (
+          <div className="selector-field">
+            <label htmlFor="beyblade-select">
+              {isAddingToCollection
+                ? 'Select a Beyblade'
+                : 'Select an owned Beyblade'}
+            </label>
+            <SearchableSelect
+              id="beyblade-select"
+              label={
+                isAddingToCollection
+                  ? 'Select a Beyblade'
+                  : 'Select an owned Beyblade'
+              }
+              options={selectableBeybladeOptions}
+              value={selectedBeybladeId}
+              placeholder={
+                isAddingToCollection
+                  ? 'Search by name...'
+                  : 'Search your collection...'
+              }
+              onChange={(value) => {
+                setSelectedBeybladeId(value)
+                setSelectedRatchetId('')
+                setSelectedBitId('')
+                setCollectionFeedback(null)
+              }}
+            />
+          </div>
+        ) : (
+          <div className="collection-empty">
+            Add a Beyblade to your collection before creating a build.
+            <button
+              className="collection-inline-link"
+              type="button"
+              onClick={() => {
+                clearSelections()
+                leaveCollectionEditMode()
+                setCollectionActionFeedback(null)
+                setActiveView('add-parts')
+              }}
+            >
+            Add to collection
+            </button>
+          </div>
+        )}
 
         {selectedBeyblade && (
           <article className="beyblade-details" aria-live="polite">
@@ -838,75 +1050,37 @@ function App() {
                 />
               </div>
             </div>
-            {defaultSetups.length === 1 && (
-              <div className="detail-row default-part-row">
-                <span>Stock combo</span>
-                <strong>{getDefaultSetupPartsLabel(defaultSetups[0])}</strong>
+            {defaultSetups.length > 0 && (
+              <div
+                className="default-setup-options"
+                role="group"
+                aria-label="Quick add a stock combo"
+              >
+                <p className="default-setup-heading eyebrow">
+                  Quick add a stock combo
+                </p>
+                {defaultSetups.map((setup) => {
+                  const setupLabel = getDefaultSetupPartsLabel(setup)
+                  const isSelectedSetup =
+                    selectedRatchet?.id === setup.ratchet?.id &&
+                    selectedBit?.id === setup.bit.id
+
+                  return (
+                    <button
+                      className="default-setup-option"
+                      type="button"
+                      key={setup.id}
+                      aria-pressed={isSelectedSetup}
+                      aria-label={`Quick add stock combo ${setupLabel}`}
+                      onClick={() => addDefaultSetup(setup)}
+                      title={`Quick add ${setupLabel}`}
+                    >
+                      {setupLabel}
+                    </button>
+                  )
+                })}
               </div>
             )}
-            <div className="default-setup-action">
-              <div className="default-setup-copy">
-                <p className="eyebrow">Stock setup</p>
-                <p>
-                  {defaultSetups.length > 1
-                    ? `Choose from ${defaultSetups.length} documented stock combos.`
-                    : canAddDefaultSetup
-                      ? 'Quickly add the documented stock combo.'
-                    : 'Default parts are not available for this Beyblade yet.'}
-                </p>
-              </div>
-              {defaultSetups.length === 1 && (
-                <button
-                  className="default-setup-button"
-                  type="button"
-                  onClick={() => addDefaultSetup(defaultSetups[0])}
-                  title="Replace the selected Ratchet and Bit with this stock combo."
-                >
-                  Add default
-                </button>
-              )}
-              {defaultSetups.length > 1 && (
-                <>
-                  <div
-                    className="default-setup-options"
-                    role="group"
-                    aria-label="Choose a stock combo"
-                  >
-                    {defaultSetups.map((setup) => (
-                      <button
-                        className="default-setup-option"
-                        type="button"
-                        key={setup.id}
-                        aria-pressed={selectedDefaultSetupId === setup.id}
-                        onClick={() => setSelectedDefaultSetupId(setup.id)}
-                        title={getDefaultSetupPartsLabel(setup)}
-                      >
-                        {getDefaultSetupPillLabel(setup)}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    className="default-setup-button default-setup-apply"
-                    type="button"
-                    disabled={!selectedDefaultSetup}
-                    onClick={() => addDefaultSetup(selectedDefaultSetup)}
-                    title="Replace the selected Ratchet and Bit with the chosen stock combo."
-                  >
-                    Add selected combo
-                  </button>
-                </>
-              )}
-              {!canAddDefaultSetup && (
-                <button
-                  className="default-setup-button"
-                  type="button"
-                  disabled
-                  title="Default Ratchet and Bit data is not available for this Beyblade."
-                >
-                  Add default
-                </button>
-              )}
-            </div>
           </article>
         )}
       </section>
@@ -914,7 +1088,11 @@ function App() {
       {(showRatchetSelector || showBitSelector) && (
         <section
           className={`beyblade-picker parts-picker ${
-            isPartsComplete ? 'has-selection' : 'is-guiding'
+            isAddingToCollection
+              ? ''
+              : isPartsComplete
+                ? 'has-selection'
+                : 'is-guiding'
           }`}
           aria-labelledby="parts-picker-title"
         >
@@ -947,12 +1125,11 @@ function App() {
                   <SearchableSelect
                     id="ratchet-select"
                     label="Select a Ratchet"
-                    options={ratchetOptions}
+                    options={selectableRatchetOptions}
                     value={selectedRatchetId}
                     placeholder="Search Ratchets..."
                     onChange={(value) => {
                       setSelectedRatchetId(value)
-                      setPendingDuplicateBuild(null)
                       setCollectionFeedback(null)
                     }}
                   />
@@ -976,12 +1153,11 @@ function App() {
                   <SearchableSelect
                     id="bit-select"
                     label="Select a Bit"
-                    options={bitOptions}
+                    options={selectableBitOptions}
                     value={selectedBitId}
                     placeholder="Search Bits..."
                     onChange={(value) => {
                       setSelectedBitId(value)
-                      setPendingDuplicateBuild(null)
                       setCollectionFeedback(null)
                     }}
                   />
@@ -1009,7 +1185,7 @@ function App() {
       >
         <div className="build-summary-header">
           <h2 id="build-summary-title" className="eyebrow">
-            Current build
+            {isAddingToCollection ? 'Selected build' : 'Current build'}
           </h2>
           {hasSelections && (
             <div className="build-summary-actions">
@@ -1057,49 +1233,38 @@ function App() {
             </article>
           ))}
         </div>
+        {!isAddingToCollection &&
+          isPartsComplete &&
+          selectedBeyblade &&
+          !hasAllSelectedPartsInCollection && (
+          <p className="collection-feedback is-error" role="status">
+            Add the required parts to your collection before saving this build.
+          </p>
+          )}
         <button
           className="save-build-button"
           type="button"
-          disabled={!canSaveBuild || Boolean(collectionState.error)}
+          disabled={!canSubmitSelection || Boolean(collectionState.error)}
           title={
             collectionState.error
               ? 'Collection storage is unavailable.'
-              : canSaveBuild
-                ? `Save this build to ${COLLECTION_USER_ID}’s collection on this device.`
-                : 'Select a Beyblade and all required parts to save this build.'
+              : canSubmitSelection
+                ? isAddingToCollection
+                  ? 'Add the selected parts to your collection.'
+                  : `Save this build to ${COLLECTION_USER_ID}’s builds on this device.`
+                : isAddingToCollection
+                  ? 'Select at least one part to add to your collection.'
+                  : 'Select an owned Beyblade and its required parts to save this build.'
           }
-          onClick={saveBuild}
+          onClick={
+            isAddingToCollection ? addSelectedPartsToCollection : saveBuild
+          }
         >
-          <span>Save to collection</span>
+          <span>{isAddingToCollection ? 'Add to collection' : 'Save build'}</span>
           <span className="save-build-arrow" aria-hidden="true">
             →
           </span>
         </button>
-        {pendingDuplicateBuild && (
-          <div
-            className="duplicate-build-confirmation"
-            role="alert"
-            aria-live="assertive"
-          >
-            <p>You already have this build in your collection.</p>
-            <div className="duplicate-build-actions">
-              <button
-                className="duplicate-build-add"
-                type="button"
-                onClick={addDuplicateBuild}
-              >
-                Add duplicate
-              </button>
-              <button
-                className="duplicate-build-cancel"
-                type="button"
-                onClick={() => setPendingDuplicateBuild(null)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        )}
         {(collectionState.error || collectionFeedback) && (
           <p
             className={`collection-feedback${
@@ -1120,12 +1285,29 @@ function App() {
           aria-labelledby="collection-title"
         >
           <div className="collection-page-header">
-            <h1 id="collection-title">My collection</h1>
-            <div className="collection-page-actions">
-              <span>
+            <div>
+              <h1 id="collection-title">My collection</h1>
+              <p className="collection-page-description">
                 {collectionRows.length}{' '}
-                {collectionRows.length === 1 ? 'build' : 'builds'}
-              </span>
+                {collectionRows.length === 1 ? 'build' : 'builds'} ·{' '}
+                {collectionState.parts.reduce(
+                  (total, part) => total + part.quantity,
+                  0,
+                )}{' '}
+                parts
+              </p>
+            </div>
+            <div className="collection-page-actions">
+              <button
+                className="collection-edit-toggle"
+                type="button"
+                onClick={() => {
+                  clearSelections()
+                  setActiveView('add-parts')
+                }}
+              >
+                Add to collection
+              </button>
               {collectionRows.length > 0 && (
                 <button
                   className="collection-edit-toggle"
@@ -1143,10 +1325,10 @@ function App() {
                   clearSelections()
                   leaveCollectionEditMode()
                   setCollectionActionFeedback(null)
-                  setActiveView('build')
+                  setActiveView('create-build')
                 }}
               >
-                New build
+                Create build
               </button>
             </div>
           </div>
@@ -1160,20 +1342,24 @@ function App() {
               {collectionActionFeedback.message}
             </p>
           )}
+          <section
+            className="collection-builds-section"
+            aria-labelledby="collection-builds-title"
+          >
           {!collectionState.error && (
-            <h2 className="collection-section-title" id="collection-builds-title">
-              Builds
+            <h2 id="collection-builds-title">
+              My builds
             </h2>
           )}
-          {collectionState.error ? (
-            <p className="collection-empty is-error">{collectionState.error}</p>
-          ) : collectionRows.length === 0 ? (
-            <p className="collection-empty">
-              No builds saved yet. Complete a build and select “Save to
-              collection” to add one.
-            </p>
-          ) : (
-            <>
+          <div className="collection-builds-table-container">
+            {collectionState.error ? (
+              <p className="collection-empty is-error">{collectionState.error}</p>
+            ) : collectionRows.length === 0 ? (
+              <p className="collection-empty">
+                No builds saved yet. Create a build from your collection parts.
+              </p>
+            ) : (
+              <>
               {isEditingCollection && (
                 <>
                   {pendingDeleteBuildIds.length > 0 ? (
@@ -1351,14 +1537,16 @@ function App() {
                   </tbody>
                 </table>
               </div>
-            </>
-          )}
+              </>
+            )}
+          </div>
+          </section>
           {!collectionState.error && (
             <section
               className="collection-parts-section"
               aria-labelledby="collection-parts-title"
             >
-              <h2 id="collection-parts-title">Parts</h2>
+              <h2 id="collection-parts-title">My collection</h2>
               <div className="collection-inventory-grid">
                 {[
                   ['Blades', collectionInventory.blades],
@@ -1420,7 +1608,7 @@ function App() {
       {activeCredits.length > 0 && (
         <footer
           className={`credits-footer${
-            activeView === 'collection' ? ' credits-footer-collection' : ''
+            activeView === 'builds' ? ' credits-footer-collection' : ''
           }`}
         >
           <details className="credits-details">
