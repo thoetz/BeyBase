@@ -1,16 +1,22 @@
-# React + Vite
+# BeyBase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BeyBase is a React and Vite app for tracking Beyblade parts and saved builds.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm ci
+npm run dev
+```
 
-## React Compiler
+## GitHub Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The site is configured for the `thoetz/BeyBase` repository and deploys to
+GitHub Pages when changes are pushed to `main` or `thoetz-hello-beybase`.
+The deployment workflow builds the app and publishes `dist/`.
 
-## Expanding the ESLint configuration
+Once Pages is enabled for the repository, the site is available at
+https://thoetz.github.io/BeyBase/.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Collection data is currently stored in each browser's local storage, so it
+does not automatically sync between devices.
