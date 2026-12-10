@@ -1,0 +1,90 @@
+[
+  {
+    "id": "break",
+    "name": "Break",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Break",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/38/OverBladeBreak.png/revision/latest?cb=20260214040407",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeBreak.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "flow",
+    "name": "Flow",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Flow",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/00/OverBladeFlow.png/revision/latest?cb=20260214043129",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeFlow.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "guard",
+    "name": "Guard",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Guard",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/8b/OverBladeGuard.png/revision/latest?cb=20260214040517",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeGuard.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "i",
+    "name": "I",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_I",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/91/OverBladeI.png/revision/latest/scale-to-width-down/600?cb=20261006143803",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeI.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "outer",
+    "name": "Outer",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Outer",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/f2/OverBladeOuter.png/revision/latest?cb=20260517042333",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeOuter.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "peak",
+    "name": "Peak",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Peak",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/01/OverBladePeak.png/revision/latest?cb=20260415025424",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladePeak.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "tough",
+    "name": "Tough",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Tough",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/6/64/OverBladeTough.png/revision/latest?cb=20260812030243",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeTough.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  },
+  {
+    "id": "weight",
+    "name": "Weight",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Over_Blade_-_Weight",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/c/ca/OverBladeWeight.png/revision/latest?cb=20261015032839",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:OverBladeWeight.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "over-blade"
+  }
+]

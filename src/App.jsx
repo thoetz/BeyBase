@@ -3,6 +3,10 @@ import './App.css'
 import beyblades from './data/beyblades.json'
 import bits from './data/bits.json'
 import ratchets from './data/ratchets.json'
+import assistBlades from './data/assist-blades.json'
+import cxBlades from './data/cx-blades.json'
+import lockChips from './data/lock-chips.json'
+import overBlades from './data/over-blades.json'
 import attackTypeIcon from './assets/type-attack.png'
 import defenseTypeIcon from './assets/type-defense.png'
 import staminaTypeIcon from './assets/type-stamina.png'
@@ -38,6 +42,9 @@ function inventoryFromBuilds(builds) {
     addPart('blade', build.blade)
     addPart('ratchet', build.ratchet)
     addPart('bit', build.bit)
+    addPart('lock-chip', build.lockChip)
+    addPart('over-blade', build.overBlade)
+    addPart('assist-blade', build.assistBlade)
   })
 
   return Array.from(parts.values())
@@ -84,6 +91,9 @@ function isSameBuild(first, second) {
   return (
     first.blade?.id === second.blade?.id &&
     first.bit?.id === second.bit?.id &&
+    first.lockChip?.id === second.lockChip?.id &&
+    first.overBlade?.id === second.overBlade?.id &&
+    first.assistBlade?.id === second.assistBlade?.id &&
     firstIsIntegrated === secondIsIntegrated &&
     (firstIsIntegrated || first.ratchet?.id === second.ratchet?.id)
   )
@@ -253,10 +263,32 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
   )
 }
 
+function PartImagePreview({ selectedPart, placeholderPart, partType }) {
+  const imageUrl = selectedPart?.imageUrl || placeholderPart?.imageUrl
+
+  return (
+    <div
+      className={`part-image-preview part-image-preview-${partType}${
+        selectedPart?.imageUrl ? '' : ' is-placeholder'
+      }`}
+      aria-hidden="true"
+    >
+      {imageUrl ? (
+        <img src={imageUrl} alt="" referrerPolicy="no-referrer" />
+      ) : (
+        <span>+</span>
+      )}
+    </div>
+  )
+}
+
 function App() {
   const [selectedBeybladeId, setSelectedBeybladeId] = useState('')
   const [selectedRatchetId, setSelectedRatchetId] = useState('')
   const [selectedBitId, setSelectedBitId] = useState('')
+  const [selectedLockChipId, setSelectedLockChipId] = useState('')
+  const [selectedOverBladeId, setSelectedOverBladeId] = useState('')
+  const [selectedAssistBladeId, setSelectedAssistBladeId] = useState('')
   const [naming, setNaming] = useState('takaraTomy')
   const [activeView, setActiveView] = useState('builds')
   const [isEditingCollection, setIsEditingCollection] = useState(false)
@@ -283,7 +315,12 @@ function App() {
     company === 'takaraTomy'
       ? beyblade.takaraTomyName || beyblade.name
       : beyblade.hasbroName || beyblade.takaraTomyName || beyblade.name
-  const beybladeOptions = beyblades
+  const beybladeCatalog = [
+    ...beyblades.filter((beyblade) => beyblade.system !== 'CX'),
+    ...cxBlades,
+  ]
+  const allBeybladeCatalog = [...beyblades, ...cxBlades]
+  const beybladeOptions = beybladeCatalog
     .map((beyblade) => ({
       value: beyblade.id,
       label: getName(beyblade),
@@ -307,13 +344,44 @@ function App() {
       searchText: `${bit.name} ${formatBitName(bit.name)}`,
     }))
     .sort((a, b) => a.label.localeCompare(b.label))
-  const selectedBeyblade = beyblades.find(
+  const lockChipOptions = lockChips
+    .map((part) => ({
+      value: part.id,
+      label: part.name,
+      searchText: part.name,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+  const overBladeOptions = overBlades
+    .map((part) => ({
+      value: part.id,
+      label: part.name,
+      searchText: part.name,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+  const assistBladeOptions = assistBlades
+    .map((part) => ({
+      value: part.id,
+      label: part.name,
+      searchText: part.name,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+  const selectedBeyblade = allBeybladeCatalog.find(
     (beyblade) => beyblade.id === selectedBeybladeId,
   )
   const selectedRatchet = ratchets.find(
     (ratchet) => ratchet.id === selectedRatchetId,
   )
   const selectedBit = bits.find((bit) => bit.id === selectedBitId)
+  const selectedLockChip = lockChips.find(
+    (part) => part.id === selectedLockChipId,
+  )
+  const selectedOverBlade = overBlades.find(
+    (part) => part.id === selectedOverBladeId,
+  )
+  const selectedAssistBlade = assistBlades.find(
+    (part) => part.id === selectedAssistBladeId,
+  )
+  const isCustomLineBeyblade = selectedBeyblade?.system === 'CX'
   const hasIntegratedRatchet = Boolean(selectedBeyblade?.hasIntegratedRatchet)
   const defaultSetupDefinitions = selectedBeyblade?.defaultSetups?.length
     ? selectedBeyblade.defaultSetups
@@ -338,17 +406,43 @@ function App() {
         bits.find((part) =>
           formatBitName(part.name).endsWith(`(${setup.bit})`),
         )
+      const lockChip = setup.lockChip
+        ? lockChips.find((part) => part.name === setup.lockChip)
+        : undefined
+      const overBlade = setup.overBlade
+        ? overBlades.find((part) => part.name === setup.overBlade)
+        : undefined
+      const assistBlade = setup.assistBlade
+        ? assistBlades.find((part) => part.name === setup.assistBlade)
+        : undefined
 
       return {
         id: setup.id || `default-${index}`,
+        lockChip,
+        overBlade,
+        assistBlade,
         ratchet,
         bit,
         bitCode: setup.bit,
       }
     })
-    .filter((setup) => setup.bit && (hasIntegratedRatchet || setup.ratchet))
+    .filter(
+      (setup) =>
+        setup.bit &&
+        (hasIntegratedRatchet || setup.ratchet) &&
+        (!isCustomLineBeyblade ||
+          (setup.lockChip && setup.assistBlade)),
+    )
   const getDefaultSetupPartsLabel = (setup) =>
-    `${setup.ratchet ? `${setup.ratchet.name} + ` : ''}${formatBitName(setup.bit.name)}`
+    [
+      setup.lockChip?.name,
+      setup.overBlade?.name,
+      setup.assistBlade?.name,
+      setup.ratchet?.name,
+      formatBitName(setup.bit.name),
+    ]
+      .filter(Boolean)
+      .join(' + ')
   const showRatchetSelector = Boolean(
     (isAddingToCollection && ratchets.length > 0) ||
       (selectedBeyblade && !hasIntegratedRatchet),
@@ -357,9 +451,14 @@ function App() {
     (isAddingToCollection && bits.length > 0) ||
       (selectedBeyblade && (hasIntegratedRatchet || selectedRatchet)),
   )
+  const showLockChipSelector = isCustomLineBeyblade
+  const showOverBladeSelector = isCustomLineBeyblade
+  const showAssistBladeSelector = isCustomLineBeyblade
   const isPartsComplete =
     (!showRatchetSelector || Boolean(selectedRatchet)) &&
-    (!showBitSelector || Boolean(selectedBit))
+    (!showBitSelector || Boolean(selectedBit)) &&
+    (!showLockChipSelector || Boolean(selectedLockChip)) &&
+    (!showAssistBladeSelector || Boolean(selectedAssistBlade))
   const placeholderBeyblade = beyblades.find(
     (beyblade) => beyblade.id === 'wizardrod',
   )
@@ -367,18 +466,32 @@ function App() {
     (ratchet) => ratchet.id === '1-60',
   )
   const placeholderBit = bits.find((bit) => bit.id === 'bound-spike')
+  const placeholderLockChip = lockChips.find((part) => part.imageUrl)
+  const placeholderOverBlade = overBlades.find((part) => part.imageUrl)
+  const placeholderAssistBlade = assistBlades.find((part) => part.imageUrl)
   const collectionRows = collectionState.builds
     .map((build, storageIndex) => ({ build, storageIndex }))
     .slice()
     .reverse()
     .filter(({ build }) => build?.userId === COLLECTION_USER_ID)
     .map(({ build, storageIndex }) => {
-      const blade = beyblades.find((item) => item.id === build.blade?.id)
+      const blade = allBeybladeCatalog.find(
+        (item) => item.id === build.blade?.id,
+      )
       const isIntegratedRatchet = Boolean(build.ratchet?.integrated)
       const ratchet = isIntegratedRatchet
         ? null
         : ratchets.find((item) => item.id === build.ratchet?.id)
       const bit = bits.find((item) => item.id === build.bit?.id)
+      const lockChip = lockChips.find(
+        (item) => item.id === build.lockChip?.id,
+      )
+      const overBlade = overBlades.find(
+        (item) => item.id === build.overBlade?.id,
+      )
+      const assistBlade = assistBlades.find(
+        (item) => item.id === build.assistBlade?.id,
+      )
 
       return {
         id: build.id || `${build.createdAt || 'saved-build'}-${storageIndex}`,
@@ -393,13 +506,23 @@ function App() {
         bitName: formatBitName(
           bit?.name || build.bit?.name || 'Unknown Bit',
         ),
+        lockChip,
+        lockChipName: lockChip?.name || build.lockChip?.name || '',
+        overBlade,
+        overBladeName: overBlade?.name || build.overBlade?.name || '',
+        assistBlade,
+        assistBladeName:
+          assistBlade?.name || build.assistBlade?.name || '',
         isIntegratedRatchet,
       }
     })
   const collectionInventory = {
-    blades: ['blade', beyblades],
+    blades: ['blade', allBeybladeCatalog],
     ratchets: ['ratchet', ratchets],
     bits: ['bit', bits],
+    lockChips: ['lock-chip', lockChips],
+    overBlades: ['over-blade', overBlades],
+    assistBlades: ['assist-blade', assistBlades],
   }
   Object.entries(collectionInventory).forEach(([key, [type, catalog]]) => {
     collectionInventory[key] = collectionState.parts
@@ -439,6 +562,21 @@ function App() {
         .filter((part) => part.type === 'bit' && part.quantity > 0)
         .map((part) => part.id),
     ),
+    'lock-chip': new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'lock-chip' && part.quantity > 0)
+        .map((part) => part.id),
+    ),
+    'over-blade': new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'over-blade' && part.quantity > 0)
+        .map((part) => part.id),
+    ),
+    'assist-blade': new Set(
+      collectionState.parts
+        .filter((part) => part.type === 'assist-blade' && part.quantity > 0)
+        .map((part) => part.id),
+    ),
   }
   const ownedBeybladeOptions = beybladeOptions.filter((option) =>
     ownedPartIds.blade.has(option.value),
@@ -449,6 +587,15 @@ function App() {
   const ownedBitOptions = bitOptions.filter((option) =>
     ownedPartIds.bit.has(option.value),
   )
+  const ownedLockChipOptions = lockChipOptions.filter((option) =>
+    ownedPartIds['lock-chip'].has(option.value),
+  )
+  const ownedOverBladeOptions = overBladeOptions.filter((option) =>
+    ownedPartIds['over-blade'].has(option.value),
+  )
+  const ownedAssistBladeOptions = assistBladeOptions.filter((option) =>
+    ownedPartIds['assist-blade'].has(option.value),
+  )
   const selectableBeybladeOptions = isAddingToCollection
     ? beybladeOptions
     : ownedBeybladeOptions
@@ -456,12 +603,32 @@ function App() {
     ? ratchetOptions
     : ownedRatchetOptions
   const selectableBitOptions = isAddingToCollection ? bitOptions : ownedBitOptions
+  const selectableLockChipOptions = isAddingToCollection
+    ? lockChipOptions
+    : ownedLockChipOptions
+  const selectableOverBladeOptions = isAddingToCollection
+    ? overBladeOptions
+    : ownedOverBladeOptions
+  const selectableAssistBladeOptions = isAddingToCollection
+    ? assistBladeOptions
+    : ownedAssistBladeOptions
   const allCollectionBuildsSelected =
     collectionRows.length > 0 &&
     collectionRows.every((row) =>
       selectedCollectionBuildIds.includes(row.id),
     )
   const buildSlots = [
+    ...(isCustomLineBeyblade
+      ? [
+          {
+            type: 'Lock Chip',
+            placeholderImageUrl: placeholderLockChip?.imageUrl,
+            name: selectedLockChip?.name || '',
+            imageUrl: selectedLockChip?.imageUrl,
+            isSelected: Boolean(selectedLockChip),
+          },
+        ]
+      : []),
     {
       type: 'Blade',
       placeholderImageUrl: placeholderBeyblade.imageUrl,
@@ -469,6 +636,24 @@ function App() {
       imageUrl: selectedBeyblade?.imageUrl,
       isSelected: Boolean(selectedBeyblade),
     },
+    ...(isCustomLineBeyblade
+      ? [
+          {
+            type: 'Over Blade',
+            placeholderImageUrl: placeholderOverBlade?.imageUrl,
+            name: selectedOverBlade?.name || '',
+            imageUrl: selectedOverBlade?.imageUrl,
+            isSelected: Boolean(selectedOverBlade),
+          },
+          {
+            type: 'Assist Blade',
+            placeholderImageUrl: placeholderAssistBlade?.imageUrl,
+            name: selectedAssistBlade?.name || '',
+            imageUrl: selectedAssistBlade?.imageUrl,
+            isSelected: Boolean(selectedAssistBlade),
+          },
+        ]
+      : []),
     {
       type: 'Ratchet',
       placeholderImageUrl: placeholderRatchet.imageUrl,
@@ -489,12 +674,10 @@ function App() {
       imageUrl: selectedBit?.imageUrl,
       isSelected: Boolean(selectedBit),
     },
-  ].filter(
-    (part) =>
-      part.type !== 'Ratchet' ||
-      isAddingToCollection ||
-      !hasIntegratedRatchet,
-  )
+  ].filter((part) => {
+    const isRatchet = part.type === 'Ratchet'
+    return !isRatchet || isAddingToCollection || !hasIntegratedRatchet
+  })
   const sourceCredits = [
     selectedBeyblade && {
       part: 'Blade',
@@ -551,6 +734,33 @@ function App() {
       imageLicense: selectedBit.imageLicense || 'Unverified',
       imageLicenseUrl: selectedBit.imageLicenseUrl,
     },
+    selectedLockChip && {
+      part: 'Lock Chip',
+      name: selectedLockChip.name,
+      sourceName: 'Beyblade Wiki',
+      sourceUrl: selectedLockChip.sourceUrl,
+      imagePageUrl: selectedLockChip.imagePageUrl,
+      imageLicense: selectedLockChip.imageLicense || 'Unverified',
+      imageLicenseUrl: selectedLockChip.imageLicenseUrl,
+    },
+    selectedOverBlade && {
+      part: 'Over Blade',
+      name: selectedOverBlade.name,
+      sourceName: 'Beyblade Wiki',
+      sourceUrl: selectedOverBlade.sourceUrl,
+      imagePageUrl: selectedOverBlade.imagePageUrl,
+      imageLicense: selectedOverBlade.imageLicense || 'Unverified',
+      imageLicenseUrl: selectedOverBlade.imageLicenseUrl,
+    },
+    selectedAssistBlade && {
+      part: 'Assist Blade',
+      name: selectedAssistBlade.name,
+      sourceName: 'Beyblade Wiki',
+      sourceUrl: selectedAssistBlade.sourceUrl,
+      imagePageUrl: selectedAssistBlade.imagePageUrl,
+      imageLicense: selectedAssistBlade.imageLicense || 'Unverified',
+      imageLicenseUrl: selectedAssistBlade.imageLicenseUrl,
+    },
   ].filter(Boolean)
   const collectionSourceCredits = Array.from(
     new Map(
@@ -587,6 +797,36 @@ function App() {
             imageLicense: row.bit.imageLicense || 'Unverified',
             imageLicenseUrl: row.bit.imageLicenseUrl,
           },
+          row.lockChip && {
+            key: `${row.id}-lock-chip`,
+            part: 'Lock Chip',
+            name: row.lockChipName,
+            sourceName: 'Beyblade Wiki',
+            sourceUrl: row.lockChip.sourceUrl,
+            imagePageUrl: row.lockChip.imagePageUrl,
+            imageLicense: row.lockChip.imageLicense || 'Unverified',
+            imageLicenseUrl: row.lockChip.imageLicenseUrl,
+          },
+          row.overBlade && {
+            key: `${row.id}-over-blade`,
+            part: 'Over Blade',
+            name: row.overBladeName,
+            sourceName: 'Beyblade Wiki',
+            sourceUrl: row.overBlade.sourceUrl,
+            imagePageUrl: row.overBlade.imagePageUrl,
+            imageLicense: row.overBlade.imageLicense || 'Unverified',
+            imageLicenseUrl: row.overBlade.imageLicenseUrl,
+          },
+          row.assistBlade && {
+            key: `${row.id}-assist-blade`,
+            part: 'Assist Blade',
+            name: row.assistBladeName,
+            sourceName: 'Beyblade Wiki',
+            sourceUrl: row.assistBlade.sourceUrl,
+            imagePageUrl: row.assistBlade.imagePageUrl,
+            imageLicense: row.assistBlade.imageLicense || 'Unverified',
+            imageLicenseUrl: row.assistBlade.imageLicenseUrl,
+          },
         ])
         .filter(Boolean)
         .map((credit) => [
@@ -598,17 +838,32 @@ function App() {
   const inventorySourceCredits = collectionState.parts.flatMap((part) => {
     const catalog =
       part.type === 'blade'
-        ? beyblades
+        ? allBeybladeCatalog
         : part.type === 'ratchet'
           ? ratchets
-          : bits
+          : part.type === 'bit'
+            ? bits
+            : part.type === 'lock-chip'
+              ? lockChips
+              : part.type === 'over-blade'
+                ? overBlades
+                : assistBlades
     const catalogPart = catalog.find((item) => item.id === part.id)
     if (!catalogPart) return []
 
     return [
       {
         key: `${part.type}-${part.id}`,
-        part: part.type === 'blade' ? 'Blade' : part.type,
+        part:
+          part.type === 'blade'
+            ? 'Blade'
+            : part.type === 'lock-chip'
+              ? 'Lock Chip'
+              : part.type === 'over-blade'
+                ? 'Over Blade'
+              : part.type === 'assist-blade'
+                ? 'Assist Blade'
+                : part.type,
         name:
           part.type === 'blade'
             ? getName(catalogPart)
@@ -639,16 +894,29 @@ function App() {
             ),
           ).values(),
         )
-  const hasSelections = Boolean(selectedBeyblade || selectedRatchet || selectedBit)
+  const hasSelections = Boolean(
+    selectedBeyblade ||
+      selectedRatchet ||
+      selectedBit ||
+      selectedLockChip ||
+      selectedOverBlade ||
+      selectedAssistBlade,
+  )
   const clearSelections = () => {
     setSelectedBeybladeId('')
     setSelectedRatchetId('')
     setSelectedBitId('')
+    setSelectedLockChipId('')
+    setSelectedOverBladeId('')
+    setSelectedAssistBladeId('')
     setCollectionFeedback(null)
   }
   const clearPartSelections = () => {
     setSelectedRatchetId('')
     setSelectedBitId('')
+    setSelectedLockChipId('')
+    setSelectedOverBladeId('')
+    setSelectedAssistBladeId('')
     setCollectionFeedback(null)
   }
   const addDefaultSetup = (setup) => {
@@ -657,7 +925,13 @@ function App() {
     if (
       !isAddingToCollection &&
       (!ownedPartIds.bit.has(setup.bit.id) ||
-        (setup.ratchet && !ownedPartIds.ratchet.has(setup.ratchet.id)))
+        (setup.ratchet && !ownedPartIds.ratchet.has(setup.ratchet.id)) ||
+        (setup.lockChip &&
+          !ownedPartIds['lock-chip'].has(setup.lockChip.id)) ||
+        (setup.overBlade &&
+          !ownedPartIds['over-blade'].has(setup.overBlade.id)) ||
+        (setup.assistBlade &&
+          !ownedPartIds['assist-blade'].has(setup.assistBlade.id)))
     ) {
       setCollectionFeedback({
         message: 'Add the stock parts to your collection before using this setup.',
@@ -668,17 +942,33 @@ function App() {
 
     setSelectedRatchetId(setup.ratchet?.id || '')
     setSelectedBitId(setup.bit.id)
+    setSelectedLockChipId(setup.lockChip?.id || '')
+    setSelectedOverBladeId(setup.overBlade?.id || '')
+    setSelectedAssistBladeId(setup.assistBlade?.id || '')
     setCollectionFeedback(null)
   }
   const hasAllSelectedPartsInCollection = Boolean(
     selectedBeyblade &&
       ownedPartIds.blade.has(selectedBeyblade.id) &&
       ownedPartIds.bit.has(selectedBit?.id) &&
-      (hasIntegratedRatchet || ownedPartIds.ratchet.has(selectedRatchet?.id)),
+      (hasIntegratedRatchet || ownedPartIds.ratchet.has(selectedRatchet?.id)) &&
+      (!selectedLockChip ||
+        ownedPartIds['lock-chip'].has(selectedLockChip.id)) &&
+      (!selectedOverBlade ||
+        ownedPartIds['over-blade'].has(selectedOverBlade.id)) &&
+      (!selectedAssistBlade ||
+        ownedPartIds['assist-blade'].has(selectedAssistBlade.id)),
   )
   const canSaveBuild = Boolean(isPartsComplete && hasAllSelectedPartsInCollection)
   const canSubmitSelection = isAddingToCollection
-    ? Boolean(selectedBeyblade || selectedRatchet || selectedBit)
+    ? Boolean(
+        selectedBeyblade ||
+          selectedRatchet ||
+          selectedBit ||
+          selectedLockChip ||
+          selectedOverBlade ||
+          selectedAssistBlade,
+      )
     : canSaveBuild
   const saveBuildToCollection = (savedBuild) => {
     const data = readCollectionData()
@@ -722,6 +1012,24 @@ function App() {
         id: selectedBit.id,
         name: formatBitName(selectedBit.name),
       },
+      ...(selectedLockChip && {
+        lockChip: {
+          id: selectedLockChip.id,
+          name: selectedLockChip.name,
+        },
+      }),
+      ...(selectedOverBlade && {
+        overBlade: {
+          id: selectedOverBlade.id,
+          name: selectedOverBlade.name,
+        },
+      }),
+      ...(selectedAssistBlade && {
+        assistBlade: {
+          id: selectedAssistBlade.id,
+          name: selectedAssistBlade.name,
+        },
+      }),
     }
 
     try {
@@ -826,7 +1134,12 @@ function App() {
   const addSelectedPartsToCollection = () => {
     if (
       collectionState.error ||
-      (!selectedBeyblade && !selectedRatchet && !selectedBit)
+      (!selectedBeyblade &&
+        !selectedRatchet &&
+        !selectedBit &&
+        !selectedLockChip &&
+        !selectedOverBlade &&
+        !selectedAssistBlade)
     ) {
       return
     }
@@ -847,6 +1160,21 @@ function App() {
         id: selectedBit.id,
         name: selectedBit.name,
       },
+      selectedLockChip && {
+        type: 'lock-chip',
+        id: selectedLockChip.id,
+        name: selectedLockChip.name,
+      },
+      selectedOverBlade && {
+        type: 'over-blade',
+        id: selectedOverBlade.id,
+        name: selectedOverBlade.name,
+      },
+      selectedAssistBlade && {
+        type: 'assist-blade',
+        id: selectedAssistBlade.id,
+        name: selectedAssistBlade.name,
+      },
     ].filter(Boolean)
 
     const parts = collectionState.parts.map((part) => ({ ...part }))
@@ -866,6 +1194,7 @@ function App() {
       const data = { ...collectionState, parts }
       writeCollectionData(data)
       setCollectionState({ ...data, error: '' })
+      clearSelections()
       setCollectionFeedback({
         message: `Added ${selectedParts
           .map((part) => part.name)
@@ -982,15 +1311,14 @@ function App() {
               }
               options={selectableBeybladeOptions}
               value={selectedBeybladeId}
-              placeholder={
-                isAddingToCollection
-                  ? 'Search by name...'
-                  : 'Search your collection...'
-              }
+              placeholder="Search..."
               onChange={(value) => {
                 setSelectedBeybladeId(value)
                 setSelectedRatchetId('')
                 setSelectedBitId('')
+                setSelectedLockChipId('')
+                setSelectedOverBladeId('')
+                setSelectedAssistBladeId('')
                 setCollectionFeedback(null)
               }}
             />
@@ -1017,7 +1345,9 @@ function App() {
           <article className="beyblade-details" aria-live="polite">
             <div className="details-heading">
               <div>
-                <p className="eyebrow">SELECTED BEYBLADE</p>
+                <p className="eyebrow">
+                  {isCustomLineBeyblade ? 'SELECTED BLADE' : 'SELECTED BEYBLADE'}
+                </p>
                 <h2>{getName(selectedBeyblade)}</h2>
                 {getName(selectedBeyblade, alternateNaming) !==
                   getName(selectedBeyblade) && (
@@ -1063,7 +1393,10 @@ function App() {
                   const setupLabel = getDefaultSetupPartsLabel(setup)
                   const isSelectedSetup =
                     selectedRatchet?.id === setup.ratchet?.id &&
-                    selectedBit?.id === setup.bit.id
+                    selectedBit?.id === setup.bit.id &&
+                    selectedLockChip?.id === setup.lockChip?.id &&
+                    selectedOverBlade?.id === setup.overBlade?.id &&
+                    selectedAssistBlade?.id === setup.assistBlade?.id
 
                   return (
                     <button
@@ -1085,7 +1418,11 @@ function App() {
         )}
       </section>
 
-      {(showRatchetSelector || showBitSelector) && (
+      {(showRatchetSelector ||
+        showBitSelector ||
+        showLockChipSelector ||
+        showOverBladeSelector ||
+        showAssistBladeSelector) && (
         <section
           className={`beyblade-picker parts-picker ${
             isAddingToCollection
@@ -1100,7 +1437,11 @@ function App() {
             <h2 id="parts-picker-title" className="eyebrow">
               Selected Parts
             </h2>
-            {(selectedRatchet || selectedBit) && (
+            {(selectedRatchet ||
+              selectedBit ||
+              selectedLockChip ||
+              selectedOverBlade ||
+              selectedAssistBlade) && (
               <button
                 className="clear-selections-button"
                 type="button"
@@ -1113,7 +1454,13 @@ function App() {
           </div>
           <div
             className={`part-selectors ${
-              showRatchetSelector && showBitSelector
+              [
+                showRatchetSelector,
+                showBitSelector,
+                showLockChipSelector,
+                showOverBladeSelector,
+                showAssistBladeSelector,
+              ].filter(Boolean).length > 1
                 ? ''
                 : 'part-selectors-single'
             }`}
@@ -1127,23 +1474,18 @@ function App() {
                     label="Select a Ratchet"
                     options={selectableRatchetOptions}
                     value={selectedRatchetId}
-                    placeholder="Search Ratchets..."
+                    placeholder="Search..."
                     onChange={(value) => {
                       setSelectedRatchetId(value)
                       setCollectionFeedback(null)
                     }}
                   />
                 </div>
-                {selectedRatchet && (
-                  <div className="selected-part" aria-live="polite">
-                    <img
-                      src={selectedRatchet.imageUrl}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                    />
-                    <span>{selectedRatchet.name}</span>
-                  </div>
-                )}
+                <PartImagePreview
+                  selectedPart={selectedRatchet}
+                  placeholderPart={placeholderRatchet}
+                  partType="ratchet"
+                />
               </div>
             )}
             {showBitSelector && (
@@ -1155,23 +1497,89 @@ function App() {
                     label="Select a Bit"
                     options={selectableBitOptions}
                     value={selectedBitId}
-                    placeholder="Search Bits..."
+                    placeholder="Search..."
                     onChange={(value) => {
                       setSelectedBitId(value)
                       setCollectionFeedback(null)
                     }}
                   />
                 </div>
-                {selectedBit && (
-                  <div className="selected-part" aria-live="polite">
-                    <img
-                      src={selectedBit.imageUrl}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                    />
-                    <span>{getBitAcronym(selectedBit.name)}</span>
-                  </div>
-                )}
+                <PartImagePreview
+                  selectedPart={selectedBit}
+                  placeholderPart={placeholderBit}
+                  partType="bit"
+                />
+              </div>
+            )}
+            {showLockChipSelector && (
+              <div className="part-selector">
+                <div className="selector-field">
+                  <label htmlFor="lock-chip-select">Select a Lock Chip</label>
+                  <SearchableSelect
+                    id="lock-chip-select"
+                    label="Select a Lock Chip"
+                    options={selectableLockChipOptions}
+                    value={selectedLockChipId}
+                    placeholder="Search..."
+                    onChange={(value) => {
+                      setSelectedLockChipId(value)
+                      setCollectionFeedback(null)
+                    }}
+                  />
+                </div>
+                <PartImagePreview
+                  selectedPart={selectedLockChip}
+                  placeholderPart={placeholderLockChip}
+                  partType="lock-chip"
+                />
+              </div>
+            )}
+            {showOverBladeSelector && (
+              <div className="part-selector">
+                <div className="selector-field">
+                  <label htmlFor="over-blade-select">Select an Over Blade</label>
+                  <SearchableSelect
+                    id="over-blade-select"
+                    label="Select an Over Blade"
+                    options={selectableOverBladeOptions}
+                    value={selectedOverBladeId}
+                    placeholder="Search..."
+                    onChange={(value) => {
+                      setSelectedOverBladeId(value)
+                      setCollectionFeedback(null)
+                    }}
+                  />
+                </div>
+                <PartImagePreview
+                  selectedPart={selectedOverBlade}
+                  placeholderPart={placeholderOverBlade}
+                  partType="over-blade"
+                />
+              </div>
+            )}
+            {showAssistBladeSelector && (
+              <div className="part-selector">
+                <div className="selector-field">
+                  <label htmlFor="assist-blade-select">
+                    Select an Assist Blade
+                  </label>
+                  <SearchableSelect
+                    id="assist-blade-select"
+                    label="Select an Assist Blade"
+                    options={selectableAssistBladeOptions}
+                    value={selectedAssistBladeId}
+                    placeholder="Search..."
+                    onChange={(value) => {
+                      setSelectedAssistBladeId(value)
+                      setCollectionFeedback(null)
+                    }}
+                  />
+                </div>
+                <PartImagePreview
+                  selectedPart={selectedAssistBlade}
+                  placeholderPart={placeholderAssistBlade}
+                  partType="assist-blade"
+                />
               </div>
             )}
           </div>
@@ -1212,14 +1620,18 @@ function App() {
               <div className="part-card-content">
                 {part.imageUrl ? (
                   <img
-                    className="part-image"
+                    className={`part-image${
+                      part.type === 'Bit' ? ' part-image-bit' : ''
+                    }`}
                     src={part.imageUrl}
                     alt=""
                     referrerPolicy="no-referrer"
                   />
                 ) : part.placeholderImageUrl && !part.isSelected ? (
                   <img
-                    className="part-image part-image-placeholder"
+                    className={`part-image part-image-placeholder${
+                      part.type === 'Bit' ? ' part-image-bit' : ''
+                    }`}
                     src={part.placeholderImageUrl}
                     alt=""
                     aria-hidden="true"
@@ -1483,7 +1895,14 @@ function App() {
                                   }
                                 />
                                 <span>
-                                  {[row.bladeName, row.ratchetName, row.bitName]
+                                  {[
+                                    row.bladeName,
+                                    row.lockChipName,
+                                    row.overBladeName,
+                                    row.assistBladeName,
+                                    row.ratchetName,
+                                    row.bitName,
+                                  ]
                                     .filter(Boolean)
                                     .join(' · ')}
                                 </span>
@@ -1491,7 +1910,14 @@ function App() {
                             )}
                             {!isEditingCollection && (
                               <span>
-                                {[row.bladeName, row.ratchetName, row.bitName]
+                                {[
+                                  row.bladeName,
+                                  row.lockChipName,
+                                  row.overBladeName,
+                                  row.assistBladeName,
+                                  row.ratchetName,
+                                  row.bitName,
+                                ]
                                   .filter(Boolean)
                                   .join(' · ')}
                               </span>
@@ -1515,6 +1941,36 @@ function App() {
                                   src={row.ratchet.imageUrl}
                                   alt={`${row.ratchetName} Ratchet`}
                                   title={`Ratchet: ${row.ratchetName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                              {row.lockChip?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.lockChip.imageUrl}
+                                  alt={`${row.lockChipName} Lock Chip`}
+                                  title={`Lock Chip: ${row.lockChipName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                              {row.overBlade?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.overBlade.imageUrl}
+                                  alt={`${row.overBladeName} Over Blade`}
+                                  title={`Over Blade: ${row.overBladeName}`}
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              )}
+                              {row.assistBlade?.imageUrl && (
+                                <img
+                                  className="collection-part-image"
+                                  src={row.assistBlade.imageUrl}
+                                  alt={`${row.assistBladeName} Assist Blade`}
+                                  title={`Assist Blade: ${row.assistBladeName}`}
                                   referrerPolicy="no-referrer"
                                   loading="lazy"
                                 />
@@ -1552,6 +2008,15 @@ function App() {
                   ['Blades', collectionInventory.blades],
                   ['Ratchets', collectionInventory.ratchets],
                   ['Bits', collectionInventory.bits],
+                  ...(collectionInventory.lockChips.length
+                    ? [['Lock Chips', collectionInventory.lockChips]]
+                    : []),
+                  ...(collectionInventory.overBlades.length
+                    ? [['Over Blades', collectionInventory.overBlades]]
+                    : []),
+                  ...(collectionInventory.assistBlades.length
+                    ? [['Assist Blades', collectionInventory.assistBlades]]
+                    : []),
                 ].map(([title, parts]) => {
                   const sectionId = `collection-${title.toLowerCase()}-title`
 

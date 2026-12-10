@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "main-blade-antler",
+    "name": "Antler",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Antler",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/fd/MainBladeAntler.png/revision/latest/scale-to-width-down/600?cb=20260914075823",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeAntler.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "stag-antler-bumper-2-60-high-needle",
+        "lockChip": "Stag",
+        "assistBlade": "Bumper",
+        "ratchet": "2-60",
+        "bitName": "High Needle",
+        "bit": "HN",
+        "sources": [
+          {
+            "name": "Antler Stag B 2-60HN",
+            "url": "https://beyblade.fandom.com/wiki/Antler_Stag_B_2-60HN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-arc",
+    "name": "Arc",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Arc",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/f/f5/MainBladeArc.png/revision/latest/scale-to-width-down/600?cb=20261028043428",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeArc.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "dran-arc-slash-2-70-kick",
+        "lockChip": "Dran",
+        "assistBlade": "Slash",
+        "ratchet": "2-70",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "name": "DranArc S2-70K",
+            "url": "https://beyblade.fandom.com/wiki/DranArc_S2-70K"
+          }
+        ]
+      },
+      {
+        "id": "eva-arc-bumper-0-70-elevate",
+        "lockChip": "Eva",
+        "assistBlade": "Bumper",
+        "ratchet": "0-70",
+        "bitName": "Elevate",
+        "bit": "E",
+        "sources": [
+          {
+            "name": "EvaArc B0-70E",
+            "url": "https://beyblade.fandom.com/wiki/EvaArc_B0-70E"
+          }
+        ]
+      },
+      {
+        "id": "hells-arc-turn-3-85-orb",
+        "lockChip": "Hells",
+        "assistBlade": "Turn",
+        "ratchet": "3-85",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "name": "HellsArc T3-85O",
+            "url": "https://beyblade.fandom.com/wiki/HellsArc_T3-85O"
+          }
+        ]
+      },
+      {
+        "id": "nfc-arc-round-9-60-low-orb",
+        "lockChip": "NFC",
+        "assistBlade": "Round",
+        "ratchet": "9-60",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "name": "NFC 9-60LO",
+            "url": "https://beyblade.fandom.com/wiki/NFC_9-60LO"
+          }
+        ]
+      },
+      {
+        "id": "wizard-arc-round-4-55-low-orb",
+        "lockChip": "Wizard",
+        "assistBlade": "Round",
+        "ratchet": "4-55",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "name": "WizardArc R4-55LO",
+            "url": "https://beyblade.fandom.com/wiki/WizardArc_R4-55LO"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-blast",
+    "name": "Blast",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Blast",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/5f/MainBladeBlast.png/revision/latest/scale-to-width-down/600?cb=20261111033712",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeBlast.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "fox-blast-round-6-70-accel",
+        "lockChip": "Fox",
+        "assistBlade": "Round",
+        "ratchet": "6-70",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "name": "FoxBlast R6-70A",
+            "url": "https://beyblade.fandom.com/wiki/FoxBlast_R6-70A"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-brave",
+    "name": "Brave",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Brave",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/df/MainBladeBrave.png/revision/latest/scale-to-width-down/600?cb=20261028043156",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeBrave.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "drake-brave-gravity-4-70-ignition",
+        "lockChip": "Drake",
+        "assistBlade": "Gravity",
+        "ratchet": "4-70",
+        "bitName": "Ignition",
+        "bit": "I",
+        "sources": [
+          {
+            "name": "DrakeBrave G4-70I",
+            "url": "https://beyblade.fandom.com/wiki/DrakeBrave_G4-70I"
+          }
+        ]
+      },
+      {
+        "id": "dran-brave-heavy-6-60-vortex",
+        "lockChip": "Dran",
+        "assistBlade": "Heavy",
+        "ratchet": "6-60",
+        "bitName": "Vortex",
+        "bit": "V",
+        "sources": [
+          {
+            "name": "DranBrave H6-60V",
+            "url": "https://beyblade.fandom.com/wiki/DranBrave_H6-60V"
+          }
+        ]
+      },
+      {
+        "id": "dran-brave-slash-6-60-vortex",
+        "lockChip": "Dran",
+        "assistBlade": "Slash",
+        "ratchet": "6-60",
+        "bitName": "Vortex",
+        "bit": "V",
+        "sources": [
+          {
+            "name": "DranBrave S6-60V",
+            "url": "https://beyblade.fandom.com/wiki/DranBrave_S6-60V"
+          }
+        ]
+      },
+      {
+        "id": "eva-brave-assault-1-70-vortex",
+        "lockChip": "Eva",
+        "assistBlade": "Assault",
+        "ratchet": "1-70",
+        "bitName": "Vortex",
+        "bit": "V",
+        "sources": [
+          {
+            "name": "EvaBrave A1-70V",
+            "url": "https://beyblade.fandom.com/wiki/EvaBrave_A1-70V"
+          }
+        ]
+      },
+      {
+        "id": "hells-brave-jaggy-3-60-gear-flat",
+        "lockChip": "Hells",
+        "assistBlade": "Jaggy",
+        "ratchet": "3-60",
+        "bitName": "Gear Flat",
+        "bit": "GF",
+        "sources": [
+          {
+            "name": "HellsBrave J3-60GF",
+            "url": "https://beyblade.fandom.com/wiki/HellsBrave_J3-60GF"
+          }
+        ]
+      },
+      {
+        "id": "sol-brave-charge-9-70-trans-point",
+        "lockChip": "Sol",
+        "assistBlade": "Charge",
+        "ratchet": "9-70",
+        "bitName": "Trans Point",
+        "bit": "TP",
+        "sources": [
+          {
+            "name": "SolBrave C9-70TP",
+            "url": "https://beyblade.fandom.com/wiki/SolBrave_C9-70TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-brush",
+    "name": "Brush",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Brush",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/e/e7/MainBladeBrush.png/revision/latest/scale-to-width-down/600?cb=20261111033331",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeBrush.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "eva-brush-turn-2-70-accel",
+        "lockChip": "Eva",
+        "assistBlade": "Turn",
+        "ratchet": "2-70",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "name": "EvaBrush T2-70A",
+            "url": "https://beyblade.fandom.com/wiki/EvaBrush_T2-70A"
+          }
+        ]
+      },
+      {
+        "id": "fox-brush-jaggy-0-80-disk-ball",
+        "lockChip": "Fox",
+        "assistBlade": "Jaggy",
+        "ratchet": "0-80",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "name": "FoxBrush J0-80DB",
+            "url": "https://beyblade.fandom.com/wiki/FoxBrush_J0-80DB"
+          }
+        ]
+      },
+      {
+        "id": "fox-brush-jaggy-2-60-unite",
+        "lockChip": "Fox",
+        "assistBlade": "Jaggy",
+        "ratchet": "2-60",
+        "bitName": "Unite",
+        "bit": "U",
+        "sources": [
+          {
+            "name": "FoxBrush J2-60U",
+            "url": "https://beyblade.fandom.com/wiki/FoxBrush_J2-60U"
+          }
+        ]
+      },
+      {
+        "id": "fox-brush-jaggy-9-70-gear-rush",
+        "lockChip": "Fox",
+        "assistBlade": "Jaggy",
+        "ratchet": "9-70",
+        "bitName": "Gear Rush",
+        "bit": "GR",
+        "sources": [
+          {
+            "name": "FoxBrush J9-70GR",
+            "url": "https://beyblade.fandom.com/wiki/FoxBrush_J9-70GR"
+          }
+        ]
+      },
+      {
+        "id": "pegasus-brush-massive-3-85-wedge",
+        "lockChip": "Pegasus",
+        "assistBlade": "Massive",
+        "ratchet": "3-85",
+        "bitName": "Wedge",
+        "bit": "W",
+        "sources": [
+          {
+            "name": "PegasusBrush M3-85W",
+            "url": "https://beyblade.fandom.com/wiki/PegasusBrush_M3-85W"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-dark",
+    "name": "Dark",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Dark",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/e/e0/MainBladeDark.png/revision/latest/scale-to-width-down/600?cb=20261028043701",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeDark.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "cerberus-dark-wheel-1-60-flat",
+        "lockChip": "Cerberus",
+        "assistBlade": "Wheel",
+        "ratchet": "1-60",
+        "bitName": "Flat",
+        "bit": "F",
+        "sources": [
+          {
+            "name": "CerberusDark W1-60F",
+            "url": "https://beyblade.fandom.com/wiki/CerberusDark_W1-60F"
+          }
+        ]
+      },
+      {
+        "id": "perseus-dark-bumper-6-80-wedge",
+        "lockChip": "Perseus",
+        "assistBlade": "Bumper",
+        "ratchet": "6-80",
+        "bitName": "Wedge",
+        "bit": "W",
+        "sources": [
+          {
+            "name": "PerseusDark B6-80W",
+            "url": "https://beyblade.fandom.com/wiki/PerseusDark_B6-80W"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-eclipse",
+    "name": "Eclipse",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Eclipse",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/84/MainBladeEclipse_%28Upper_Mode%29.png/revision/latest?cb=20250812023458",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeEclipse_(Upper_Mode).png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "sol-eclipse-dual-5-70-trans-kick",
+        "lockChip": "Sol",
+        "assistBlade": "Dual",
+        "ratchet": "5-70",
+        "bitName": "Trans Kick",
+        "bit": "TK",
+        "sources": [
+          {
+            "name": "SolEclipse D5-70TK",
+            "url": "https://beyblade.fandom.com/wiki/SolEclipse_D5-70TK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-fang",
+    "name": "Fang",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Fang",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/ae/MainBladeFang.png/revision/latest?cb=20250515031203",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeFang.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "leon-fang-turn-4-60-unite",
+        "lockChip": "Leon",
+        "assistBlade": "Turn",
+        "ratchet": "4-60",
+        "bitName": "Unite",
+        "bit": "U",
+        "sources": [
+          {
+            "name": "Fang Leon T 4-60U",
+            "url": "https://beyblade.fandom.com/wiki/Fang_Leon_T_4-60U"
+          }
+        ]
+      },
+      {
+        "id": "leon-fang-turn-4-60-accel",
+        "lockChip": "Leon",
+        "assistBlade": "Turn",
+        "ratchet": "4-60",
+        "bitName": "Accel",
+        "bit": "A",
+        "sources": [
+          {
+            "name": "LeonFang T4-60A",
+            "url": "https://beyblade.fandom.com/wiki/LeonFang_T4-60A"
+          }
+        ]
+      },
+      {
+        "id": "leon-fang-turn-9-65-high-taper",
+        "lockChip": "Leon",
+        "assistBlade": "Turn",
+        "ratchet": "9-65",
+        "bitName": "High Taper",
+        "bit": "HT",
+        "sources": [
+          {
+            "name": "LeonFang T9-65HT",
+            "url": "https://beyblade.fandom.com/wiki/LeonFang_T9-65HT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-flame",
+    "name": "Flame",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Flame",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/9/99/MainBladeFlame.png/revision/latest/scale-to-width-down/600?cb=20261111033917",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeFlame.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "cerberus-flame-wheel-5-80-wall-ball",
+        "lockChip": "Cerberus",
+        "assistBlade": "Wheel",
+        "ratchet": "5-80",
+        "bitName": "Wall Ball",
+        "bit": "WB",
+        "sources": [
+          {
+            "name": "CerberusFlame W5-80WB",
+            "url": "https://beyblade.fandom.com/wiki/CerberusFlame_W5-80WB"
+          }
+        ]
+      },
+      {
+        "id": "whale-flame-massive-3-85-high-taper",
+        "lockChip": "Whale",
+        "assistBlade": "Massive",
+        "ratchet": "3-85",
+        "bitName": "High Taper",
+        "bit": "HT",
+        "sources": [
+          {
+            "name": "WhaleFlame M3-85HT",
+            "url": "https://beyblade.fandom.com/wiki/WhaleFlame_M3-85HT"
+          }
+        ]
+      },
+      {
+        "id": "wolf-flame-dual-9-65-level",
+        "lockChip": "Wolf",
+        "assistBlade": "Dual",
+        "ratchet": "9-65",
+        "bitName": "Level",
+        "bit": "L",
+        "sources": [
+          {
+            "name": "WolfFlame D9-65L",
+            "url": "https://beyblade.fandom.com/wiki/WolfFlame_D9-65L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-flare",
+    "name": "Flare",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Flare",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d3/MainBladeFlare.png/revision/latest?cb=20260115043015",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeFlare.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "phoenix-flare-zillion-9-80-wall-wedge",
+        "lockChip": "Phoenix",
+        "assistBlade": "Zillion",
+        "ratchet": "9-80",
+        "bitName": "Wall Wedge",
+        "bit": "WW",
+        "sources": [
+          {
+            "name": "PhoenixFlare Z9-80WW",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixFlare_Z9-80WW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-fort",
+    "name": "Fort",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Fort",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/3b/MainBladeFort.png/revision/latest?cb=20250814033238",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeFort.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "hornet-fort-round-7-60-taper",
+        "lockChip": "Hornet",
+        "assistBlade": "Round",
+        "ratchet": "7-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "name": "Fort Hornet R 7-60T",
+            "url": "https://beyblade.fandom.com/wiki/Fort_Hornet_R_7-60T"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-hunt",
+    "name": "Hunt",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Hunt",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/4/4d/MainBladeHunt.png/revision/latest?cb=20251015205016",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeHunt.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "kid-hunt-knuckle-4-70-trans-kick",
+        "lockChip": "Kid",
+        "assistBlade": "Knuckle",
+        "ratchet": "4-70",
+        "bitName": "Trans Kick",
+        "bit": "TK",
+        "sources": [
+          {
+            "name": "KidHunt K4-70TK",
+            "url": "https://beyblade.fandom.com/wiki/KidHunt_K4-70TK"
+          }
+        ]
+      },
+      {
+        "id": "wolf-hunt-free-0-60-disk-ball",
+        "lockChip": "Wolf",
+        "assistBlade": "Free",
+        "ratchet": "0-60",
+        "bitName": "Disk Ball",
+        "bit": "DB",
+        "sources": [
+          {
+            "name": "WolfHunt F0-60DB",
+            "url": "https://beyblade.fandom.com/wiki/WolfHunt_F0-60DB"
+          }
+        ]
+      },
+      {
+        "id": "wolf-hunt-free-4-60-taper",
+        "lockChip": "Wolf",
+        "assistBlade": "Free",
+        "ratchet": "4-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "name": "WolfHunt F4-60T",
+            "url": "https://beyblade.fandom.com/wiki/WolfHunt_F4-60T"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-might",
+    "name": "Might",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Might",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/07/MainBladeMight.png/revision/latest?cb=20251015205128",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeMight.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "wizard-might-round-4-55-low-orb",
+        "lockChip": "Wizard",
+        "assistBlade": "Round",
+        "ratchet": "4-55",
+        "bitName": "Low Orb",
+        "bit": "LO",
+        "sources": [
+          {
+            "name": "WizardMight R4-55LO",
+            "url": "https://beyblade.fandom.com/wiki/WizardMight_R4-55LO"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-reaper",
+    "name": "Reaper",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Reaper",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/a4/MainBladeReaper.png/revision/latest/scale-to-width-down/600?cb=20261028043946",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeReaper.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "cerberus-reaper-bumper-0-80-wall-ball",
+        "lockChip": "Cerberus",
+        "assistBlade": "Bumper",
+        "ratchet": "0-80",
+        "bitName": "Wall Ball",
+        "bit": "WB",
+        "sources": [
+          {
+            "name": "CerberusReaper B0-80WB",
+            "url": "https://beyblade.fandom.com/wiki/CerberusReaper_B0-80WB"
+          }
+        ]
+      },
+      {
+        "id": "hells-reaper-turn-4-70-kick",
+        "lockChip": "Hells",
+        "assistBlade": "Turn",
+        "ratchet": "4-70",
+        "bitName": "Kick",
+        "bit": "K",
+        "sources": [
+          {
+            "name": "HellsReaper T4-70K",
+            "url": "https://beyblade.fandom.com/wiki/HellsReaper_T4-70K"
+          }
+        ]
+      },
+      {
+        "id": "rhino-reaper-charge-4-55-dot",
+        "lockChip": "Rhino",
+        "assistBlade": "Charge",
+        "ratchet": "4-55",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "name": "RhinoReaper C4-55D",
+            "url": "https://beyblade.fandom.com/wiki/RhinoReaper_C4-55D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-volt",
+    "name": "Volt",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Volt",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/04/MainBladeVolt.png/revision/latest/scale-to-width-down/600?cb=20261003232401",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeVolt.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "valkyrie-volt-slash-4-70-vortex",
+        "lockChip": "Valkyrie",
+        "assistBlade": "Slash",
+        "ratchet": "4-70",
+        "bitName": "Vortex",
+        "bit": "V",
+        "sources": [
+          {
+            "name": "ValkyrieVolt S4-70V",
+            "url": "https://beyblade.fandom.com/wiki/ValkyrieVolt_S4-70V"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-wriggle",
+    "name": "Wriggle",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Wriggle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/12/MainBladeWriggle.png/revision/latest?cb=20250814033242",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MainBladeWriggle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "kraken-wriggle-slash-3-70-orb",
+        "lockChip": "Kraken",
+        "assistBlade": "Slash",
+        "ratchet": "3-70",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "name": "KrakenWriggle S3-70O",
+            "url": "https://beyblade.fandom.com/wiki/KrakenWriggle_S3-70O"
+          }
+        ]
+      },
+      {
+        "id": "kraken-wriggle-slash-3-85-orb",
+        "lockChip": "Kraken",
+        "assistBlade": "Slash",
+        "ratchet": "3-85",
+        "bitName": "Orb",
+        "bit": "O",
+        "sources": [
+          {
+            "name": "Wriggle Kraken S 3-85O",
+            "url": "https://beyblade.fandom.com/wiki/Wriggle_Kraken_S_3-85O"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-blitz",
+    "name": "Blitz",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Blitz",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/28/MetalBladeBlitz.png/revision/latest?cb=20260214040423",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeBlitz.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "bahamut-blitz-break-knuckle-1-50-ignition",
+        "lockChip": "Bahamut",
+        "overBlade": "Break",
+        "assistBlade": "Knuckle",
+        "ratchet": "1-50",
+        "bitName": "Ignition",
+        "bit": "I",
+        "sources": [
+          {
+            "name": "BahamutBlitz BK1-50I",
+            "url": "https://beyblade.fandom.com/wiki/BahamutBlitz_BK1-50I"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-delta",
+    "name": "Delta",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Delta",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/19/MetalBladeDelta.png/revision/latest?cb=20260415025431",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeDelta.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "unicorn-delta-peak-odd-1-80-gear-rush",
+        "lockChip": "Unicorn",
+        "overBlade": "Peak",
+        "assistBlade": "Odd",
+        "ratchet": "1-80",
+        "bitName": "Gear Rush",
+        "bit": "GR",
+        "sources": [
+          {
+            "name": "UnicornDelta PO1-80GR",
+            "url": "https://beyblade.fandom.com/wiki/UnicornDelta_PO1-80GR"
+          }
+        ]
+      },
+      {
+        "id": "unicorn-delta-peak-odd-3-60-gear-unite",
+        "lockChip": "Unicorn",
+        "overBlade": "Peak",
+        "assistBlade": "Odd",
+        "ratchet": "3-60",
+        "bitName": "Gear Unite",
+        "bit": "GU",
+        "sources": [
+          {
+            "name": "UnicornDelta PO3-60GU",
+            "url": "https://beyblade.fandom.com/wiki/UnicornDelta_PO3-60GU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-force",
+    "name": "Force",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Force",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/a8/MetalBladeForce.png/revision/latest?cb=20261015032852",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeForce.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "phoenix-force-weight-heavy-m-65-metal-taper",
+        "lockChip": "Phoenix",
+        "overBlade": "Weight",
+        "assistBlade": "Heavy",
+        "ratchet": "M-65",
+        "bitName": "Metal Taper",
+        "bit": "MT",
+        "sources": [
+          {
+            "name": "PhoenixForce WHM-65MT",
+            "url": "https://beyblade.fandom.com/wiki/PhoenixForce_WHM-65MT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-fortress",
+    "name": "Fortress",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Fortress",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/81/MetalBladeFortress.png/revision/latest?cb=20260214040527",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeFortress.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "knight-fortress-guard-vertical-8-70-under-needle",
+        "lockChip": "Knight",
+        "overBlade": "Guard",
+        "assistBlade": "Vertical",
+        "ratchet": "8-70",
+        "bitName": "Under Needle",
+        "bit": "UN",
+        "sources": [
+          {
+            "name": "KnightFortress GV8-70UN",
+            "url": "https://beyblade.fandom.com/wiki/KnightFortress_GV8-70UN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-hurricane",
+    "name": "Hurricane",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Hurricane",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/6/67/MetalBladeHurricane.png/revision/latest/scale-to-width-down/600?cb=20261006143519",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeHurricane.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "enlil-hurricane-i-slash-7-55-taper",
+        "lockChip": "Enlil",
+        "overBlade": "I",
+        "assistBlade": "Slash",
+        "ratchet": "7-55",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "name": "Hurricane Enlil IS 7-55T",
+            "url": "https://beyblade.fandom.com/wiki/Hurricane_Enlil_IS_7-55T"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-rage",
+    "name": "Rage",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Rage",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/d/d0/MetalBladeRage.png/revision/latest?cb=20260214043148",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeRage.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "ragna-rage-flow-erase-4-55-yielding",
+        "lockChip": "Ragna",
+        "overBlade": "Flow",
+        "assistBlade": "Erase",
+        "ratchet": "4-55",
+        "bitName": "Yielding",
+        "bit": "Y",
+        "sources": [
+          {
+            "name": "RagnaRage FE4-55Y",
+            "url": "https://beyblade.fandom.com/wiki/RagnaRage_FE4-55Y"
+          }
+        ]
+      },
+      {
+        "id": "tiga-rage-flow-turn-3-60-taper",
+        "lockChip": "Tiga",
+        "overBlade": "Flow",
+        "assistBlade": "Turn",
+        "ratchet": "3-60",
+        "bitName": "Taper",
+        "bit": "T",
+        "sources": [
+          {
+            "name": "TigaRage FT3-60T",
+            "url": "https://beyblade.fandom.com/wiki/TigaRage_FT3-60T"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-tread",
+    "name": "Tread",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Tread",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/5b/MetalBladeTread.png/revision/latest?cb=20260812030356",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeTread.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "croco-tread-tough-quell-5-50-gear-needle",
+        "lockChip": "Croco",
+        "overBlade": "Tough",
+        "assistBlade": "Quell",
+        "ratchet": "5-50",
+        "bitName": "Gear Needle",
+        "bit": "GN",
+        "sources": [
+          {
+            "name": "CrocoTread TQ5-50GN",
+            "url": "https://beyblade.fandom.com/wiki/CrocoTread_TQ5-50GN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metal-blade-whip",
+    "name": "Whip",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Metal_Blade_-_Whip",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/5/59/MetalBladeWhip.png/revision/latest?cb=20260517042545",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:MetalBladeWhip.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "blade",
+    "defaultSetups": [
+      {
+        "id": "brachio-whip-outer-wheel-5-70-narrow",
+        "lockChip": "Brachio",
+        "overBlade": "Outer",
+        "assistBlade": "Wheel",
+        "ratchet": "5-70",
+        "bitName": "Narrow",
+        "bit": "N",
+        "sources": [
+          {
+            "name": "BrachioWhip OW5-70Nr",
+            "url": "https://beyblade.fandom.com/wiki/BrachioWhip_OW5-70Nr"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-antlers",
+    "name": "Antlers",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Antlers",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "defaultSetups": [
+      {
+        "id": "bucks-antlers-bumper-2-60-dot",
+        "lockChip": "Bucks",
+        "assistBlade": "Bumper",
+        "ratchet": "2-60",
+        "bitName": "Dot",
+        "bit": "D",
+        "sources": [
+          {
+            "name": "BucksAntlers B2-60D",
+            "url": "https://beyblade.fandom.com/wiki/BucksAntlers_B2-60D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "main-blade-courage",
+    "name": "Courage",
+    "system": "CX",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Main_Blade_-_Courage",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "defaultSetups": [
+      {
+        "id": "afc-courage-slash-6-70-hexa",
+        "lockChip": "AFC",
+        "assistBlade": "Slash",
+        "ratchet": "6-70",
+        "bitName": "Hexa",
+        "bit": "H",
+        "sources": [
+          {
+            "name": "AFC 6-70H",
+            "url": "https://beyblade.fandom.com/wiki/AFC_6-70H"
+          }
+        ]
+      }
+    ]
+  }
+]

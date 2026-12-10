@@ -1,0 +1,211 @@
+[
+  {
+    "id": "assault",
+    "name": "Assault",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Assault",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/24/AssistBladeAssault.png/revision/latest/scale-to-width-down/600?cb=20261111033743",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeAssault.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "bumper",
+    "name": "Bumper",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Bumper",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/a/aa/AssistBladeBumper.png/revision/latest/scale-to-width-down/600?cb=20261028043726",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeBumper.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "charge",
+    "name": "Charge",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Charge",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/89/AssistBladeCharge.png/revision/latest/scale-to-width-down/600?cb=20261028044301",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeCharge.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "dual",
+    "name": "Dual",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Dual",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/7/7e/AssistBladeDual_%28Upper_Mode%29.png/revision/latest?cb=20250812023514",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeDual_(Upper_Mode).png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "erase",
+    "name": "Erase",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Erase",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/0c/AssistBladeErase.png/revision/latest?cb=20260214043159",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeErase.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "free",
+    "name": "Free",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Free",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/be/AssistBladeFree.png/revision/latest?cb=20251015205027",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeFree.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "gravity",
+    "name": "Gravity",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Gravity",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/89/AssistBladeGravity.png/revision/latest?cb=20260616045029",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeGravity.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "heavy",
+    "name": "Heavy",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Heavy",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/0/0b/AssistBladeHeavy.png/revision/latest?cb=20251015205145",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeHeavy.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "jaggy",
+    "name": "Jaggy",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Jaggy",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/14/AssistBladeJaggy.png/revision/latest/scale-to-width-down/600?cb=20261111033401",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeJaggy.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "knuckle",
+    "name": "Knuckle",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Knuckle",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/1/11/AssistBladeKnuckle.png/revision/latest?cb=20260214040432",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeKnuckle.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "massive",
+    "name": "Massive",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Massive",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/23/AssistBladeMassive.png/revision/latest?cb=20250613042947",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeMassive.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "odd",
+    "name": "Odd",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Odd",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/8/85/AssistBladeOdd.png/revision/latest?cb=20260415025441",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeOdd.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "quell",
+    "name": "Quell",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Quell",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/e/ef/AssistBladeQuell.png/revision/latest?cb=20260812030515",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeQuell.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "round",
+    "name": "Round",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Round",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/3c/AssistBladeRound.png/revision/latest/scale-to-width-down/600?cb=20261028043459",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeRound.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "slash",
+    "name": "Slash",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Slash",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/c/cb/AssistBladeSlash.png/revision/latest/scale-to-width-down/600?cb=20261028043225",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeSlash.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "turn",
+    "name": "Turn",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Turn",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/2/2c/AssistBladeTurn.png/revision/latest/scale-to-width-down/600?cb=20261028044017",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeTurn.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "vertical",
+    "name": "Vertical",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Vertical",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/6/65/AssistBladeVertical.png/revision/latest?cb=20260214040558",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeVertical.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "wheel",
+    "name": "Wheel",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Wheel",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/3d/AssistBladeWheel.png/revision/latest/scale-to-width-down/600?cb=20261111033946",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeWheel.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  },
+  {
+    "id": "zillion",
+    "name": "Zillion",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Assist_Blade_-_Zillion",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/3/37/AssistBladeZillion.png/revision/latest?cb=20260115043035",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:AssistBladeZillion.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "assist-blade"
+  }
+]

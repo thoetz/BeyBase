@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "import:beyblade": "node scripts/import-beyblade.js"
+    "import:beyblade": "node scripts/import-beyblade.js",
+    "import:beyblade-catalog": "node scripts/import-beyblade-catalog.js"
   },
   "dependencies": {
     "react": "^19.3.1",
