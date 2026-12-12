@@ -263,20 +263,24 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
   )
 }
 
-function PartImagePreview({ selectedPart, placeholderPart, partType }) {
-  const imageUrl = selectedPart?.imageUrl || placeholderPart?.imageUrl
+function PartImagePreview({ selectedPart, partType }) {
+  const imageUrl = selectedPart?.imageUrl
 
   return (
     <div
       className={`part-image-preview part-image-preview-${partType}${
-        selectedPart?.imageUrl ? '' : ' is-placeholder'
+        imageUrl ? '' : ' is-empty'
       }`}
       aria-hidden="true"
     >
       {imageUrl ? (
         <img src={imageUrl} alt="" referrerPolicy="no-referrer" />
       ) : (
-        <span>+</span>
+        <span className="part-image-add">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
       )}
     </div>
   )
@@ -1435,7 +1439,7 @@ function App() {
         >
           <div className="parts-picker-header">
             <h2 id="parts-picker-title" className="eyebrow">
-              Selected Parts
+              Select parts
             </h2>
             {(selectedRatchet ||
               selectedBit ||
@@ -1468,10 +1472,10 @@ function App() {
             {showRatchetSelector && (
               <div className="part-selector">
                 <div className="selector-field">
-                  <label htmlFor="ratchet-select">Select a Ratchet</label>
+                  <label htmlFor="ratchet-select">Ratchet</label>
                   <SearchableSelect
                     id="ratchet-select"
-                    label="Select a Ratchet"
+                    label="Ratchet"
                     options={selectableRatchetOptions}
                     value={selectedRatchetId}
                     placeholder="Search..."
@@ -1483,7 +1487,6 @@ function App() {
                 </div>
                 <PartImagePreview
                   selectedPart={selectedRatchet}
-                  placeholderPart={placeholderRatchet}
                   partType="ratchet"
                 />
               </div>
@@ -1491,10 +1494,10 @@ function App() {
             {showBitSelector && (
               <div className="part-selector">
                 <div className="selector-field">
-                  <label htmlFor="bit-select">Select a Bit</label>
+                  <label htmlFor="bit-select">Bit</label>
                   <SearchableSelect
                     id="bit-select"
-                    label="Select a Bit"
+                    label="Bit"
                     options={selectableBitOptions}
                     value={selectedBitId}
                     placeholder="Search..."
@@ -1506,7 +1509,6 @@ function App() {
                 </div>
                 <PartImagePreview
                   selectedPart={selectedBit}
-                  placeholderPart={placeholderBit}
                   partType="bit"
                 />
               </div>
@@ -1514,10 +1516,10 @@ function App() {
             {showLockChipSelector && (
               <div className="part-selector">
                 <div className="selector-field">
-                  <label htmlFor="lock-chip-select">Select a Lock Chip</label>
+                  <label htmlFor="lock-chip-select">Lock Chip</label>
                   <SearchableSelect
                     id="lock-chip-select"
-                    label="Select a Lock Chip"
+                    label="Lock Chip"
                     options={selectableLockChipOptions}
                     value={selectedLockChipId}
                     placeholder="Search..."
@@ -1529,7 +1531,6 @@ function App() {
                 </div>
                 <PartImagePreview
                   selectedPart={selectedLockChip}
-                  placeholderPart={placeholderLockChip}
                   partType="lock-chip"
                 />
               </div>
@@ -1537,10 +1538,10 @@ function App() {
             {showOverBladeSelector && (
               <div className="part-selector">
                 <div className="selector-field">
-                  <label htmlFor="over-blade-select">Select an Over Blade</label>
+                  <label htmlFor="over-blade-select">Over Blade</label>
                   <SearchableSelect
                     id="over-blade-select"
-                    label="Select an Over Blade"
+                    label="Over Blade"
                     options={selectableOverBladeOptions}
                     value={selectedOverBladeId}
                     placeholder="Search..."
@@ -1552,7 +1553,6 @@ function App() {
                 </div>
                 <PartImagePreview
                   selectedPart={selectedOverBlade}
-                  placeholderPart={placeholderOverBlade}
                   partType="over-blade"
                 />
               </div>
@@ -1561,11 +1561,11 @@ function App() {
               <div className="part-selector">
                 <div className="selector-field">
                   <label htmlFor="assist-blade-select">
-                    Select an Assist Blade
+                    Assist Blade
                   </label>
                   <SearchableSelect
                     id="assist-blade-select"
-                    label="Select an Assist Blade"
+                    label="Assist Blade"
                     options={selectableAssistBladeOptions}
                     value={selectedAssistBladeId}
                     placeholder="Search..."
@@ -1577,7 +1577,6 @@ function App() {
                 </div>
                 <PartImagePreview
                   selectedPart={selectedAssistBlade}
-                  placeholderPart={placeholderAssistBlade}
                   partType="assist-blade"
                 />
               </div>

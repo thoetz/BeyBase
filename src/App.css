@@ -185,8 +185,8 @@
 
 .part-selector {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  align-items: stretch;
   gap: 12px;
   min-width: 0;
   padding: 12px;
@@ -209,8 +209,10 @@
 
 .part-image-preview {
   display: grid;
-  width: 72px;
-  height: 72px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   place-items: center;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-primary) 24%, white);
@@ -218,6 +220,9 @@
 }
 
 .part-image-preview img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -231,15 +236,36 @@
   padding: 0;
 }
 
-.part-image-preview.is-placeholder img {
-  filter: brightness(0);
-  opacity: 0.28;
+.part-image-preview.is-empty {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-primary) 40%, white);
+  background: color-mix(in srgb, var(--color-primary) 4%, white);
 }
 
-.part-image-preview span {
-  color: color-mix(in srgb, var(--color-primary) 45%, white);
-  font-size: 1.8rem;
-  font-weight: 400;
+.part-image-add {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, white);
+  color: var(--color-primary);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.part-image-add svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.part-selector:focus-within .part-image-add {
+  background: var(--color-primary);
+  color: #fff;
+  transform: scale(1.08);
 }
 
 .eyebrow {
@@ -1229,40 +1255,41 @@ h1 {
 .part-card-content {
   display: flex;
   flex: 1;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
   min-width: 0;
+  padding: 6px 0 2px;
+  text-align: center;
 }
 
 .part-image {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   flex: 0 0 auto;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
 
 .part-image.part-image-bit {
-  width: 32px;
-  height: 44px;
+  width: 40px;
+  height: 56px;
 }
 
 .part-image-placeholder {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   flex: 0 0 auto;
   filter: brightness(0);
   opacity: 0.35;
 }
 
 .part-card h3 {
-  display: flex;
-  flex: 1;
-  min-height: 44px;
+  display: block;
   min-width: 0;
-  align-items: center;
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-body);
@@ -1312,14 +1339,8 @@ h1 {
   }
 
   .part-selector {
-    grid-template-columns: minmax(0, 1fr) 64px;
     gap: 10px;
     padding: 10px;
-  }
-
-  .part-image-preview {
-    width: 64px;
-    height: 64px;
   }
 
   .part-image-preview-bit img {
@@ -1341,21 +1362,24 @@ h1 {
     height: 64px;
   }
 
-  .parts-grid {
-    gap: 10px;
+  .build-summary {
+    padding: 14px;
   }
 
-  .parts-grid-2,
+  .parts-grid {
+    gap: 8px;
+  }
+
   .parts-grid-3,
   .parts-grid-4,
   .parts-grid-5,
   .parts-grid-6 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .part-card {
-    min-height: 88px;
-    padding: 8px;
+    min-height: 0;
+    padding: 8px 6px;
   }
 
   .part-card-content {
@@ -1364,13 +1388,13 @@ h1 {
 
   .part-image,
   .part-image-placeholder {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .part-image.part-image-bit {
     width: 28px;
-    height: 36px;
+    height: 40px;
   }
 
   .part-type {
@@ -1378,17 +1402,16 @@ h1 {
   }
 
   .part-card h3 {
-    min-height: 36px;
     font-size: 0.72rem;
   }
 }
 
 @container (max-width: 460px) {
-  .build-summary .parts-grid-2,
   .build-summary .parts-grid-3,
   .build-summary .parts-grid-4,
-  .build-summary .parts-grid-5 {
-    grid-template-columns: minmax(0, 1fr);
+  .build-summary .parts-grid-5,
+  .build-summary .parts-grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
