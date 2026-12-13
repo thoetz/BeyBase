@@ -1217,7 +1217,11 @@ function App() {
   return (
     <main className="app-shell">
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="BeyBase home">
+        <a
+          className="wordmark"
+          href={import.meta.env.BASE_URL}
+          aria-label="BeyBase home"
+        >
           BEY<span>BASE</span>
         </a>
         <nav
