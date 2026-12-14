@@ -3716,7 +3716,7 @@
     "id": "phoenixwing",
     "name": "PhoenixWing",
     "takaraTomyName": "PhoenixWing",
-    "hasbroName": "PhoenixWing",
+    "hasbroName": "Soar Phoenix",
     "type": "Attack",
     "series": "Beyblade X",
     "system": "BX",
@@ -5951,6 +5951,24 @@
         ]
       }
     ]
+  },
+  {
+    "id": "valorbison",
+    "name": "Valor Bison",
+    "takaraTomyName": "Valor Bison",
+    "hasbroName": "Valor Bison",
+    "defaultBit": "FB",
+    "defaultBitName": "Free Ball",
+    "series": "Beyblade X",
+    "sourceName": "Beyblade Wiki",
+    "sourceUrl": "https://beyblade.fandom.com/wiki/Valor_Bison_FB",
+    "imageUrl": "https://static.wikia.nocookie.net/beyblade/images/b/b6/RatchetBladeValorBison.png/revision/latest?cb=20260720032952",
+    "imagePageUrl": "https://beyblade.fandom.com/wiki/File:RatchetBladeValorBison.png",
+    "imageLicense": "Unverified",
+    "imageLicenseUrl": "",
+    "type": "Stamina",
+    "system": "UX",
+    "hasIntegratedRatchet": true
   },
   {
     "id": "venom",

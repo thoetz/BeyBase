@@ -1,0 +1,516 @@
+{
+  "entries": [
+    {
+      "id": "wizardrod",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "wizardrod",
+          "name": "WizardRod"
+        },
+        {
+          "type": "ratchet",
+          "id": "1-60",
+          "name": "1-60"
+        },
+        {
+          "type": "bit",
+          "id": "rush",
+          "name": "Rush"
+        }
+      ],
+      "build": {
+        "id": "starter-wizardrod",
+        "blade": {
+          "id": "wizardrod",
+          "name": "WizardRod"
+        },
+        "ratchet": {
+          "id": "1-60",
+          "name": "1-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "rush",
+          "name": "Rush (R)"
+        }
+      }
+    },
+    {
+      "id": "valorbison",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "valorbison",
+          "name": "Valor Bison"
+        },
+        {
+          "type": "bit",
+          "id": "free-ball",
+          "name": "Free Ball"
+        }
+      ],
+      "build": {
+        "id": "starter-valorbison",
+        "blade": {
+          "id": "valorbison",
+          "name": "Valor Bison"
+        },
+        "ratchet": {
+          "id": null,
+          "name": "Integrated",
+          "integrated": true
+        },
+        "bit": {
+          "id": "free-ball",
+          "name": "Free Ball (FB)"
+        }
+      }
+    },
+    {
+      "id": "phoenixwing",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "phoenixwing",
+          "name": "PhoenixWing"
+        },
+        {
+          "type": "ratchet",
+          "id": "9-60",
+          "name": "9-60"
+        },
+        {
+          "type": "bit",
+          "id": "gear-flat",
+          "name": "Gear Flat"
+        }
+      ],
+      "build": {
+        "id": "starter-phoenixwing",
+        "blade": {
+          "id": "phoenixwing",
+          "name": "PhoenixWing"
+        },
+        "ratchet": {
+          "id": "9-60",
+          "name": "9-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "gear-flat",
+          "name": "Gear Flat (GF)"
+        }
+      }
+    },
+    {
+      "id": "cobaltdragoon",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "cobaltdragoon",
+          "name": "CobaltDragoon"
+        },
+        {
+          "type": "ratchet",
+          "id": "2-60",
+          "name": "2-60"
+        },
+        {
+          "type": "bit",
+          "id": "cyclone",
+          "name": "Cyclone"
+        }
+      ],
+      "build": {
+        "id": "starter-cobaltdragoon",
+        "blade": {
+          "id": "cobaltdragoon",
+          "name": "CobaltDragoon"
+        },
+        "ratchet": {
+          "id": "2-60",
+          "name": "2-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "cyclone",
+          "name": "Cyclone (C)"
+        }
+      }
+    },
+    {
+      "id": "silverwolf",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "silverwolf",
+          "name": "SilverWolf"
+        },
+        {
+          "type": "ratchet",
+          "id": "3-80",
+          "name": "3-80"
+        },
+        {
+          "type": "bit",
+          "id": "ball",
+          "name": "Ball"
+        }
+      ],
+      "build": {
+        "id": "starter-silverwolf",
+        "blade": {
+          "id": "silverwolf",
+          "name": "SilverWolf"
+        },
+        "ratchet": {
+          "id": "3-80",
+          "name": "3-80",
+          "integrated": false
+        },
+        "bit": {
+          "id": "ball",
+          "name": "Ball (B)"
+        }
+      }
+    },
+    {
+      "id": "dranbuster",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "dranbuster",
+          "name": "DranBuster"
+        },
+        {
+          "type": "ratchet",
+          "id": "1-60",
+          "name": "1-60"
+        },
+        {
+          "type": "bit",
+          "id": "accel",
+          "name": "Accel"
+        }
+      ],
+      "build": {
+        "id": "starter-dranbuster",
+        "blade": {
+          "id": "dranbuster",
+          "name": "DranBuster"
+        },
+        "ratchet": {
+          "id": "1-60",
+          "name": "1-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "accel",
+          "name": "Accel (A)"
+        }
+      }
+    },
+    {
+      "id": "hellshammer",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "hellshammer",
+          "name": "HellsHammer"
+        },
+        {
+          "type": "ratchet",
+          "id": "3-70",
+          "name": "3-70"
+        },
+        {
+          "type": "bit",
+          "id": "hexa",
+          "name": "Hexa"
+        }
+      ],
+      "build": {
+        "id": "starter-hellshammer",
+        "blade": {
+          "id": "hellshammer",
+          "name": "HellsHammer"
+        },
+        "ratchet": {
+          "id": "3-70",
+          "name": "3-70",
+          "integrated": false
+        },
+        "bit": {
+          "id": "hexa",
+          "name": "Hexa (H)"
+        }
+      }
+    },
+    {
+      "id": "drandagger",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "drandagger",
+          "name": "DranDagger"
+        },
+        {
+          "type": "ratchet",
+          "id": "4-60",
+          "name": "4-60"
+        },
+        {
+          "type": "bit",
+          "id": "rush",
+          "name": "Rush"
+        }
+      ],
+      "build": {
+        "id": "starter-drandagger",
+        "blade": {
+          "id": "drandagger",
+          "name": "DranDagger"
+        },
+        "ratchet": {
+          "id": "4-60",
+          "name": "4-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "rush",
+          "name": "Rush (R)"
+        }
+      }
+    },
+    {
+      "id": "tusk-mammoth",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "tusk-mammoth",
+          "name": "Tusk Mammoth"
+        },
+        {
+          "type": "ratchet",
+          "id": "3-60",
+          "name": "3-60"
+        },
+        {
+          "type": "bit",
+          "id": "taper",
+          "name": "Taper"
+        }
+      ],
+      "build": {
+        "id": "starter-tusk-mammoth",
+        "blade": {
+          "id": "tusk-mammoth",
+          "name": "Tusk Mammoth"
+        },
+        "ratchet": {
+          "id": "3-60",
+          "name": "3-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "taper",
+          "name": "Taper (T)"
+        }
+      }
+    },
+    {
+      "id": "metal-blade-blitz",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "metal-blade-blitz",
+          "name": "Blitz"
+        },
+        {
+          "type": "ratchet",
+          "id": "1-50",
+          "name": "1-50"
+        },
+        {
+          "type": "bit",
+          "id": "ignition",
+          "name": "Ignition"
+        },
+        {
+          "type": "lock-chip",
+          "id": "bahamut",
+          "name": "Bahamut"
+        },
+        {
+          "type": "over-blade",
+          "id": "break",
+          "name": "Break"
+        },
+        {
+          "type": "assist-blade",
+          "id": "knuckle",
+          "name": "Knuckle"
+        }
+      ],
+      "build": {
+        "id": "starter-metal-blade-blitz",
+        "blade": {
+          "id": "metal-blade-blitz",
+          "name": "Blitz"
+        },
+        "ratchet": {
+          "id": "1-50",
+          "name": "1-50",
+          "integrated": false
+        },
+        "bit": {
+          "id": "ignition",
+          "name": "Ignition (I)"
+        },
+        "lockChip": {
+          "id": "bahamut",
+          "name": "Bahamut"
+        },
+        "overBlade": {
+          "id": "break",
+          "name": "Break"
+        },
+        "assistBlade": {
+          "id": "knuckle",
+          "name": "Knuckle"
+        }
+      }
+    },
+    {
+      "id": "glory-valkyrie",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "glory-valkyrie",
+          "name": "GloryValkyrie"
+        },
+        {
+          "type": "bit",
+          "id": "low-flat",
+          "name": "Low Flat"
+        }
+      ],
+      "build": {
+        "id": "starter-glory-valkyrie",
+        "blade": {
+          "id": "glory-valkyrie",
+          "name": "GloryValkyrie"
+        },
+        "ratchet": {
+          "id": null,
+          "name": "Integrated",
+          "integrated": true
+        },
+        "bit": {
+          "id": "low-flat",
+          "name": "Low Flat (LF)"
+        }
+      }
+    },
+    {
+      "id": "sharkscale",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "sharkscale",
+          "name": "SharkScale"
+        },
+        {
+          "type": "ratchet",
+          "id": "4-50",
+          "name": "4-50"
+        },
+        {
+          "type": "bit",
+          "id": "under-flat",
+          "name": "Under Flat"
+        }
+      ],
+      "build": {
+        "id": "starter-sharkscale",
+        "blade": {
+          "id": "sharkscale",
+          "name": "SharkScale"
+        },
+        "ratchet": {
+          "id": "4-50",
+          "name": "4-50",
+          "integrated": false
+        },
+        "bit": {
+          "id": "under-flat",
+          "name": "Under Flat (UF)"
+        }
+      }
+    },
+    {
+      "id": "metal-blade-delta",
+      "parts": [
+        {
+          "type": "blade",
+          "id": "metal-blade-delta",
+          "name": "Delta"
+        },
+        {
+          "type": "ratchet",
+          "id": "3-60",
+          "name": "3-60"
+        },
+        {
+          "type": "bit",
+          "id": "gear-unite",
+          "name": "Gear Unite"
+        },
+        {
+          "type": "lock-chip",
+          "id": "unicorn",
+          "name": "Unicorn"
+        },
+        {
+          "type": "over-blade",
+          "id": "peak",
+          "name": "Peak"
+        },
+        {
+          "type": "assist-blade",
+          "id": "odd",
+          "name": "Odd"
+        }
+      ],
+      "build": {
+        "id": "starter-metal-blade-delta",
+        "blade": {
+          "id": "metal-blade-delta",
+          "name": "Delta"
+        },
+        "ratchet": {
+          "id": "3-60",
+          "name": "3-60",
+          "integrated": false
+        },
+        "bit": {
+          "id": "gear-unite",
+          "name": "Gear Unite (GU)"
+        },
+        "lockChip": {
+          "id": "unicorn",
+          "name": "Unicorn"
+        },
+        "overBlade": {
+          "id": "peak",
+          "name": "Peak"
+        },
+        "assistBlade": {
+          "id": "odd",
+          "name": "Odd"
+        }
+      }
+    }
+  ]
+}

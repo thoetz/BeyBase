@@ -7,6 +7,7 @@ import assistBlades from './data/assist-blades.json'
 import cxBlades from './data/cx-blades.json'
 import lockChips from './data/lock-chips.json'
 import overBlades from './data/over-blades.json'
+import myCollection from './data/my-collection.json'
 import attackTypeIcon from './assets/type-attack.png'
 import defenseTypeIcon from './assets/type-defense.png'
 import staminaTypeIcon from './assets/type-stamina.png'
@@ -82,6 +83,89 @@ function writeCollectionData(data) {
     COLLECTION_DATA_STORAGE_KEY,
     JSON.stringify({ parts: data.parts, builds: data.builds }),
   )
+}
+
+const NAMING_STORAGE_KEY = 'beybase:naming'
+const SYNCED_ENTRIES_STORAGE_KEY = `beybase:synced-entries:${COLLECTION_USER_ID}`
+const SYNCED_ENTRY_DATE = '2026-12-13T00:00:00.000Z'
+
+// Merges src/data/my-collection.json into this browser's collection. Each
+// entry is applied once per browser, so adding a new entry to the file
+// syncs just that entry everywhere the app is opened.
+function loadCollectionData() {
+  const data = readCollectionData()
+  let appliedIds
+  try {
+    appliedIds = new Set(
+      JSON.parse(
+        window.localStorage.getItem(SYNCED_ENTRIES_STORAGE_KEY) || '[]',
+      ),
+    )
+  } catch {
+    appliedIds = new Set()
+  }
+
+  const newEntries = myCollection.entries.filter(
+    (entry) => !appliedIds.has(entry.id),
+  )
+  if (newEntries.length === 0) return data
+
+  const parts = addPartsToInventory(
+    data.parts,
+    newEntries.flatMap((entry) => entry.parts),
+  )
+  const builds = [...data.builds]
+  newEntries.forEach((entry) => {
+    const build = {
+      ...entry.build,
+      userId: COLLECTION_USER_ID,
+      createdAt: SYNCED_ENTRY_DATE,
+    }
+    if (!builds.some((saved) => isSameBuild(saved, build))) builds.push(build)
+    appliedIds.add(entry.id)
+  })
+
+  writeCollectionData({ parts, builds })
+  window.localStorage.setItem(
+    SYNCED_ENTRIES_STORAGE_KEY,
+    JSON.stringify([...appliedIds]),
+  )
+  return { parts, builds }
+}
+
+function readNamingPreference() {
+  try {
+    const stored = window.localStorage.getItem(NAMING_STORAGE_KEY)
+    return stored === 'hasbro' ? 'hasbro' : 'takaraTomy'
+  } catch {
+    return 'takaraTomy'
+  }
+}
+
+function createBuildMeta() {
+  return {
+    id:
+      window.crypto?.randomUUID?.() ||
+      `build-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    userId: COLLECTION_USER_ID,
+    createdAt: new Date().toISOString(),
+  }
+}
+
+function addPartsToInventory(currentParts, newParts) {
+  const parts = currentParts.map((part) => ({ ...part }))
+  newParts.forEach((newPart) => {
+    const quantity = newPart.quantity || 1
+    const existingPart = parts.find(
+      (part) => part.type === newPart.type && part.id === newPart.id,
+    )
+    if (existingPart) {
+      existingPart.quantity += quantity
+    } else {
+      parts.push({ ...newPart, quantity })
+    }
+  })
+  return parts
 }
 
 function isSameBuild(first, second) {
@@ -200,7 +284,11 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
           ? (index <= 0 ? filteredOptions.length : index) - 1
           : -1,
       )
-    } else if (event.key === 'Enter' && isOpen && activeIndex >= 0) {
+    } else if (
+      event.key === 'Enter' &&
+      isOpen &&
+      filteredOptions[activeIndex]
+    ) {
       event.preventDefault()
       chooseOption(filteredOptions[activeIndex])
     } else if (event.key === 'Escape' && isOpen) {
@@ -293,7 +381,15 @@ function App() {
   const [selectedLockChipId, setSelectedLockChipId] = useState('')
   const [selectedOverBladeId, setSelectedOverBladeId] = useState('')
   const [selectedAssistBladeId, setSelectedAssistBladeId] = useState('')
-  const [naming, setNaming] = useState('takaraTomy')
+  const [naming, setNamingState] = useState(readNamingPreference)
+  const setNaming = (value) => {
+    setNamingState(value)
+    try {
+      window.localStorage.setItem(NAMING_STORAGE_KEY, value)
+    } catch {
+      // Naming still works for this visit if storage is unavailable.
+    }
+  }
   const [activeView, setActiveView] = useState('builds')
   const [isEditingCollection, setIsEditingCollection] = useState(false)
   const [selectedCollectionBuildIds, setSelectedCollectionBuildIds] = useState(
@@ -303,7 +399,7 @@ function App() {
   const [collectionActionFeedback, setCollectionActionFeedback] = useState(null)
   const [collectionState, setCollectionState] = useState(() => {
     try {
-      return { ...readCollectionData(), error: '' }
+      return { ...loadCollectionData(), error: '' }
     } catch {
       return {
         parts: [],
@@ -313,6 +409,19 @@ function App() {
     }
   })
   const [collectionFeedback, setCollectionFeedback] = useState(null)
+  useEffect(() => {
+    const syncFromOtherTab = (event) => {
+      if (event.key !== COLLECTION_DATA_STORAGE_KEY) return
+      try {
+        setCollectionState({ ...readCollectionData(), error: '' })
+      } catch {
+        // Keep showing the last good copy if another tab wrote bad data.
+      }
+    }
+
+    window.addEventListener('storage', syncFromOtherTab)
+    return () => window.removeEventListener('storage', syncFromOtherTab)
+  }, [])
   const isAddingToCollection = activeView === 'add-parts'
   const alternateNaming = naming === 'takaraTomy' ? 'hasbro' : 'takaraTomy'
   const getName = (beyblade, company = naming) =>
@@ -996,11 +1105,7 @@ function App() {
     }
 
     const savedBuild = {
-      id:
-        window.crypto?.randomUUID?.() ||
-        `build-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-      userId: COLLECTION_USER_ID,
-      createdAt: new Date().toISOString(),
+      ...createBuildMeta(),
       blade: {
         id: selectedBeyblade.id,
         name: getName(selectedBeyblade),
@@ -1109,15 +1214,15 @@ function App() {
       return
     }
 
-    const selectedIndexes = new Set(
-      selectedRows.map((row) => row.storageIndex),
-    )
-    const builds = collectionState.builds.filter(
-      (_, index) => !selectedIndexes.has(index),
-    )
+    const selectedIds = new Set(selectedRows.map((row) => row.id))
 
     try {
-      const data = { ...collectionState, builds }
+      const currentData = readCollectionData()
+      const builds = currentData.builds.filter(
+        (build, index) =>
+          !selectedIds.has(build?.id || `${build?.createdAt || 'saved-build'}-${index}`),
+      )
+      const data = { ...currentData, builds }
       writeCollectionData(data)
       setCollectionState({ ...data, error: '' })
       setCollectionActionFeedback({
@@ -1181,21 +1286,10 @@ function App() {
       },
     ].filter(Boolean)
 
-    const parts = collectionState.parts.map((part) => ({ ...part }))
-    selectedParts.forEach((selectedPart) => {
-      const existingPart = parts.find(
-        (part) =>
-          part.type === selectedPart.type && part.id === selectedPart.id,
-      )
-      if (existingPart) {
-        existingPart.quantity += 1
-      } else {
-        parts.push({ ...selectedPart, quantity: 1 })
-      }
-    })
-
     try {
-      const data = { ...collectionState, parts }
+      const currentData = readCollectionData()
+      const parts = addPartsToInventory(currentData.parts, selectedParts)
+      const data = { ...currentData, parts }
       writeCollectionData(data)
       setCollectionState({ ...data, error: '' })
       clearSelections()
@@ -1243,6 +1337,8 @@ function App() {
             type="button"
             aria-current={activeView === 'create-build' ? 'page' : undefined}
             onClick={() => {
+              if (activeView !== 'create-build') clearSelections()
+              leaveCollectionEditMode()
               setActiveView('create-build')
               setCollectionActionFeedback(null)
               setCollectionFeedback(null)
@@ -1254,6 +1350,7 @@ function App() {
         <div className="header-controls">
           <div
             className="naming-switch"
+            role="group"
             aria-label="Default Beyblade naming"
             data-selection={naming}
           >
@@ -2021,7 +2118,7 @@ function App() {
                     ? [['Assist Blades', collectionInventory.assistBlades]]
                     : []),
                 ].map(([title, parts]) => {
-                  const sectionId = `collection-${title.toLowerCase()}-title`
+                  const sectionId = `collection-${title.toLowerCase().replace(/\s+/g, '-')}-title`
 
                   return (
                     <section
