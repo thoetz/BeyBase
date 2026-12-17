@@ -2154,7 +2154,14 @@ function App() {
                                     />
                                   )}
                                 </td>
-                                <td>{part.name}</td>
+                                <td>
+                                  <span
+                                    className="collection-inventory-name"
+                                    title={part.name}
+                                  >
+                                    {part.name}
+                                  </span>
+                                </td>
                                 <td>{part.count}</td>
                               </tr>
                             ))

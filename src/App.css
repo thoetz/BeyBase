@@ -773,8 +773,10 @@ h1 {
   width: 42%;
 }
 
-.collection-table tbody tr:hover {
-  background: color-mix(in srgb, var(--color-primary) 4%, white);
+@media (hover: hover) {
+  .collection-table tbody tr:hover {
+    background: color-mix(in srgb, var(--color-primary) 4%, white);
+  }
 }
 
 .collection-table tbody tr.collection-row-selected {
@@ -785,8 +787,10 @@ h1 {
   cursor: pointer;
 }
 
-.collection-table tbody tr.collection-row-editable:hover {
-  background: color-mix(in srgb, var(--color-secondary) 12%, white);
+@media (hover: hover) {
+  .collection-table tbody tr.collection-row-editable:hover {
+    background: color-mix(in srgb, var(--color-secondary) 12%, white);
+  }
 }
 
 .collection-build-name {
@@ -955,7 +959,7 @@ h1 {
 
 .collection-inventory-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px;
 }
 
@@ -983,7 +987,16 @@ h1 {
   padding: 7px 5px;
   border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
   text-align: left;
-  overflow-wrap: anywhere;
+}
+
+/* Break between words where possible, never more than two lines */
+.collection-inventory-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: break-word;
 }
 
 .collection-inventory-table th {
@@ -995,7 +1008,7 @@ h1 {
 
 .collection-inventory-table th:first-child,
 .collection-inventory-table td:first-child {
-  width: 54px;
+  width: 46px;
 }
 
 .collection-inventory-table th:first-child {
@@ -1384,7 +1397,7 @@ h1 {
   }
 
   .collection-builds-table-container {
-    padding: 0;
+    padding: 8px;
   }
 
   /* My builds: stacked rows instead of a sideways-scrolling table */
