@@ -86,6 +86,9 @@ function writeCollectionData(data) {
 }
 
 const NAMING_STORAGE_KEY = 'beybase:naming'
+const BUILD_TYPE_ORDER = ['attack', 'defense', 'stamina', 'balance']
+const normalizeType = (type) => (type === 'defence' ? 'defense' : type)
+const BUILD_SYSTEMS = ['BX', 'UX', 'CX']
 const SYNCED_ENTRIES_STORAGE_KEY = `beybase:synced-entries:${COLLECTION_USER_ID}`
 const SYNCED_ENTRY_DATE = '2026-12-13T00:00:00.000Z'
 
@@ -397,6 +400,9 @@ function App() {
   )
   const [pendingDeleteBuildIds, setPendingDeleteBuildIds] = useState([])
   const [collectionActionFeedback, setCollectionActionFeedback] = useState(null)
+  const [buildQuery, setBuildQuery] = useState('')
+  const [buildSystem, setBuildSystem] = useState('all')
+  const [buildSort, setBuildSort] = useState('newest')
   const [collectionState, setCollectionState] = useState(() => {
     try {
       return { ...loadCollectionData(), error: '' }
@@ -725,9 +731,58 @@ function App() {
   const selectableAssistBladeOptions = isAddingToCollection
     ? assistBladeOptions
     : ownedAssistBladeOptions
+  const normalizedBuildQuery = buildQuery.trim().toLocaleLowerCase()
+  const visibleBuildRows = collectionRows
+    .filter(
+      (row) => buildSystem === 'all' || row.blade?.system === buildSystem,
+    )
+    .filter((row) => {
+      if (!normalizedBuildQuery) return true
+      const searchText = [
+        row.bladeName,
+        row.blade && getName(row.blade, 'takaraTomy'),
+        row.blade && getName(row.blade, 'hasbro'),
+        row.ratchetName,
+        row.bitName,
+        row.lockChipName,
+        row.overBladeName,
+        row.assistBladeName,
+        row.blade?.type,
+        row.blade?.system,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLocaleLowerCase()
+      return normalizedBuildQuery
+        .split(/\s+/)
+        .every((word) => searchText.includes(word))
+    })
+    .sort((first, second) => {
+      if (buildSort === 'name') {
+        return first.bladeName.localeCompare(second.bladeName)
+      }
+      if (buildSort === 'type') {
+        const typeRank = (row) => {
+          const rank = BUILD_TYPE_ORDER.indexOf(
+            normalizeType(row.blade?.type?.toLowerCase()),
+          )
+          return rank === -1 ? BUILD_TYPE_ORDER.length : rank
+        }
+        return (
+          typeRank(first) - typeRank(second) ||
+          first.bladeName.localeCompare(second.bladeName)
+        )
+      }
+      return 0
+    })
+  const isFilteringBuilds = Boolean(normalizedBuildQuery) || buildSystem !== 'all'
+  const clearBuildFilters = () => {
+    setBuildQuery('')
+    setBuildSystem('all')
+  }
   const allCollectionBuildsSelected =
-    collectionRows.length > 0 &&
-    collectionRows.every((row) =>
+    visibleBuildRows.length > 0 &&
+    visibleBuildRows.every((row) =>
       selectedCollectionBuildIds.includes(row.id),
     )
   const buildSlots = [
@@ -1193,11 +1248,11 @@ function App() {
     setCollectionActionFeedback(null)
   }
   const toggleAllCollectionBuilds = () => {
-    const allSelected = collectionRows.every((row) =>
-      selectedCollectionBuildIds.includes(row.id),
-    )
-    setSelectedCollectionBuildIds(
-      allSelected ? [] : collectionRows.map((row) => row.id),
+    const visibleIds = visibleBuildRows.map((row) => row.id)
+    setSelectedCollectionBuildIds((selectedIds) =>
+      allCollectionBuildsSelected
+        ? selectedIds.filter((id) => !visibleIds.includes(id))
+        : [...new Set([...selectedIds, ...visibleIds])],
     )
     setCollectionActionFeedback(null)
   }
@@ -1867,12 +1922,74 @@ function App() {
               My builds
             </h2>
           )}
+          {!collectionState.error && collectionRows.length > 0 && (
+            <div className="build-toolbar">
+              <input
+                className="build-search"
+                type="search"
+                placeholder="Search builds..."
+                aria-label="Search builds"
+                value={buildQuery}
+                onChange={(event) => setBuildQuery(event.target.value)}
+              />
+              <div className="build-toolbar-row">
+                <div
+                  className="build-system-filter"
+                  role="group"
+                  aria-label="Filter builds by system"
+                >
+                  {['all', ...BUILD_SYSTEMS].map((system) => (
+                    <button
+                      key={system}
+                      type="button"
+                      data-system={system}
+                      aria-pressed={buildSystem === system}
+                      onClick={() => setBuildSystem(system)}
+                    >
+                      {system === 'all' ? 'All' : system}
+                    </button>
+                  ))}
+                </div>
+                <label className="build-sort">
+                  <span>Sort</span>
+                  <select
+                    aria-label="Sort builds"
+                    value={buildSort}
+                    onChange={(event) => setBuildSort(event.target.value)}
+                  >
+                    <option value="newest">Newest</option>
+                    <option value="name">Name A–Z</option>
+                    <option value="type">Type</option>
+                  </select>
+                </label>
+              </div>
+              {isFilteringBuilds && (
+                <p className="build-results" role="status">
+                  Showing {visibleBuildRows.length} of {collectionRows.length}
+                  <button type="button" onClick={clearBuildFilters}>
+                    Clear filters
+                  </button>
+                </p>
+              )}
+            </div>
+          )}
           <div className="collection-builds-table-container">
             {collectionState.error ? (
               <p className="collection-empty is-error">{collectionState.error}</p>
             ) : collectionRows.length === 0 ? (
               <p className="collection-empty">
                 No builds saved yet. Create a build from your collection parts.
+              </p>
+            ) : visibleBuildRows.length === 0 ? (
+              <p className="collection-empty">
+                No builds match your search.{' '}
+                <button
+                  className="collection-inline-link"
+                  type="button"
+                  onClick={clearBuildFilters}
+                >
+                  Clear filters
+                </button>
               </p>
             ) : (
               <>
@@ -1956,7 +2073,7 @@ function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    {collectionRows.map((row) => {
+                    {visibleBuildRows.map((row) => {
                       const isSelected = selectedCollectionBuildIds.includes(
                         row.id,
                       )
