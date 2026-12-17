@@ -8,6 +8,8 @@ import cxBlades from './data/cx-blades.json'
 import lockChips from './data/lock-chips.json'
 import overBlades from './data/over-blades.json'
 import myCollection from './data/my-collection.json'
+import partDetails from './data/part-details.json'
+import PartDetail from './PartDetail.jsx'
 import attackTypeIcon from './assets/type-attack.png'
 import defenseTypeIcon from './assets/type-defense.png'
 import staminaTypeIcon from './assets/type-stamina.png'
@@ -184,6 +186,12 @@ function isSameBuild(first, second) {
     firstIsIntegrated === secondIsIntegrated &&
     (firstIsIntegrated || first.ratchet?.id === second.ratchet?.id)
   )
+}
+
+// Info pages live at #/part/<type>/<id>, so they can be linked and shared
+function parseRoute(hash) {
+  const match = hash.match(/^#\/part\/([a-z-]+)\/(.+)$/)
+  return match ? { kind: 'part', type: match[1], id: decodeURIComponent(match[2]) } : null
 }
 
 const PART_GROUP_TITLES = [
@@ -437,6 +445,41 @@ function App() {
   const [pendingRemovePart, setPendingRemovePart] = useState(null)
   const [editingBuildId, setEditingBuildId] = useState('')
   const removePartConfirmationRef = useRef(null)
+  const [route, setRoute] = useState(() => parseRoute(window.location.hash))
+  useEffect(() => {
+    const syncRoute = () => {
+      setRoute(parseRoute(window.location.hash))
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('popstate', syncRoute)
+    return () => window.removeEventListener('popstate', syncRoute)
+  }, [])
+  const openPart = (type, id) => {
+    window.history.pushState(
+      { fromApp: true },
+      '',
+      `#/part/${type}/${encodeURIComponent(id)}`,
+    )
+    setRoute({ kind: 'part', type, id })
+    window.scrollTo({ top: 0 })
+  }
+  const leaveRoute = () => {
+    if (!route) return
+    window.history.pushState(
+      null,
+      '',
+      window.location.pathname + window.location.search,
+    )
+    setRoute(null)
+  }
+  const goBackFromRoute = () => {
+    if (window.history.state?.fromApp) {
+      window.history.back()
+      return
+    }
+    leaveRoute()
+    window.scrollTo({ top: 0 })
+  }
   // Part groups start collapsed on phones so the page isn't a long scroll.
   const [collapsedPartGroups, setCollapsedPartGroups] = useState(() =>
     window.matchMedia?.('(max-width: 600px)').matches
@@ -1565,6 +1608,129 @@ function App() {
     }
   }
 
+  const partCatalogs = {
+    blade: allBeybladeCatalog,
+    ratchet: ratchets,
+    bit: bits,
+    'lock-chip': lockChips,
+    'over-blade': overBlades,
+    'assist-blade': assistBlades,
+  }
+  const getPartDisplayName = (type, part) =>
+    type === 'blade'
+      ? getName(part)
+      : type === 'bit'
+        ? formatBitName(part.name)
+        : part.name
+  const getSetupLabel = (setup) =>
+    [
+      setup.lockChip,
+      setup.overBlade,
+      setup.assistBlade,
+      setup.ratchet,
+      setup.bitName && (setup.bit ? `${setup.bitName} (${setup.bit})` : setup.bitName),
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  const getBladeSetups = (blade) =>
+    blade.defaultSetups?.length
+      ? blade.defaultSetups
+      : blade.defaultBitName
+        ? [
+            {
+              ratchet: blade.defaultRatchet,
+              bitName: blade.defaultBitName,
+              bit: blade.defaultBit,
+            },
+          ]
+        : []
+  const SETUP_FIELD_BY_PART_TYPE = {
+    ratchet: 'ratchet',
+    bit: 'bitName',
+    'lock-chip': 'lockChip',
+    'over-blade': 'overBlade',
+    'assist-blade': 'assistBlade',
+  }
+  const routePart =
+    route?.kind === 'part'
+      ? partCatalogs[route.type]?.find((part) => part.id === route.id)
+      : null
+  const routePartPage = routePart && (() => {
+    const type = route.type
+    const details = partDetails[`${type}:${routePart.id}`]
+    const ownedCount = collectionState.parts
+      .filter(
+        (part) => part.type === type && part.id === routePart.id,
+      )
+      .reduce((total, part) => total + part.quantity, 0)
+    const builds = collectionRows
+      .filter((row) =>
+        buildUsesPart(collectionState.builds[row.storageIndex], {
+          type,
+          id: routePart.id,
+        }),
+      )
+      .map((row) => ({
+        id: row.id,
+        label: [
+          row.bladeName,
+          row.lockChipName,
+          row.overBladeName,
+          row.assistBladeName,
+          row.ratchetName,
+          row.bitName,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      }))
+    const setupField = SETUP_FIELD_BY_PART_TYPE[type]
+    const stockBlades = setupField
+      ? beybladeCatalog
+          .filter((blade) =>
+            getBladeSetups(blade).some(
+              (setup) => setup[setupField] === routePart.name,
+            ),
+          )
+          .map((blade) => ({ id: blade.id, name: getName(blade) }))
+          .sort((first, second) => first.name.localeCompare(second.name))
+      : []
+    const battleType =
+      type === 'blade' ? routePart.type : details?.type || routePart.type
+
+    return (
+      <PartDetail
+        partType={type}
+        name={getPartDisplayName(type, routePart)}
+        altName={type === 'blade' ? getName(routePart, alternateNaming) : ''}
+        imageUrl={routePart.imageUrl}
+        system={type === 'blade' ? routePart.system : ''}
+        typeTag={
+          ['attack', 'defense', 'defence', 'stamina', 'balance'].includes(
+            battleType?.toLowerCase(),
+          ) ? (
+            <TypeTag type={battleType} />
+          ) : null
+        }
+        details={details}
+        ownedCount={ownedCount}
+        builds={builds}
+        stockCombos={
+          type === 'blade'
+            ? [...new Set(getBladeSetups(routePart).map(getSetupLabel))]
+            : []
+        }
+        stockBlades={stockBlades}
+        onBack={goBackFromRoute}
+        onOpenPart={openPart}
+        onOpenBuild={(buildId) => {
+          const row = collectionRows.find((item) => item.id === buildId)
+          leaveRoute()
+          if (row) startEditingBuild(row)
+        }}
+      />
+    )
+  })()
+
   return (
     <main className="app-shell">
       <header className="site-header">
@@ -1587,6 +1753,7 @@ function App() {
                 : undefined
             }
             onClick={() => {
+              leaveRoute()
               if (editingBuildId) clearSelections()
               leaveCollectionEditMode()
               setCollectionActionFeedback(null)
@@ -1599,6 +1766,7 @@ function App() {
             type="button"
             aria-current={activeView === 'create-build' ? 'page' : undefined}
             onClick={() => {
+              leaveRoute()
               if (activeView !== 'create-build' || editingBuildId) {
                 clearSelections()
               }
@@ -1640,7 +1808,17 @@ function App() {
         </div>
       </header>
 
-      {activeView === 'create-build' || activeView === 'add-parts' ? (
+      {route ? (
+        routePartPage || (
+          <section className="part-detail">
+            <h1>Part not found</h1>
+            <p>This part isn’t in the catalog.</p>
+            <button className="part-detail-back" type="button" onClick={goBackFromRoute}>
+              Back
+            </button>
+          </section>
+        )
+      ) : activeView === 'create-build' || activeView === 'add-parts' ? (
         <>
       <section
         className={`beyblade-picker ${
@@ -2610,12 +2788,25 @@ function App() {
                                   )}
                                 </td>
                                 <td>
-                                  <span
-                                    className="collection-inventory-name"
-                                    title={part.name}
-                                  >
-                                    {part.name}
-                                  </span>
+                                  {part.id && partCatalogs[part.type]?.some(
+                                    (item) => item.id === part.id,
+                                  ) ? (
+                                    <button
+                                      className="collection-inventory-name collection-inventory-link"
+                                      type="button"
+                                      title={part.name}
+                                      onClick={() => openPart(part.type, part.id)}
+                                    >
+                                      {part.name}
+                                    </button>
+                                  ) : (
+                                    <span
+                                      className="collection-inventory-name"
+                                      title={part.name}
+                                    >
+                                      {part.name}
+                                    </span>
+                                  )}
                                 </td>
                                 <td>
                                   {isEditingParts ? (
@@ -2664,7 +2855,7 @@ function App() {
         </section>
       )}
 
-      {activeCredits.length > 0 && (
+      {!route && activeCredits.length > 0 && (
         <footer
           className={`credits-footer${
             activeView === 'builds' ? ' credits-footer-collection' : ''

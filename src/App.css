@@ -1867,3 +1867,325 @@ h1 {
     transition: none;
   }
 }
+
+/* Part info page */
+.collection-inventory-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .collection-inventory-link:hover {
+    text-decoration: underline;
+  }
+}
+
+.collection-inventory-link:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.part-detail {
+  width: min(100%, 760px);
+  margin: 32px auto 0;
+  padding: 24px;
+  border: 1px solid var(--color-primary);
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(9 27 58 / 8%);
+}
+
+.part-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, white);
+  background: #fff;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.part-detail-back svg {
+  width: 11px;
+  height: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  transform: rotate(90deg);
+}
+
+.part-detail-back:focus-visible,
+.part-detail-links button:focus-visible,
+.part-detail-chips button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.part-detail-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.part-detail-heading {
+  min-width: 0;
+}
+
+.part-detail-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.part-detail-heading h1 {
+  margin: 0 0 4px;
+  color: var(--color-primary);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  overflow-wrap: anywhere;
+}
+
+.part-detail-owned {
+  margin: 14px 0 0;
+  color: var(--color-muted-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.part-detail-media {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 180px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 3%, white);
+}
+
+.part-detail-media img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.part-detail-card {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 3%, white);
+}
+
+.part-detail-card h2 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 1.05rem;
+}
+
+.part-detail-card p {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.part-detail-card p:last-child {
+  margin-bottom: 0;
+}
+
+.part-detail-specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.part-detail-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.part-detail-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.part-detail-facts dt {
+  color: var(--color-muted-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.part-detail-facts dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.part-detail-stats {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 10px;
+  --stat-color: var(--color-primary);
+}
+
+.stat-row[data-stat="attack"] { --stat-color: var(--color-type-attack); }
+.stat-row[data-stat="defense"] { --stat-color: var(--color-type-defense); }
+.stat-row[data-stat="stamina"] { --stat-color: var(--color-type-stamina); }
+.stat-row[data-stat="dash"] { --stat-color: var(--color-secondary); }
+.stat-row[data-stat="burstResistance"] { --stat-color: var(--color-purple-accent); }
+
+.stat-label {
+  color: var(--color-muted-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-bar {
+  height: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--stat-color) 12%, white);
+}
+
+.stat-bar span {
+  display: block;
+  height: 100%;
+  background: var(--stat-color);
+}
+
+.stat-value {
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.part-detail-links,
+.part-detail-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part-detail-links {
+  display: grid;
+  gap: 8px;
+}
+
+.part-detail-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.part-detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.part-detail-chips li,
+.part-detail-chips button {
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, white);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.part-detail-chips li:has(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.part-detail-chips button {
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .part-detail-links button:hover,
+  .part-detail-chips button:hover {
+    text-decoration: underline;
+  }
+}
+
+.part-detail-credit {
+  margin: 18px 0 0;
+  color: var(--color-muted-text);
+  font-size: 0.72rem;
+}
+
+.part-detail-credit a {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .part-detail {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .part-detail-hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .part-detail-media {
+    width: 100%;
+    height: 200px;
+  }
+
+  .part-detail-card {
+    padding: 14px;
+  }
+
+  .part-detail-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-row {
+    grid-template-columns: 96px minmax(0, 1fr) 30px;
+  }
+}
