@@ -77,7 +77,7 @@ export default function PartDetail({
   const howItsUsed = details?.overall || []
   const tip = howItsUsed.length ? '' : getGeneralTip(partType, details?.type)
   const facts = [
-    ['Weight', details?.weight ? `approx. ${details.weight} g` : 'No official weight listed'],
+    ['Weight', details?.weight ? `${details.weight} g` : 'No official weight listed'],
     partType === 'ratchet' && height && ['Height', `${(height / 10).toFixed(1)} mm`],
     details?.spinDirection && ['Spin', details.spinDirection.replace('-Spin', '')],
     details?.system && ['System', details.system],

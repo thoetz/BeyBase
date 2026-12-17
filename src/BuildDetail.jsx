@@ -44,7 +44,7 @@ export default function BuildDetail({
     [
       'Total weight',
       isWeightComplete && totalWeight > 0
-        ? `approx. ${totalWeight.toFixed(1)} g`
+        ? `${totalWeight.toFixed(1)} g`
         : 'No official weight listed',
     ],
     spinDirection && ['Spin', spinDirection.replace('-Spin', '')],
@@ -157,7 +157,7 @@ export default function BuildDetail({
                   <span className="build-detail-part-name">{part.name}</span>
                   {(part.weight || part.battleType) && (
                     <span className="build-detail-part-meta">
-                      {[part.battleType, part.weight && `approx. ${part.weight} g`]
+                      {[part.battleType, part.weight && `${part.weight} g`]
                         .filter(Boolean)
                         .join(' · ')}
                     </span>
