@@ -1009,6 +1009,11 @@ h1 {
   color: #fff;
 }
 
+.build-system-filter button[data-system="BX"][aria-pressed="true"] {
+  border-color: #1f78d1;
+  background: #1f78d1;
+}
+
 .build-system-filter button[data-system="UX"][aria-pressed="true"] {
   border-color: var(--color-system-ux);
   background: var(--color-system-ux);
