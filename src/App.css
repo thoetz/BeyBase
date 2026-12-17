@@ -650,6 +650,7 @@ h1 {
   margin-left: auto;
 }
 
+.collection-add-button,
 .collection-new-build-button {
   padding: 8px 12px;
   border: 1px solid var(--color-primary);
@@ -662,10 +663,21 @@ h1 {
   white-space: nowrap;
 }
 
+/* Add to collection: same solid style as Create build, in the site's green */
+.collection-add-button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
 .collection-new-build-button:hover {
   background: color-mix(in srgb, var(--color-primary) 88%, black);
 }
 
+.collection-add-button:hover {
+  background: color-mix(in srgb, var(--color-accent) 88%, black);
+}
+
+.collection-add-button:focus-visible,
 .collection-new-build-button:focus-visible {
   outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
@@ -2411,4 +2423,8 @@ h1 {
 .site-footer a:focus-visible {
   outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
+}
+
+.collection-build-last-word {
+  white-space: nowrap;
 }

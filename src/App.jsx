@@ -2364,7 +2364,7 @@ function App() {
             </div>
             <div className="collection-page-actions">
               <button
-                className="collection-edit-toggle"
+                className="collection-add-button"
                 type="button"
                 onClick={() => {
                   clearSelections()
@@ -2633,23 +2633,35 @@ function App() {
                                 type="button"
                                 aria-label={`Open ${row.bladeName} build`}
                               >
-                                {[
-                                  row.bladeName,
-                                  row.lockChipName,
-                                  row.overBladeName,
-                                  row.assistBladeName,
-                                  row.ratchetName,
-                                  row.bitName,
-                                ]
-                                  .filter(Boolean)
-                                  .join(' · ')}
-                                <svg
-                                  className="collection-build-edit-icon"
-                                  viewBox="0 0 8 12"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M1.5 1 6.5 6l-5 5" />
-                                </svg>
+                                {(() => {
+                                  const label = [
+                                    row.bladeName,
+                                    row.lockChipName,
+                                    row.overBladeName,
+                                    row.assistBladeName,
+                                    row.ratchetName,
+                                    row.bitName,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')
+                                  // Keep the arrow on the same line as the last word
+                                  const splitAt = label.lastIndexOf(' ') + 1
+                                  return (
+                                    <>
+                                      {label.slice(0, splitAt)}
+                                      <span className="collection-build-last-word">
+                                        {label.slice(splitAt)}
+                                        <svg
+                                          className="collection-build-edit-icon"
+                                          viewBox="0 0 8 12"
+                                          aria-hidden="true"
+                                        >
+                                          <path d="M1.5 1 6.5 6l-5 5" />
+                                        </svg>
+                                      </span>
+                                    </>
+                                  )
+                                })()}
                               </button>
                             )}
                           </td>
