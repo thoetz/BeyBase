@@ -173,6 +173,22 @@ export default function BuildDetail({
           ))}
         </ul>
       </section>
+
+      <p className="part-detail-credit">
+        Weights and stats from the{' '}
+        <a href="https://beyblade.fandom.com/" target="_blank" rel="noreferrer">
+          Beyblade Wiki
+        </a>
+        , licensed under{' '}
+        <a
+          href="https://creativecommons.org/licenses/by-sa/3.0/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CC BY-SA
+        </a>
+        . Tap a part for its wiki page.
+      </p>
     </article>
   )
 }

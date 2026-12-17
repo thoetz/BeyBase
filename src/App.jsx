@@ -3007,6 +3007,28 @@ function App() {
           </details>
         </footer>
       )}
+
+      <footer className="site-footer">
+        <p>
+          Part info and images from the{' '}
+          <a href="https://beyblade.fandom.com/" target="_blank" rel="noreferrer">
+            Beyblade Wiki
+          </a>{' '}
+          (Fandom). Text is shared under{' '}
+          <a
+            href="https://creativecommons.org/licenses/by-sa/3.0/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY-SA
+          </a>
+          .
+        </p>
+        <p>
+          MYBEYS is a fan project, not affiliated with Takara Tomy, Hasbro or
+          Fandom.
+        </p>
+      </footer>
     </main>
   )
 }

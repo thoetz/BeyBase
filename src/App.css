@@ -2387,3 +2387,28 @@ h1 {
   align-self: center;
   font-size: 0.82rem;
 }
+
+/* Site-wide credit and disclaimer */
+.site-footer {
+  width: min(100%, 760px);
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-muted-text);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 0 4px;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
