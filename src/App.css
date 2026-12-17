@@ -745,7 +745,6 @@ h1 {
 
 .collection-table {
   width: 100%;
-  min-width: 520px;
   border-collapse: collapse;
   table-layout: fixed;
 }
