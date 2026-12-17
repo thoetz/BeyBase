@@ -68,14 +68,16 @@ export default function PartDetail({
   const stats = STAT_LABELS.filter(
     ([key]) => details?.stats?.[key] !== undefined,
   )
-  const height = details?.stats?.height
+  const height =
+    details?.stats?.height ||
+    (partType === 'ratchet' ? Number(name.match(/-(\d+)$/)?.[1]) : undefined)
   const about = details?.description?.length
     ? details.description
     : details?.intro || []
   const howItsUsed = details?.overall || []
   const tip = howItsUsed.length ? '' : getGeneralTip(partType, details?.type)
   const facts = [
-    details?.weight && ['Weight', `${details.weight} g`],
+    ['Weight', details?.weight ? `approx. ${details.weight} g` : 'No official weight listed'],
     partType === 'ratchet' && height && ['Height', `${(height / 10).toFixed(1)} mm`],
     details?.spinDirection && ['Spin', details.spinDirection.replace('-Spin', '')],
     details?.system && ['System', details.system],

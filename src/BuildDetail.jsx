@@ -22,17 +22,30 @@ export default function BuildDetail({
   const knownWeights = parts.filter((part) => part.weight)
   const totalWeight = knownWeights.reduce((total, part) => total + part.weight, 0)
   const isWeightComplete = knownWeights.length === parts.length
-  const height = parts.find((part) => part.type === 'ratchet')?.stats?.height
-  const totals = STAT_LABELS.map(([key, label]) => [
+  // A Ratchet's name ends in its height (3-60 is 6.0 mm), so use that when
+  // the wiki doesn't list it.
+  const ratchet = parts.find((part) => part.type === 'ratchet')
+  const height =
+    ratchet?.stats?.height || Number(ratchet?.name.match(/-(\d+)$/)?.[1])
+  // Partial totals would undersell a build, so only add up stats when every
+  // rated part has them. Lock Chips never get stats, so they don't count.
+  const missingStats = parts.filter(
+    (part) =>
+      part.type !== 'lock-chip' &&
+      !STAT_LABELS.some(([key]) => part.stats?.[key] !== undefined),
+  )
+  const totals = missingStats.length ? [] : STAT_LABELS.map(([key, label]) => [
     key,
     label,
     parts.reduce((total, part) => total + (part.stats?.[key] || 0), 0),
   ]).filter(([, , value]) => value > 0)
   const facts = [
     // Only show a total when every part's weight is known
-    isWeightComplete && totalWeight > 0 && [
+    [
       'Total weight',
-      `${totalWeight.toFixed(1)} g`,
+      isWeightComplete && totalWeight > 0
+        ? `approx. ${totalWeight.toFixed(1)} g`
+        : 'No official weight listed',
     ],
     spinDirection && ['Spin', spinDirection.replace('-Spin', '')],
     height && ['Height', `${(height / 10).toFixed(1)} mm`],
@@ -54,6 +67,7 @@ export default function BuildDetail({
       </div>
 
       <header className="build-detail-hero">
+        <div className="build-detail-heading">
         <p className="eyebrow">Build</p>
         <h1 id="build-detail-title">{title}</h1>
         <p className="build-detail-combo">{comboLabel}</p>
@@ -67,7 +81,17 @@ export default function BuildDetail({
             {typeTag}
           </div>
         )}
-        <div className="build-detail-images" aria-hidden="true">
+        </div>
+        <div
+          className="build-detail-images"
+          aria-hidden="true"
+          style={{
+            '--image-columns': Math.min(
+              parts.filter((part) => part.imageUrl).length,
+              3,
+            ),
+          }}
+        >
           {parts
             .filter((part) => part.imageUrl)
             .map((part) => (
@@ -90,6 +114,13 @@ export default function BuildDetail({
             </div>
           ))}
         </dl>
+        {missingStats.length > 0 && (
+          <p className="build-detail-note build-detail-missing">
+            No official stats listed for{' '}
+            {missingStats.map((part) => part.name).join(' and ')}, so combined
+            stats aren’t shown.
+          </p>
+        )}
         {totals.length > 0 && (
           <div className="part-detail-stats">
             {totals.map(([key, label, value]) => (
@@ -126,7 +157,7 @@ export default function BuildDetail({
                   <span className="build-detail-part-name">{part.name}</span>
                   {(part.weight || part.battleType) && (
                     <span className="build-detail-part-meta">
-                      {[part.battleType, part.weight && `${part.weight} g`]
+                      {[part.battleType, part.weight && `approx. ${part.weight} g`]
                         .filter(Boolean)
                         .join(' · ')}
                     </span>
