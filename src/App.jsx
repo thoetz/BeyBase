@@ -1314,9 +1314,9 @@ function App() {
         <a
           className="wordmark"
           href={import.meta.env.BASE_URL}
-          aria-label="BeyBase home"
+          aria-label="MYBEYS home"
         >
-          BEY<span>BASE</span>
+          MY<span>BEYS</span>
         </a>
         <nav
           className="primary-navigation"

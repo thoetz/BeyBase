@@ -13,7 +13,7 @@ async function fetchApi(params) {
   const url = new URL(apiUrl)
   url.search = new URLSearchParams(params)
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'BeyBase/1.0 (local data importer)' },
+    headers: { 'User-Agent': 'MYBEYS/1.0 (local data importer)' },
   })
   const result = await response.json()
   if (result.error) throw new Error(`Fandom API error: ${result.error.info}`)

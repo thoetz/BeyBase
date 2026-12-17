@@ -1,6 +1,6 @@
-# BeyBase
+# MYBEYS
 
-BeyBase is a React and Vite app for tracking Beyblade parts and saved builds.
+MYBEYS is a React and Vite app for tracking Beyblade parts and saved builds.
 
 ## Local development
 
