@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/BeyBase/',
+  base: '/MYBEYS/',
   plugins: [react()],
   server: {
     host: '0.0.0.0',
