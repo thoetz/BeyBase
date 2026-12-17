@@ -1324,7 +1324,11 @@ function App() {
         >
           <button
             type="button"
-            aria-current={activeView === 'builds' ? 'page' : undefined}
+            aria-current={
+              activeView === 'builds' || activeView === 'add-parts'
+                ? 'page'
+                : undefined
+            }
             onClick={() => {
               leaveCollectionEditMode()
               setCollectionActionFeedback(null)

@@ -1,29 +1,37 @@
 .app-shell {
   width: min(100% - 40px, 960px);
   margin: 0 auto;
-  padding: 28px 0 64px;
+  padding: 0 0 64px;
 }
 
+/* Full-width blue bar: the background bleeds to the window edges while the
+   content stays lined up with the page below. */
 .site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-primary);
+  padding: 18px 0;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 100vmax var(--color-primary);
+  clip-path: inset(0 -100vmax);
 }
 
 .wordmark {
-  color: var(--color-text);
+  display: flex;
+  height: 34px;
+  align-items: center;
+  color: #fff;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   letter-spacing: 0.08em;
+  line-height: 1;
   text-decoration: none;
 }
 
 .wordmark span {
-  color: var(--color-primary);
+  color: #fff;
 }
 
 .primary-navigation {
@@ -41,8 +49,8 @@
   align-items: stretch;
   isolation: isolate;
   padding: 3px;
-  border: 1px solid var(--color-primary);
-  background: #fff;
+  border: 1px solid rgb(255 255 255 / 70%);
+  background: transparent;
 }
 
 .segmented-control-indicator {
@@ -52,7 +60,7 @@
   bottom: 3px;
   left: 3px;
   width: calc(50% - 3px);
-  background: var(--color-primary);
+  background: #fff;
   pointer-events: none;
   transition: transform 220ms ease;
 }
@@ -66,10 +74,10 @@
   position: relative;
   z-index: 1;
   min-width: 0;
-  padding: 8px 12px;
+  padding: 0 12px;
   border: 0;
   background: transparent;
-  color: var(--color-muted-text);
+  color: rgb(255 255 255 / 78%);
   cursor: pointer;
   font: inherit;
   font-size: 0.75rem;
@@ -79,17 +87,17 @@
 }
 
 .naming-switch button:hover:not([aria-pressed="true"]) {
-  color: var(--color-primary);
+  color: #fff;
 }
 
 .naming-switch button[aria-pressed="true"] {
-  color: #fff;
+  color: var(--color-primary);
 }
 
 .primary-navigation button {
   padding: 8px 0 6px;
   border-bottom: 2px solid transparent;
-  color: var(--color-muted-text);
+  color: rgb(255 255 255 / 78%);
   transition:
     color 160ms ease,
     border-color 160ms ease;
@@ -97,16 +105,16 @@
 
 .primary-navigation button:hover:not([aria-current="page"]),
 .primary-navigation button[aria-current="page"] {
-  color: var(--color-purple-accent);
+  color: #fff;
 }
 
 .primary-navigation button[aria-current="page"] {
-  border-bottom-color: var(--color-purple-accent);
+  border-bottom-color: #fff;
 }
 
 .primary-navigation button:focus-visible,
 .naming-switch button:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
@@ -116,8 +124,8 @@
 }
 
 .naming-switch {
-  width: 230px;
-  height: 40px;
+  width: 210px;
+  height: 34px;
   box-sizing: border-box;
 }
 
@@ -893,6 +901,7 @@ h1 {
 
 .collection-parts {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   min-height: 42px;
@@ -1301,23 +1310,134 @@ h1 {
 @media (max-width: 600px) {
   .app-shell {
     width: min(100% - 28px, 960px);
-    padding-top: 18px;
+  }
+
+  /* Header: wordmark + naming switch on one row, tabs underneath */
+  .site-header {
+    gap: 8px 12px;
+    padding: 14px 0 12px;
+  }
+
+  .wordmark {
+    height: 30px;
+    font-size: 1.2rem;
+  }
+
+  .naming-switch {
+    width: 172px;
+    height: 30px;
+  }
+
+  .naming-switch button {
+    padding: 0 6px;
+    font-size: 0.68rem;
   }
 
   .primary-navigation {
     order: 3;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 24px;
     margin-left: 0;
   }
 
   .primary-navigation button {
-    font-size: 0.7rem;
+    padding: 6px 0 4px;
+    font-size: 0.78rem;
+  }
+
+  /* Builder pages: keep Clear beside the title */
+  .picker-heading {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .picker-heading h1 {
+    font-size: 1.8rem;
+  }
+
+    /* Collection page: less nested padding, full-width actions */
+  .collection-page {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .collection-page-header {
+    gap: 14px;
+  }
+
+  .collection-page-actions {
+    width: 100%;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  .collection-page-actions button {
+    flex: 1 1 auto;
+    padding: 10px 8px;
   }
 
   .collection-parts-section,
   .collection-builds-section {
-    padding: 14px;
+    margin-top: 16px;
+    padding: 12px;
+  }
+
+  .collection-builds-table-container {
+    padding: 0;
+  }
+
+  /* My builds: stacked rows instead of a sideways-scrolling table */
+  .collection-table-scroll {
+    overflow-x: visible;
+  }
+
+  .collection-table,
+  .collection-table tbody,
+  .collection-table tr,
+  .collection-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .collection-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .collection-table tr {
+    padding: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+
+  .collection-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .collection-table td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .collection-build-name {
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .collection-parts {
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 0;
+    margin-top: 8px;
+  }
+
+  .collection-part-image {
+    width: 38px;
+    height: 38px;
   }
 
   .collection-inventory-grid {
@@ -1346,10 +1466,6 @@ h1 {
   .part-image-preview-bit img {
     width: 52%;
     height: 88%;
-  }
-
-  .site-header {
-    align-items: flex-start;
   }
 
   .naming-switch button {
