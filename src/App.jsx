@@ -10,6 +10,7 @@ import overBlades from './data/over-blades.json'
 import myCollection from './data/my-collection.json'
 import partDetails from './data/part-details.json'
 import PartDetail from './PartDetail.jsx'
+import BuildDetail from './BuildDetail.jsx'
 import attackTypeIcon from './assets/type-attack.png'
 import defenseTypeIcon from './assets/type-defense.png'
 import staminaTypeIcon from './assets/type-stamina.png'
@@ -190,8 +191,22 @@ function isSameBuild(first, second) {
 
 // Info pages live at #/part/<type>/<id>, so they can be linked and shared
 function parseRoute(hash) {
-  const match = hash.match(/^#\/part\/([a-z-]+)\/(.+)$/)
-  return match ? { kind: 'part', type: match[1], id: decodeURIComponent(match[2]) } : null
+  const part = hash.match(/^#\/part\/([a-z-]+)\/(.+)$/)
+  if (part) {
+    return { kind: 'part', type: part[1], id: decodeURIComponent(part[2]) }
+  }
+  const build = hash.match(/^#\/build\/(.+)$/)
+  return build ? { kind: 'build', id: decodeURIComponent(build[1]) } : null
+}
+
+const BATTLE_TYPES = ['attack', 'defense', 'defence', 'stamina', 'balance']
+
+// The catalog's own type is the battle type for regular blades; for other
+// parts (and CX blades) the wiki details carry it.
+function getBattleType(catalogPart, details) {
+  return [catalogPart?.type, details?.type].find((type) =>
+    BATTLE_TYPES.includes(type?.toLowerCase()),
+  ) || ''
 }
 
 const PART_GROUP_TITLES = [
@@ -461,6 +476,15 @@ function App() {
       `#/part/${type}/${encodeURIComponent(id)}`,
     )
     setRoute({ kind: 'part', type, id })
+    window.scrollTo({ top: 0 })
+  }
+  const openBuild = (id) => {
+    window.history.pushState(
+      { fromApp: true },
+      '',
+      `#/build/${encodeURIComponent(id)}`,
+    )
+    setRoute({ kind: 'build', id })
     window.scrollTo({ top: 0 })
   }
   const leaveRoute = () => {
@@ -849,7 +873,7 @@ function App() {
         row.lockChipName,
         row.overBladeName,
         row.assistBladeName,
-        row.blade?.type,
+        getBattleType(row.blade, partDetails[`blade:${row.blade?.id}`]),
         row.blade?.system,
       ]
         .filter(Boolean)
@@ -866,7 +890,12 @@ function App() {
       if (buildSort === 'type') {
         const typeRank = (row) => {
           const rank = BUILD_TYPE_ORDER.indexOf(
-            normalizeType(row.blade?.type?.toLowerCase()),
+            normalizeType(
+              getBattleType(
+                row.blade,
+                partDetails[`blade:${row.blade?.id}`],
+              ).toLowerCase(),
+            ),
           )
           return rank === -1 ? BUILD_TYPE_ORDER.length : rank
         }
@@ -1694,8 +1723,7 @@ function App() {
           .map((blade) => ({ id: blade.id, name: getName(blade) }))
           .sort((first, second) => first.name.localeCompare(second.name))
       : []
-    const battleType =
-      type === 'blade' ? routePart.type : details?.type || routePart.type
+    const battleType = getBattleType(routePart, details)
 
     return (
       <PartDetail
@@ -1704,13 +1732,7 @@ function App() {
         altName={type === 'blade' ? getName(routePart, alternateNaming) : ''}
         imageUrl={routePart.imageUrl}
         system={type === 'blade' ? routePart.system : ''}
-        typeTag={
-          ['attack', 'defense', 'defence', 'stamina', 'balance'].includes(
-            battleType?.toLowerCase(),
-          ) ? (
-            <TypeTag type={battleType} />
-          ) : null
-        }
+        typeTag={battleType ? <TypeTag type={battleType} /> : null}
         details={details}
         ownedCount={ownedCount}
         builds={builds}
@@ -1722,10 +1744,77 @@ function App() {
         stockBlades={stockBlades}
         onBack={goBackFromRoute}
         onOpenPart={openPart}
-        onOpenBuild={(buildId) => {
-          const row = collectionRows.find((item) => item.id === buildId)
+        onOpenBuild={openBuild}
+      />
+    )
+  })()
+
+  const routeBuildRow =
+    route?.kind === 'build'
+      ? collectionRows.find((row) => row.id === route.id)
+      : null
+  const routeBuildPage = routeBuildRow && (() => {
+    const row = routeBuildRow
+    const partEntries = [
+      ['blade', row.blade, row.bladeName],
+      ['lock-chip', row.lockChip, row.lockChipName],
+      ['over-blade', row.overBlade, row.overBladeName],
+      ['assist-blade', row.assistBlade, row.assistBladeName],
+      ['ratchet', row.ratchet, row.ratchetName],
+      ['bit', row.bit, row.bitName],
+    ].filter(([, part, name]) => part || name)
+    const kindLabels = {
+      blade: row.blade?.system === 'CX' ? 'Main Blade' : 'Blade',
+      'lock-chip': 'Lock Chip',
+      'over-blade': 'Over Blade',
+      'assist-blade': 'Assist Blade',
+      ratchet: 'Ratchet',
+      bit: 'Bit',
+    }
+    const parts = partEntries.map(([type, part, name]) => {
+      const details = part ? partDetails[`${type}:${part.id}`] : undefined
+      const battleType = getBattleType(part, details)
+      return {
+        type,
+        id: part?.id || name,
+        name,
+        kindLabel: kindLabels[type],
+        imageUrl: part?.imageUrl,
+        weight: details?.weight,
+        stats: details?.stats,
+        battleType,
+        canOpen: Boolean(part),
+      }
+    })
+    const bladeDetails = row.blade
+      ? partDetails[`blade:${row.blade.id}`]
+      : undefined
+
+    return (
+      <BuildDetail
+        title={row.bladeName}
+        comboLabel={[
+          row.lockChipName,
+          row.overBladeName,
+          row.assistBladeName,
+          row.ratchetName,
+          row.bitName,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        system={row.blade?.system}
+        typeTag={
+          getBattleType(row.blade, bladeDetails) ? (
+            <TypeTag type={getBattleType(row.blade, bladeDetails)} />
+          ) : null
+        }
+        spinDirection={bladeDetails?.spinDirection}
+        parts={parts}
+        onBack={goBackFromRoute}
+        onOpenPart={openPart}
+        onEdit={() => {
           leaveRoute()
-          if (row) startEditingBuild(row)
+          startEditingBuild(row)
         }}
       />
     )
@@ -1809,10 +1898,14 @@ function App() {
       </header>
 
       {route ? (
-        routePartPage || (
+        routePartPage || routeBuildPage || (
           <section className="part-detail">
-            <h1>Part not found</h1>
-            <p>This part isn’t in the catalog.</p>
+            <h1>{route.kind === 'build' ? 'Build not found' : 'Part not found'}</h1>
+            <p>
+              {route.kind === 'build'
+                ? 'This build isn’t in your collection on this device.'
+                : 'This part isn’t in the catalog.'}
+            </p>
             <button className="part-detail-back" type="button" onClick={goBackFromRoute}>
               Back
             </button>
@@ -1859,14 +1952,14 @@ function App() {
             <label htmlFor="beyblade-select">
               {isAddingToCollection
                 ? 'Select a Beyblade'
-                : 'Select an owned Beyblade'}
+                : 'Select a Beyblade from your collection!'}
             </label>
             <SearchableSelect
               id="beyblade-select"
               label={
                 isAddingToCollection
                   ? 'Select a Beyblade'
-                  : 'Select an owned Beyblade'
+                  : 'Select a Beyblade from your collection!'
               }
               options={selectableBeybladeOptions}
               value={selectedBeybladeId}
@@ -2501,7 +2594,7 @@ function App() {
                               ? pendingDeleteBuildIds.length === 0
                                 ? () => toggleCollectionBuildSelection(row.id)
                                 : undefined
-                              : () => startEditingBuild(row)
+                              : () => openBuild(row.id)
                           }
                         >
                           <td className="collection-build-name">
@@ -2538,7 +2631,7 @@ function App() {
                               <button
                                 className="collection-build-open"
                                 type="button"
-                                aria-label={`Edit ${row.bladeName} build`}
+                                aria-label={`Open ${row.bladeName} build`}
                               >
                                 {[
                                   row.bladeName,
@@ -2552,10 +2645,10 @@ function App() {
                                   .join(' · ')}
                                 <svg
                                   className="collection-build-edit-icon"
-                                  viewBox="0 0 24 24"
+                                  viewBox="0 0 8 12"
                                   aria-hidden="true"
                                 >
-                                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                                  <path d="M1.5 1 6.5 6l-5 5" />
                                 </svg>
                               </button>
                             )}
