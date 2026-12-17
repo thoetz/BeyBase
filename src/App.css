@@ -782,8 +782,47 @@ h1 {
   background: color-mix(in srgb, var(--color-secondary) 8%, white);
 }
 
-.collection-table tbody tr.collection-row-editable {
+.collection-table tbody tr.collection-row-editable,
+.collection-table tbody tr.collection-row-openable {
   cursor: pointer;
+}
+
+/* Tap a build to edit it */
+.collection-build-open {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.collection-build-open:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.collection-build-edit-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  fill: none;
+  stroke: var(--color-muted-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .collection-table tbody tr.collection-row-openable:hover .collection-build-edit-icon {
+    stroke: var(--color-primary);
+    opacity: 1;
+  }
 }
 
 @media (hover: hover) {
@@ -933,10 +972,24 @@ h1 {
   background: color-mix(in srgb, var(--color-primary) 3%, white);
 }
 
-.collection-builds-section > h2 {
+.collection-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 14px;
+}
+
+.collection-section-heading h2 {
+  margin: 0;
   color: var(--color-text);
   font-size: 1.2rem;
+}
+
+.collection-section-heading .collection-edit-toggle[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
 }
 
 /* My builds toolbar: search, system filter, sort */
@@ -1086,23 +1139,76 @@ h1 {
   font-size: 1.2rem;
 }
 
+/* Groups stack in columns, so a closed group leaves no gap below it */
 .collection-inventory-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  columns: 3 200px;
+  column-gap: 12px;
 }
 
 .collection-inventory-group {
   min-width: 0;
+  margin-bottom: 12px;
+  break-inside: avoid;
   padding: 12px;
   border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
   background: #fff;
 }
 
 .collection-inventory-group h3 {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--color-purple-accent);
   font-size: 0.82rem;
+}
+
+/* Tap a group's heading to show or hide its parts */
+.inventory-group-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.inventory-group-toggle:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.inventory-group-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-purple-accent) 12%, white);
+  font-size: 0.7rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-group-chevron {
+  width: 12px;
+  height: 8px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transition: transform 0.15s ease;
+}
+
+.inventory-group-toggle[aria-expanded="false"] .inventory-group-chevron {
+  transform: rotate(-90deg);
+}
+
+.collection-inventory-group .collection-inventory-table {
+  margin-top: 8px;
 }
 
 .collection-inventory-table {
@@ -1149,6 +1255,66 @@ h1 {
   width: 34px;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* Parts edit mode: wider columns so the steppers fit */
+.collection-inventory-grid.is-editing {
+  columns: 3 250px;
+}
+
+.collection-inventory-grid.is-editing .collection-inventory-table th:last-child,
+.collection-inventory-grid.is-editing .collection-inventory-table td:last-child {
+  width: 92px;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, white);
+  background: #fff;
+}
+
+.qty-stepper button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qty-stepper button:first-child {
+  color: var(--color-type-balance);
+}
+
+.qty-stepper button:disabled {
+  color: var(--color-muted-text);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.qty-stepper button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .qty-stepper button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-primary) 8%, white);
+  }
+}
+
+.qty-stepper span {
+  min-width: 26px;
+  border-inline: 1px solid color-mix(in srgb, var(--color-primary) 20%, white);
+  line-height: 28px;
+  text-align: center;
+  font-weight: 700;
 }
 
 .collection-inventory-image {
@@ -1600,8 +1766,9 @@ h1 {
     height: 38px;
   }
 
-  .collection-inventory-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .collection-inventory-grid,
+  .collection-inventory-grid.is-editing {
+    columns: 1;
   }
 
   .beyblade-picker {

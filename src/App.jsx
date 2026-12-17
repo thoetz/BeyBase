@@ -186,6 +186,40 @@ function isSameBuild(first, second) {
   )
 }
 
+const PART_GROUP_TITLES = [
+  'Blades',
+  'Ratchets',
+  'Bits',
+  'Lock Chips',
+  'Over Blades',
+  'Assist Blades',
+]
+
+const BUILD_FIELD_BY_PART_TYPE = {
+  blade: 'blade',
+  ratchet: 'ratchet',
+  bit: 'bit',
+  'lock-chip': 'lockChip',
+  'over-blade': 'overBlade',
+  'assist-blade': 'assistBlade',
+}
+
+function getBuildRowId(build, index) {
+  return build?.id || `${build?.createdAt || 'saved-build'}-${index}`
+}
+
+function getPartKey(part) {
+  return `${part.type}:${part.id || part.name?.toLocaleLowerCase()}`
+}
+
+function buildUsesPart(build, part) {
+  const buildPart = build?.[BUILD_FIELD_BY_PART_TYPE[part.type]]
+  if (!buildPart || buildPart.integrated) return false
+  return part.id
+    ? buildPart.id === part.id
+    : buildPart.name?.toLocaleLowerCase() === part.name?.toLocaleLowerCase()
+}
+
 const typeIcons = {
   attack: attackTypeIcon,
   defense: defenseTypeIcon,
@@ -399,6 +433,29 @@ function App() {
     [],
   )
   const [pendingDeleteBuildIds, setPendingDeleteBuildIds] = useState([])
+  const [isEditingParts, setIsEditingParts] = useState(false)
+  const [pendingRemovePart, setPendingRemovePart] = useState(null)
+  const [editingBuildId, setEditingBuildId] = useState('')
+  const removePartConfirmationRef = useRef(null)
+  // Part groups start collapsed on phones so the page isn't a long scroll.
+  const [collapsedPartGroups, setCollapsedPartGroups] = useState(() =>
+    window.matchMedia?.('(max-width: 600px)').matches
+      ? PART_GROUP_TITLES
+      : [],
+  )
+  const togglePartGroup = (title) =>
+    setCollapsedPartGroups((titles) =>
+      titles.includes(title)
+        ? titles.filter((collapsed) => collapsed !== title)
+        : [...titles, title],
+    )
+  useEffect(() => {
+    if (!pendingRemovePart) return
+    removePartConfirmationRef.current?.scrollIntoView({
+      block: 'center',
+      behavior: 'smooth',
+    })
+  }, [pendingRemovePart])
   const [collectionActionFeedback, setCollectionActionFeedback] = useState(null)
   const [buildQuery, setBuildQuery] = useState('')
   const [buildSystem, setBuildSystem] = useState('all')
@@ -613,7 +670,7 @@ function App() {
       )
 
       return {
-        id: build.id || `${build.createdAt || 'saved-build'}-${storageIndex}`,
+        id: getBuildRowId(build, storageIndex),
         storageIndex,
         blade,
         ratchet,
@@ -656,8 +713,10 @@ function App() {
               : catalogPart?.name || part.name
 
         return {
-          key: `${type}:${part.id || name.toLocaleLowerCase()}`,
+          key: getPartKey(part),
           id: part.id,
+          type,
+          storedName: part.name,
           name,
           imageUrl: catalogPart?.imageUrl,
           count: part.quantity,
@@ -1071,6 +1130,7 @@ function App() {
       selectedAssistBlade,
   )
   const clearSelections = () => {
+    setEditingBuildId('')
     setSelectedBeybladeId('')
     setSelectedRatchetId('')
     setSelectedBitId('')
@@ -1202,8 +1262,9 @@ function App() {
       setCollectionState({ ...data, error: '' })
       if (
         builds.some(
-          (build) =>
+          (build, index) =>
             build?.userId === COLLECTION_USER_ID &&
+            getBuildRowId(build, index) !== editingBuildId &&
             isSameBuild(build, savedBuild),
         )
       ) {
@@ -1211,6 +1272,40 @@ function App() {
           message: 'You already have this build in your collection.',
           isError: true,
         })
+        return
+      }
+
+      if (editingBuildId) {
+        const editIndex = builds.findIndex(
+          (build, index) => getBuildRowId(build, index) === editingBuildId,
+        )
+        if (editIndex === -1) {
+          setCollectionFeedback({
+            message: 'This build no longer exists. Save it as a new build instead.',
+            isError: true,
+          })
+          setEditingBuildId('')
+          return
+        }
+
+        const original = builds[editIndex]
+        const updatedBuilds = [...builds]
+        updatedBuilds[editIndex] = {
+          ...savedBuild,
+          id: original.id || savedBuild.id,
+          userId: original.userId || savedBuild.userId,
+          createdAt: original.createdAt || savedBuild.createdAt,
+        }
+        const updatedData = { ...data, builds: updatedBuilds }
+        writeCollectionData(updatedData)
+        setCollectionState({ ...updatedData, error: '' })
+        clearSelections()
+        setActiveView('builds')
+        setCollectionActionFeedback({
+          message: `Saved changes to ${getName(selectedBeyblade)}.`,
+          isError: false,
+        })
+        window.scrollTo({ top: 0 })
         return
       }
 
@@ -1227,6 +1322,8 @@ function App() {
     setIsEditingCollection(false)
     setSelectedCollectionBuildIds([])
     setPendingDeleteBuildIds([])
+    setIsEditingParts(false)
+    setPendingRemovePart(null)
   }
   const toggleCollectionEditMode = () => {
     if (isEditingCollection) {
@@ -1234,10 +1331,116 @@ function App() {
       return
     }
 
+    leaveCollectionEditMode()
     setIsEditingCollection(true)
     setSelectedCollectionBuildIds([])
     setPendingDeleteBuildIds([])
     setCollectionActionFeedback(null)
+  }
+  const togglePartsEditMode = () => {
+    const wasEditing = isEditingParts
+    leaveCollectionEditMode()
+    setIsEditingParts(!wasEditing)
+    setCollectionActionFeedback(null)
+  }
+  const startEditingBuild = (row) => {
+    const build = collectionState.builds[row.storageIndex]
+    if (!build) return
+
+    leaveCollectionEditMode()
+    setCollectionActionFeedback(null)
+    setCollectionFeedback(null)
+    setSelectedBeybladeId(build.blade?.id || '')
+    setSelectedRatchetId(build.ratchet?.integrated ? '' : build.ratchet?.id || '')
+    setSelectedBitId(build.bit?.id || '')
+    setSelectedLockChipId(build.lockChip?.id || '')
+    setSelectedOverBladeId(build.overBlade?.id || '')
+    setSelectedAssistBladeId(build.assistBlade?.id || '')
+    setEditingBuildId(row.id)
+    setActiveView('create-build')
+    window.scrollTo({ top: 0 })
+  }
+  const cancelEditingBuild = () => {
+    clearSelections()
+    setActiveView('builds')
+  }
+  const getBuildsUsingPart = (part) =>
+    collectionRows.filter((row) =>
+      buildUsesPart(collectionState.builds[row.storageIndex], part),
+    )
+  const changePartQuantity = (inventoryPart, change) => {
+    const part = {
+      type: inventoryPart.type,
+      id: inventoryPart.id,
+      name: inventoryPart.storedName,
+    }
+    setCollectionActionFeedback(null)
+
+    if (change < 0 && inventoryPart.count <= 1) {
+      setPendingRemovePart({
+        ...part,
+        key: inventoryPart.key,
+        displayName: inventoryPart.name,
+        buildNames: getBuildsUsingPart(part).map((row) => row.bladeName),
+      })
+      return
+    }
+
+    try {
+      const currentData = readCollectionData()
+      const parts = currentData.parts.map((storedPart) =>
+        getPartKey(storedPart) === inventoryPart.key
+          ? {
+              ...storedPart,
+              quantity: Math.max(1, storedPart.quantity + change),
+            }
+          : storedPart,
+      )
+      const data = { ...currentData, parts }
+      writeCollectionData(data)
+      setCollectionState({ ...data, error: '' })
+    } catch {
+      setCollectionActionFeedback({
+        message: 'Could not update this part. Browser storage may be unavailable.',
+        isError: true,
+        scope: 'parts',
+      })
+    }
+  }
+  const removePendingPart = () => {
+    if (!pendingRemovePart) return
+
+    try {
+      const currentData = readCollectionData()
+      const parts = currentData.parts.filter(
+        (storedPart) => getPartKey(storedPart) !== pendingRemovePart.key,
+      )
+      const builds = currentData.builds.filter(
+        (build) => !buildUsesPart(build, pendingRemovePart),
+      )
+      const removedBuildCount = currentData.builds.length - builds.length
+      const data = { ...currentData, parts, builds }
+      writeCollectionData(data)
+      setCollectionState({ ...data, error: '' })
+      setCollectionActionFeedback({
+        message: `Removed ${pendingRemovePart.displayName}${
+          removedBuildCount
+            ? ` and ${removedBuildCount} ${
+                removedBuildCount === 1 ? 'build' : 'builds'
+              } that used it`
+            : ''
+        }.`,
+        isError: false,
+        scope: 'parts',
+      })
+    } catch {
+      setCollectionActionFeedback({
+        message: 'Could not remove this part. Browser storage may be unavailable.',
+        isError: true,
+        scope: 'parts',
+      })
+    }
+    setPendingRemovePart(null)
   }
   const toggleCollectionBuildSelection = (buildId) => {
     setSelectedCollectionBuildIds((selectedIds) =>
@@ -1274,8 +1477,7 @@ function App() {
     try {
       const currentData = readCollectionData()
       const builds = currentData.builds.filter(
-        (build, index) =>
-          !selectedIds.has(build?.id || `${build?.createdAt || 'saved-build'}-${index}`),
+        (build, index) => !selectedIds.has(getBuildRowId(build, index)),
       )
       const data = { ...currentData, builds }
       writeCollectionData(data)
@@ -1385,6 +1587,7 @@ function App() {
                 : undefined
             }
             onClick={() => {
+              if (editingBuildId) clearSelections()
               leaveCollectionEditMode()
               setCollectionActionFeedback(null)
               setActiveView('builds')
@@ -1396,7 +1599,9 @@ function App() {
             type="button"
             aria-current={activeView === 'create-build' ? 'page' : undefined}
             onClick={() => {
-              if (activeView !== 'create-build') clearSelections()
+              if (activeView !== 'create-build' || editingBuildId) {
+                clearSelections()
+              }
               leaveCollectionEditMode()
               setActiveView('create-build')
               setCollectionActionFeedback(null)
@@ -1445,9 +1650,21 @@ function App() {
       >
         <div className="picker-heading">
           <h1 id="picker-title">
-            {isAddingToCollection ? 'Add to your collection.' : 'Create a build.'}
+            {isAddingToCollection
+              ? 'Add to your collection.'
+              : editingBuildId
+                ? 'Edit build.'
+                : 'Create a build.'}
           </h1>
-          {selectedBeyblade && (
+          {editingBuildId ? (
+            <button
+              className="clear-selections-button"
+              type="button"
+              onClick={cancelEditingBuild}
+            >
+              Cancel
+            </button>
+          ) : selectedBeyblade && (
             <button
               className="clear-selections-button"
               type="button"
@@ -1831,7 +2048,13 @@ function App() {
             isAddingToCollection ? addSelectedPartsToCollection : saveBuild
           }
         >
-          <span>{isAddingToCollection ? 'Add to collection' : 'Save build'}</span>
+          <span>
+            {isAddingToCollection
+              ? 'Add to collection'
+              : editingBuildId
+                ? 'Save changes'
+                : 'Save build'}
+          </span>
           <span className="save-build-arrow" aria-hidden="true">
             →
           </span>
@@ -1879,16 +2102,6 @@ function App() {
               >
                 Add to collection
               </button>
-              {collectionRows.length > 0 && (
-                <button
-                  className="collection-edit-toggle"
-                  type="button"
-                  aria-pressed={isEditingCollection}
-                  onClick={toggleCollectionEditMode}
-                >
-                  {isEditingCollection ? 'Done' : 'Edit'}
-                </button>
-              )}
               <button
                 className="collection-new-build-button"
                 type="button"
@@ -1903,7 +2116,8 @@ function App() {
               </button>
             </div>
           </div>
-          {collectionActionFeedback && (
+          {collectionActionFeedback &&
+            collectionActionFeedback.scope !== 'parts' && (
             <p
               className={`collection-action-feedback${
                 collectionActionFeedback.isError ? ' is-error' : ''
@@ -1918,9 +2132,20 @@ function App() {
             aria-labelledby="collection-builds-title"
           >
           {!collectionState.error && (
-            <h2 id="collection-builds-title">
-              My builds
-            </h2>
+            <div className="collection-section-heading">
+              <h2 id="collection-builds-title">My builds</h2>
+              {collectionRows.length > 0 && (
+                <button
+                  className="collection-edit-toggle"
+                  type="button"
+                  aria-pressed={isEditingCollection}
+                  aria-label={isEditingCollection ? 'Done editing builds' : 'Edit builds'}
+                  onClick={toggleCollectionEditMode}
+                >
+                  {isEditingCollection ? 'Done' : 'Edit'}
+                </button>
+              )}
+            </div>
           )}
           {!collectionState.error && collectionRows.length > 0 && (
             <div className="build-toolbar">
@@ -2086,6 +2311,7 @@ function App() {
                             isEditingCollection &&
                               pendingDeleteBuildIds.length === 0 &&
                               'collection-row-editable',
+                            !isEditingCollection && 'collection-row-openable',
                           ]
                             .filter(Boolean)
                             .join(' ')}
@@ -2093,10 +2319,11 @@ function App() {
                             isEditingCollection ? isSelected : undefined
                           }
                           onClick={
-                            isEditingCollection &&
-                            pendingDeleteBuildIds.length === 0
-                              ? () => toggleCollectionBuildSelection(row.id)
-                              : undefined
+                            isEditingCollection
+                              ? pendingDeleteBuildIds.length === 0
+                                ? () => toggleCollectionBuildSelection(row.id)
+                                : undefined
+                              : () => startEditingBuild(row)
                           }
                         >
                           <td className="collection-build-name">
@@ -2130,7 +2357,11 @@ function App() {
                               </label>
                             )}
                             {!isEditingCollection && (
-                              <span>
+                              <button
+                                className="collection-build-open"
+                                type="button"
+                                aria-label={`Edit ${row.bladeName} build`}
+                              >
                                 {[
                                   row.bladeName,
                                   row.lockChipName,
@@ -2141,7 +2372,14 @@ function App() {
                                 ]
                                   .filter(Boolean)
                                   .join(' · ')}
-                              </span>
+                                <svg
+                                  className="collection-build-edit-icon"
+                                  viewBox="0 0 24 24"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+                                </svg>
+                              </button>
                             )}
                           </td>
                           <td>
@@ -2223,8 +2461,78 @@ function App() {
               className="collection-parts-section"
               aria-labelledby="collection-parts-title"
             >
-              <h2 id="collection-parts-title">My collection</h2>
-              <div className="collection-inventory-grid">
+              <div className="collection-section-heading">
+                <h2 id="collection-parts-title">My parts</h2>
+                {collectionState.parts.length > 0 && (
+                  <button
+                    className="collection-edit-toggle"
+                    type="button"
+                    aria-pressed={isEditingParts}
+                    aria-label={isEditingParts ? 'Done editing parts' : 'Edit parts'}
+                    onClick={togglePartsEditMode}
+                  >
+                    {isEditingParts ? 'Done' : 'Edit'}
+                  </button>
+                )}
+              </div>
+              {collectionActionFeedback?.scope === 'parts' && (
+                <p
+                  className={`collection-action-feedback${
+                    collectionActionFeedback.isError ? ' is-error' : ''
+                  }`}
+                  role="status"
+                >
+                  {collectionActionFeedback.message}
+                </p>
+              )}
+              {pendingRemovePart && (
+                <div
+                  ref={removePartConfirmationRef}
+                  className="collection-delete-confirmation"
+                  role="group"
+                  aria-labelledby="part-remove-title"
+                  aria-describedby="part-remove-description"
+                >
+                  <div>
+                    <h2 id="part-remove-title">
+                      Remove {pendingRemovePart.displayName}?
+                    </h2>
+                    <p id="part-remove-description">
+                      {pendingRemovePart.buildNames.length > 0
+                        ? `It’s used in ${pendingRemovePart.buildNames.length} ${
+                            pendingRemovePart.buildNames.length === 1
+                              ? 'build'
+                              : 'builds'
+                          } (${pendingRemovePart.buildNames.join(', ')}), which will also be deleted.`
+                        : 'It isn’t used in any builds.'}{' '}
+                      This can’t be undone.
+                    </p>
+                  </div>
+                  <div className="collection-delete-actions">
+                    <button
+                      className="collection-cancel-delete"
+                      type="button"
+                      onClick={() => setPendingRemovePart(null)}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      className="collection-confirm-delete"
+                      type="button"
+                      onClick={removePendingPart}
+                    >
+                      {pendingRemovePart.buildNames.length > 0
+                        ? 'Remove part and builds'
+                        : 'Remove part'}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div
+                className={`collection-inventory-grid${
+                  isEditingParts ? ' is-editing' : ''
+                }`}
+              >
                 {[
                   ['Blades', collectionInventory.blades],
                   ['Ratchets', collectionInventory.ratchets],
@@ -2240,6 +2548,12 @@ function App() {
                     : []),
                 ].map(([title, parts]) => {
                   const sectionId = `collection-${title.toLowerCase().replace(/\s+/g, '-')}-title`
+                  const tableId = `collection-${title.toLowerCase().replace(/\s+/g, '-')}-parts`
+                  const isCollapsed = collapsedPartGroups.includes(title)
+                  const partCount = parts.reduce(
+                    (total, part) => total + part.count,
+                    0,
+                  )
 
                   return (
                     <section
@@ -2247,8 +2561,32 @@ function App() {
                       key={title}
                       aria-labelledby={sectionId}
                     >
-                      <h3 id={sectionId}>{title}</h3>
-                      <table className="collection-inventory-table">
+                      <h3 id={sectionId}>
+                        <button
+                          className="inventory-group-toggle"
+                          type="button"
+                          aria-expanded={!isCollapsed}
+                          aria-controls={tableId}
+                          onClick={() => togglePartGroup(title)}
+                        >
+                          <span>{title}</span>
+                          <span className="inventory-group-count">
+                            {partCount}
+                          </span>
+                          <svg
+                            className="inventory-group-chevron"
+                            viewBox="0 0 12 8"
+                            aria-hidden="true"
+                          >
+                            <path d="M1 1.5 6 6.5l5-5" />
+                          </svg>
+                        </button>
+                      </h3>
+                      <table
+                        id={tableId}
+                        className="collection-inventory-table"
+                        hidden={isCollapsed}
+                      >
                         <thead>
                           <tr>
                             <th scope="col">Image</th>
@@ -2279,7 +2617,35 @@ function App() {
                                     {part.name}
                                   </span>
                                 </td>
-                                <td>{part.count}</td>
+                                <td>
+                                  {isEditingParts ? (
+                                    <div className="qty-stepper">
+                                      <button
+                                        type="button"
+                                        aria-label={
+                                          part.count > 1
+                                            ? `One fewer ${part.name}`
+                                            : `Remove ${part.name}`
+                                        }
+                                        disabled={Boolean(pendingRemovePart)}
+                                        onClick={() => changePartQuantity(part, -1)}
+                                      >
+                                        −
+                                      </button>
+                                      <span>{part.count}</span>
+                                      <button
+                                        type="button"
+                                        aria-label={`One more ${part.name}`}
+                                        disabled={Boolean(pendingRemovePart)}
+                                        onClick={() => changePartQuantity(part, 1)}
+                                      >
+                                        +
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    part.count
+                                  )}
+                                </td>
                               </tr>
                             ))
                           ) : (
