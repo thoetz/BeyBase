@@ -22,16 +22,12 @@
   display: flex;
   height: 34px;
   align-items: center;
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-decoration: none;
 }
 
-.wordmark span {
-  color: #fff;
+.wordmark-logo {
+  display: block;
+  height: 100%;
+  width: auto;
 }
 
 .primary-navigation {
@@ -1639,8 +1635,7 @@ h1 {
   }
 
   .wordmark {
-    height: 30px;
-    font-size: 1.2rem;
+    height: 26px;
   }
 
   .naming-switch {

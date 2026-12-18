@@ -15,6 +15,7 @@ import attackTypeIcon from './assets/type-attack.png'
 import defenseTypeIcon from './assets/type-defense.png'
 import staminaTypeIcon from './assets/type-stamina.png'
 import balanceTypeIcon from './assets/type-balance.png'
+import logoWhite from './assets/mybeys-logo-white.png'
 
 const COLLECTION_USER_ID = 'tommy'
 const LEGACY_COLLECTION_STORAGE_KEY = `beybase:collection:${COLLECTION_USER_ID}`
@@ -1828,7 +1829,7 @@ function App() {
           href={import.meta.env.BASE_URL}
           aria-label="MYBEYS home"
         >
-          MY<span>BEYS</span>
+          <img className="wordmark-logo" src={logoWhite} alt="MYBEYS" />
         </a>
         <nav
           className="primary-navigation"
