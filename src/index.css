@@ -42,9 +42,21 @@ body {
 }
 
 button,
-select {
+input,
+select,
+textarea {
   font-family: var(--font-body);
   font-size: inherit;
+}
+
+/* iPhone Safari zooms the page when a field with text under 16px is
+   focused, so text fields are kept at 16px on touch screens. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
 }
 
 #root {

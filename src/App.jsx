@@ -322,9 +322,20 @@ function SearchableSelect({ id, label, options, value, onChange, placeholder }) 
     setQuery('')
     setIsOpen(false)
     setActiveIndex(-1)
+    // Close the phone keyboard once a choice is made
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      controlRef.current?.querySelector('input')?.blur()
+    }
   }
 
   const openOptions = () => {
+    if (!isOpen && window.matchMedia('(pointer: coarse)').matches) {
+      // On phones the keyboard covers the lower half of the screen, so move
+      // the field to the top once it opens to keep the list visible.
+      setTimeout(() => {
+        controlRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+      }, 300)
+    }
     setQuery('')
     setIsOpen(true)
     setActiveIndex(options.findIndex((option) => option.value === value))

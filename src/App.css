@@ -310,6 +310,19 @@ h1 {
 .selector-control {
   position: relative;
   height: 52px;
+  scroll-margin-top: 36px;
+}
+
+/* On phones, add room below the page while a list is open so the field can
+   scroll to the top of the screen, clear of the keyboard. */
+@media (pointer: coarse) {
+  .app-shell:has(.selector-options) {
+    padding-bottom: 60vh;
+  }
+
+  .selector-options .selector-option {
+    min-height: 44px;
+  }
 }
 
 .selector-control input {
@@ -1640,7 +1653,7 @@ h1 {
 
   .naming-switch {
     width: 172px;
-    height: 30px;
+    height: 34px;
   }
 
   .naming-switch button {
@@ -1657,7 +1670,7 @@ h1 {
   }
 
   .primary-navigation button {
-    padding: 6px 0 4px;
+    padding: 10px 0 6px;
     font-size: 0.78rem;
   }
 
@@ -1713,11 +1726,29 @@ h1 {
 
   .build-system-filter button {
     min-width: 38px;
+    height: 38px;
     padding: 0 8px;
   }
 
   .build-sort span {
     display: none;
+  }
+
+  .build-sort select {
+    height: 38px;
+  }
+
+  .build-search {
+    height: 44px;
+  }
+
+  /* Bigger tap area for the part group headings */
+  .collection-inventory-group {
+    padding: 6px 12px;
+  }
+
+  .inventory-group-toggle {
+    min-height: 40px;
   }
 
   /* My builds: stacked rows instead of a sideways-scrolling table */
@@ -2422,4 +2453,39 @@ h1 {
 
 .collection-build-last-word {
   white-space: nowrap;
+}
+
+/* Touch screens: larger tap areas for small controls */
+@media (pointer: coarse) {
+  .qty-stepper button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .qty-stepper span {
+    line-height: 36px;
+  }
+
+  .collection-inventory-grid.is-editing .collection-inventory-table th:last-child,
+  .collection-inventory-grid.is-editing .collection-inventory-table td:last-child {
+    width: 108px;
+  }
+
+  .part-detail-back {
+    padding: 10px 14px 10px 10px;
+  }
+
+  .part-detail-links {
+    gap: 0;
+  }
+
+  .part-detail-links button {
+    padding: 9px 0;
+  }
+
+  /* Taller hit area without changing the row's height */
+  .collection-inventory-link {
+    margin: -10px 0;
+    padding: 10px 0;
+  }
 }
